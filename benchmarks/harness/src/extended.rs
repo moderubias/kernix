@@ -40,7 +40,8 @@ pub(super) fn solve(mode: &str, library: &str, n: usize, columns: usize, lu: boo
         let mut error = 0.0f64;
         for i in 0..n {
             for j in 0..columns {
-                error = error.max((get(i, j) - expected[i * columns + j]).abs());
+                error =
+                    crate::checked_max_error(error, (get(i, j) - expected[i * columns + j]).abs());
             }
         }
         assert!(error < 2e-11);
@@ -170,7 +171,7 @@ pub(super) fn transpose(mode: &str, single: bool) -> Value {
         let n=128;let av:Vec<$ty>=(0..n*n).map(|p|(p%23)as $ty/16.-0.5).collect();let bv:Vec<$ty>=(0..n*n).map(|p|(p%13)as $ty/8.-0.5).collect();
         let expected:Vec<f64>=(0..n*n).map(|p|(0..n).map(|k|f64::from(av[k*n+p/n])*f64::from(bv[k*n+p%n])).sum()).collect();
         let a=Tensor::from_values([n,n],av).unwrap();let a=a.transpose().unwrap();let b=Tensor::from_values([n,n],bv).unwrap();
-        measure(mode,||kernix::matmul(&a,&b).unwrap(),|out|{let error=out.storage_slice().iter().zip(&expected).map(|(&v,&x)|(f64::from(v)-x).abs()).fold(0.0,f64::max);assert_eq!(error,0.0);json!({"coordinate_max_absolute_error":error,"budget":0.0,"borrowed_transpose":true})})
+        measure(mode,||kernix::matmul(&a,&b).unwrap(),|out|{assert_eq!(out.shape().dims(),[n,n]);let error=out.storage_slice().iter().zip(&expected).map(|(&v,&x)|(f64::from(v)-x).abs()).fold(0.0,crate::checked_max_error);assert_eq!(error,0.0);json!({"coordinate_max_absolute_error":error,"budget":0.0,"borrowed_transpose":true})})
     }}}
     if single { run!(f32) } else { run!(f64) }
 }

@@ -8,13 +8,16 @@ reports as artifacts. Hosted runner labels do not guarantee Intel versus AMD;
 dedicated machines and repeatable ARM tuning remain work to do.
 
 `python tools/check_api.py` compares all three packages against the immutable
-v0.10.0 source, both with all features and without default features. The explicit
-minor policy permits additions and rejects removals/signature incompatibilities
+v0.13.0 source, both with all features and without default features. The explicit
+patch policy rejects removals/signature incompatibilities
 independently of the next 0.x version. Its JSON report records baseline/current
 revisions, tool version, commands, exit status and complete diagnostics. The
 underlying tool currently has no stable structured findings output, so diagnostics
 are retained as text rather than parsed into guessed API changes. Static checking
 cannot establish mathematical or performance compatibility.
+
+The [public API freeze](API-STABILITY.md) also prohibits additions and feature/
+contract changes without a separate explicit maintainer decision.
 
 `python tools/check_advisories.py` audits both lockfiles and retains unfiltered
 RustSec JSON. The library lockfile has no vulnerability exceptions. Both dependency

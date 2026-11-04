@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.13.1
+
+- Fix MSE underflow when individually divided subnormal squared differences all
+  rounded to zero; preserve existing shape, finite-input and overflow errors.
+- Avoid the temporary difference tensor for contiguous MSE inputs.
+- Advance sparse-product row streams with one heap repair instead of pop/push;
+  retain increasing contraction order, bounded scratch and fill-in limits.
+- Separate contiguous finite validation from vectorizable nonzero counting.
+- Reject NaN/infinite benchmark errors instead of allowing `f64::max` to hide
+  them; validate gradient lengths and matrix output geometry in affected probes.
+- Freeze all three public APIs at 0.13.0, with a fixed patch-compatibility CI gate.
+  No public signatures, features or MSRV changes.
+
 ## 0.13.0
 
 - Add automatic finite-real rank-two `Matrix` Dense/CSR selection by payload size,

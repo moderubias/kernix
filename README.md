@@ -7,7 +7,7 @@ runs on the CPU and needs no BLAS installation, GPU driver or configuration file
 
 The project is being developed with **OpenAI Codex (GPT-6 agent)**, under human
 direction and review. Generated code is subject to the same tests and numerical
-checks as other contributions. This is early software, with an evolving API.
+checks as other contributions. The public 0.13.0 API is frozen for existing users.
 
 ## Install
 
@@ -16,12 +16,15 @@ Install stable Rust and Cargo from [rustup](https://rustup.rs), then:
 ```sh
 cargo new tensor-demo
 cd tensor-demo
-cargo add kernix@0.13.0
+cargo add kernix@0.13.1
 ```
+
+The [public API is frozen at 0.13.0](docs/API-STABILITY.md). Patch releases retain
+source compatibility, Rust 1.86 and no_std support.
 
 ```toml
 [dependencies]
-kernix = "0.13.0"
+kernix = "0.13.1"
 ```
 
 All three 0.13.0 crates are published on crates.io and independently verified on

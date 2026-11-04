@@ -17,7 +17,7 @@ pub(super) fn parallel(mode: &str, n: usize, single: bool) -> Value {
             let cpu=CpuExecutor::new(2).unwrap();
             measure(mode,|| cpu.matmul_into(&a,&b,&mut output.borrow_mut()).unwrap(),|_| {
                 let error=output.borrow().storage_slice().iter().zip(&expected)
-                    .map(|(&x,&y)|(f64::from(x)-y).abs()).fold(0.,f64::max);
+                    .map(|(&x,&y)|(f64::from(x)-y).abs()).fold(0.,crate::checked_max_error);
                 assert_eq!(error,0.);
                 json!({"coordinate_max_absolute_error":error,"budget":0.,"workers":2,"reused_output":true})
             })
@@ -52,7 +52,7 @@ pub(super) fn contraction(mode: &str) -> Value {
                 .iter()
                 .zip(&expected)
                 .map(|(x, y)| (x - y).abs())
-                .fold(0., f64::max);
+                .fold(0., crate::checked_max_error);
             assert_eq!(error, 0.);
             json!({"coordinate_max_absolute_error":error,"budget":0.})
         },
@@ -80,7 +80,7 @@ pub(super) fn independent(mode: &str, library: &str, single: bool) -> Value {
  let expected:Vec<f64>=(0..n*n).map(|i|(0..n).map(|p|f64::from(av[i/n*n+p])*f64::from(bv[p*n+i%n])).sum()).collect();
  let a=Tensor::from_values([n,n],av).unwrap();let b=Tensor::from_values([n,n],bv).unwrap();
  measure(mode,||kernix::matmul(&a,&b).unwrap(),|out|{
- let error=out.storage_slice().iter().zip(&expected).map(|(&x,&y)|(f64::from(x)-y).abs()).fold(0.,f64::max);assert_eq!(error,0.);json!({"coordinate_max_absolute_error":error,"budget":0.})
+ assert_eq!(out.shape().dims(),[n,n]);let error=out.storage_slice().iter().zip(&expected).map(|(&x,&y)|(f64::from(x)-y).abs()).fold(0.,crate::checked_max_error);assert_eq!(error,0.);json!({"coordinate_max_absolute_error":error,"budget":0.})
  })
  }}}
     if single { run!(f32) } else { run!(f64) }

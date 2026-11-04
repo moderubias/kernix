@@ -101,14 +101,17 @@ fn solve_error(
     for j in 0..4 {
         for free in r..n {
             let k = (free - r) % r;
-            null_error =
-                null_error.max((get(free, j) - get(k, j) - 0.5 * get((k + 1) % r, j)).abs());
+            null_error = crate::checked_max_error(
+                null_error,
+                (get(free, j) - get(k, j) - 0.5 * get((k + 1) % r, j)).abs(),
+            );
         }
         let residual: Vec<f64> = (0..m)
             .map(|i| (0..n).map(|k| a[i * n + k] * get(k, j)).sum::<f64>() - b[i * 4 + j])
             .collect();
         for col in 0..n {
-            normal_error = normal_error.max(
+            normal_error = crate::checked_max_error(
+                normal_error,
                 (0..m)
                     .map(|i| a[i * n + col] * residual[i])
                     .sum::<f64>()
@@ -122,6 +125,12 @@ fn solve_error(
     );
     json!({"null_space_orthogonality_max_absolute_error":null_error,"normal_residual_max_absolute_error":normal_error,"budget":2e-10})
 }
+#[test]
+#[should_panic]
+fn minimum_norm_oracle_rejects_nan_results() {
+    solve_error(1, 2, 1, &[1., 1.], &[1.; 4], |_, _| f64::NAN);
+}
+
 pub fn minimum_norm(mode: &str, library: &str, m: usize, n: usize, r: usize) -> Value {
     let values = fixture(m, n, r);
     let b: Vec<f64> = (0..m * 4)

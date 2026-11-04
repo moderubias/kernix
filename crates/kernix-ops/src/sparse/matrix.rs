@@ -235,12 +235,9 @@ fn inspect<T: FloatMath, A: TensorInput<T>>(
                 "contiguous capability length mismatch",
             ));
         }
-        for &value in data {
-            if !value.is_finite() {
-                return Err(SparseError::NonFinite);
-            }
-            nnz += usize::from(value != T::zero());
-        }
+        finite(data)?;
+        // A separate count has no early-error branch and can be vectorized.
+        nnz = data.iter().filter(|&&value| value != T::zero()).count();
     } else if count != 0 {
         for row in 0..dims[0] {
             for col in 0..dims[1] {

@@ -17,6 +17,22 @@ fn matrix(m: usize, n: usize, shift: usize) -> Tensor<f64> {
     )
     .unwrap()
 }
+
+#[test]
+fn sparse_heap_preserves_contraction_order_across_stream_advancement() {
+    let a =
+        CsrMatrix::from_parts([1, 3], vec![0, 3], vec![0, 1, 2], vec![1e16, 1., -1e16]).unwrap();
+    let b = CsrMatrix::from_parts(
+        [3, usize::MAX],
+        vec![0, 2, 4, 6],
+        vec![0, usize::MAX - 1, 0, usize::MAX - 1, 0, usize::MAX - 1],
+        vec![1.; 6],
+    )
+    .unwrap();
+    let product = a.matmul_with_limit(&b, 0).unwrap();
+    assert_eq!(product.dims(), [1, usize::MAX]);
+    assert_eq!(product.nnz(), 0);
+}
 fn assert_close(a: &Tensor<f64>, b: &Tensor<f64>) {
     assert_eq!(a.shape().dims(), b.shape().dims());
     for (&x, &y) in a.storage_slice().iter().zip(b.storage_slice()) {

@@ -107,7 +107,8 @@ impl<T: FloatMath + MatmulElement> CsrMatrix<T> {
             }
             let mut current = None;
             let mut sum = T::zero();
-            while let Some(Reverse((col, pa, pb, end))) = heap.pop() {
+            while let Some(mut head) = heap.peek_mut() {
+                let Reverse((col, pa, pb, end)) = *head;
                 if current != Some(col) {
                     if let Some(old) = current {
                         append(&mut indices, &mut values, old, sum, limit)?;
@@ -117,7 +118,12 @@ impl<T: FloatMath + MatmulElement> CsrMatrix<T> {
                 }
                 sum += self.values[pa] * rhs.values[pb];
                 if pb + 1 < end {
-                    heap.push(Reverse((rhs.indices[pb + 1], pa, pb + 1, end)));
+                    // Advance a sorted stream in place: one heap repair instead
+                    // of a pop followed by a push. The key still breaks column
+                    // ties by the left entry's increasing contraction index.
+                    *head = Reverse((rhs.indices[pb + 1], pa, pb + 1, end));
+                } else {
+                    alloc::collections::binary_heap::PeekMut::pop(head);
                 }
             }
             if let Some(col) = current {

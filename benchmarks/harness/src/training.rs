@@ -79,14 +79,22 @@ fn check_scalar(actual: f64, expected: f64) -> Value {
     assert!(error < 2e-12);
     json!({"loss_absolute_error":error,"budget":2e-12})
 }
+#[test]
+#[should_panic]
+fn gradient_oracle_rejects_nan_results() {
+    check_gradients(&[f64::NAN], &[], &(vec![0.], vec![]));
+}
+
 fn check_gradients(dw: &[f64], db: &[f64], expected: &(Vec<f64>, Vec<f64>)) -> Value {
+    assert_eq!(dw.len(), expected.0.len());
+    assert_eq!(db.len(), expected.1.len());
     let mut error = 0.0f64;
     for (&x, &y) in dw
         .iter()
         .chain(db)
         .zip(expected.0.iter().chain(&expected.1))
     {
-        error = error.max((x - y).abs());
+        error = crate::checked_max_error(error, (x - y).abs());
     }
     assert!(error < 3e-8);
     json!({"gradient_max_absolute_error":error,"central_difference_step":1e-6,"budget":3e-8})
@@ -295,7 +303,7 @@ fn shared_backward(mode: &str, library: &str) -> Value {
             .iter()
             .zip(&values)
             .map(|(g, x)| (g - 2. * x).abs())
-            .fold(0., f64::max);
+            .fold(0., crate::checked_max_error);
         assert!(error < 1e-14);
         json!({"analytic_gradient_max_absolute_error":error,"budget":1e-14,"prepared_graph":true})
     };

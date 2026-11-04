@@ -796,12 +796,16 @@ pub fn mse_loss<T: FloatMath, A: TensorInput<T>, B: TensorInput<T>>(
             "prediction and target shapes must match",
         ));
     }
-    let delta = crate::zip_map(prediction, target, |a, b| *a - *b)?;
-    if delta.numel() == 0 {
+    let shape = Kahen::new(prediction.dims())?;
+    if shape.numel() == 0 {
         return Err(OpsError::EmptyReduction);
     }
-    let mut mean = T::zero();
-    for (i, &v) in delta.storage_slice().iter().enumerate() {
+    // Normalize squared terms before reducing, then divide once. Dividing each
+    // term first can erase every subnormal even when their mean is representable.
+    // Retain the documented error for an unrepresentable individual square.
+    let mut scale = T::zero();
+    let mut total = T::zero();
+    let mut accumulate = |i, v: T| {
         let sq = v * v;
         if !FloatMath::is_finite(sq) {
             return Err(OpsError::NonFiniteInput {
@@ -809,9 +813,31 @@ pub fn mse_loss<T: FloatMath, A: TensorInput<T>, B: TensorInput<T>>(
                 indices: vec![i],
             });
         }
-        mean = mean + sq / T::from_count(delta.numel());
+        if sq > scale {
+            total = total * (scale / sq) + T::one();
+            scale = sq;
+        } else if scale != T::zero() {
+            total = total + sq / scale;
+        }
+        Ok(())
+    };
+    match (
+        prediction.as_c_contiguous_slice(),
+        target.as_c_contiguous_slice(),
+    ) {
+        (Some(a), Some(b)) if a.len() == shape.numel() && b.len() == shape.numel() => {
+            for (i, (&a, &b)) in a.iter().zip(b).enumerate() {
+                accumulate(i, a - b)?;
+            }
+        }
+        _ => {
+            let delta = crate::zip_map(prediction, target, |a, b| *a - *b)?;
+            for (i, &value) in delta.storage_slice().iter().enumerate() {
+                accumulate(i, value)?;
+            }
+        }
     }
-    Ok(mean)
+    Ok(scale * (total / T::from_count(shape.numel())))
 }
 /// Mean binary cross-entropy from finite logits and targets in `[0,1]`, of equal
 /// shapes. Uses stable softplus branches; no probabilities are materialized.

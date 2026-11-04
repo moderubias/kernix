@@ -22,6 +22,11 @@ use std::{
 };
 
 const CALLS: usize = 256;
+fn checked_max_error(maximum: f64, error: f64) -> f64 {
+    assert!(error.is_finite(), "nonfinite benchmark error: {error}");
+    maximum.max(error)
+}
+
 fn quantile(sorted: &[f64], numerator: usize, denominator: usize) -> f64 {
     assert!(!sorted.is_empty());
     sorted[(sorted.len() * numerator)

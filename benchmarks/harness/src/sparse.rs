@@ -59,7 +59,7 @@ fn check(
     let mut error = 0.0f64;
     for i in 0..n {
         for j in 0..cols {
-            error = error.max((get(i, j) - expected[i * cols + j]).abs());
+            error = crate::checked_max_error(error, (get(i, j) - expected[i * cols + j]).abs());
         }
     }
     assert_eq!(error, 0., "dyadic fixture must remain exact");
@@ -124,6 +124,12 @@ pub fn run(name: &str, library: &str, mode: &str) -> Value {
         run_f64(name, library, mode)
     }
 }
+#[test]
+#[should_panic]
+fn sparse_oracle_rejects_nan_results() {
+    check(8, 1, false, false, |_, _| f64::NAN);
+}
+
 #[test]
 fn dyadic_sparse_fixtures_match_all_measured_rust_paths() {
     let mode = if cfg!(feature = "allocation-counting") {
