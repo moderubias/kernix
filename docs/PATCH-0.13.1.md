@@ -8,9 +8,10 @@ No claim of eliminating every possible defect or winning on every workload.
 - [x] Reproduce loss underflow; fix MSE reduction without changing its overflow/error contract.
 - [x] Optimize CSR heap advancement and contiguous nonzero counting; retain bounded scratch and ordered sums.
 - [x] Freeze API compatibility at v0.13.0 with a patch-level CI gate.
-- [ ] Run feature, portability, lint, harness, Python, API and packaging checks.
-- [ ] Commit source; measure clean source and exact registry baseline, then frozen paired processes.
-- [ ] Retain Markdown/HTML/PDF/raw evidence, publish patch crates and GitHub release, verify downloads.
+- [x] Run feature, portability, lint, harness, Python, API and packaging checks.
+- [x] Commit source; measure clean source and exact registry baseline, then frozen paired processes.
+- [x] Retain Markdown/HTML/PDF/raw evidence; publish patch crates and verify downloads.
+- [ ] Publish the GitHub release and complete evidence bundle.
 
 ## Investigation
 
@@ -28,3 +29,12 @@ No claim of eliminating every possible defect or winning on every workload.
 - CSR order regression passes before/after heap change, including cancellation and usize::MAX output width with a zero fill-in limit; full sparse suite passes 12 tests.
 - Original all-feature suite passed; changed source all-feature suite passed. Python benchmark suite: 40 tests, 2 skipped.
 - The screenshot's build-script permission failure is outside Kernix. Further consumer-repository work was stopped at the user's direction; the patch does not claim to fix that consumer's CI.
+
+## Release evidence
+
+- Committed/pushed source 0f31778; signed and verified tag v0.13.1.
+- Final suites: default 587, all features 593, no defaults 579. Ordinary/allocation harness: 14/9. Rust 1.86 and Wasm checks passed.
+- Both patch API profiles pass against fixed v0.13.0 on clean source. All three packages passed workspace publish verification, uploaded, and were downloaded/compared with their declared source.
+- Published registry consumer: five Rust 1.86 no_std tests plus stable Wasm check; all three registry versions exactly 0.13.1.
+- Candidate: 175 observations over all 51 workloads. Baseline: all 51 Kernix operations; unchanged peers measured in candidate only. Nine process pairs cover 12 affected/guard workloads.
+- CSR product paired latency ratio 0.720; construction 0.963. Retained dense guard losses: f32 GEMM 1.009, QR 1.022. Training recording allocations decrease 22→20, peak requested bytes 6832→6712. Full observations and uncertainty are retained.

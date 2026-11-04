@@ -27,9 +27,9 @@ source compatibility, Rust 1.86 and no_std support.
 kernix = "0.13.1"
 ```
 
-All three 0.13.0 crates are published on crates.io and independently verified on
+All three 0.13.1 crates are published on crates.io and independently verified on
 Rust 1.86 with std, no_std and Wasm. The signed Git tag is also verified.
-See the [release QA](docs/QA-0.13.0.md) for package provenance and test results.
+See the [release QA](docs/QA-0.13.1.md) for package provenance and test results.
 
 The declared minimum Rust version is 1.86, using Edition 2024. Stable Rust is
 recommended. A C/C++ compiler or native linear algebra runtime is not needed by
@@ -52,7 +52,7 @@ Optional backends preserve access to the portable CPU path.
 For an allocator-equipped `no_std` application:
 
 ```toml
-kernix = { version = "0.13.0", default-features = false }
+kernix = { version = "0.13.1", default-features = false }
 ```
 
 `no_std` does not mean allocation-free. Shapes above rank six, tensor outputs and
@@ -443,12 +443,12 @@ for boundaries and commands. Official reports are retained in
 batch-only reports. A shared laptop benchmark is not a universal performance guarantee
 or evidence that an unspecified complete model reaches 120 FPS.
 
-Start with the [0.13.0 readable comparison](benchmarks/results/0.13.0-final/README.md)
-and [paired dense guards against 0.12](benchmarks/results/0.13.0-paired-final/README.md).
-The [release bundles](https://github.com/moderubias/kernix/releases/tag/v0.13.0)
+Start with the [0.13.1 readable comparison](benchmarks/results/0.13.1-final/README.md)
+and [paired patch comparison against 0.13.0](benchmarks/results/0.13.1-paired-final/README.md).
+The [release bundles](https://github.com/moderubias/kernix/releases/tag/v0.13.1)
 include standalone HTML, vector PDFs and full evidence. All report charts and
 original data are also available in the comparison folders above.
-The [0.13.0 verification record](docs/QA-0.13.0.md) documents numerical contracts,
+The [0.13.1 verification record](docs/QA-0.13.1.md) documents numerical contracts,
 package provenance, checks and remaining performance gaps.
 
 ## Explicit Apple Accelerate execution
@@ -456,7 +456,7 @@ package provenance, checks and remaining performance gaps.
 On macOS 15+ with a suitable Apple SDK, enable the optional `accelerate` feature:
 
 ```toml
-kernix = { version = "0.13.0", git = "https://github.com/moderubias/kernix", tag = "v0.13.0", features = ["accelerate"] }
+kernix = { version = "0.13.1", git = "https://github.com/moderubias/kernix", tag = "v0.13.1", features = ["accelerate"] }
 ```
 
 Use `kernix::accelerate::AccelerateExecutor::new()?`, then `cpu.matmul(&a, &b)?`.

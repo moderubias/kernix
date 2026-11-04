@@ -1,5 +1,12 @@
 # Reproducing CPU evidence
 
+From 0.13.1, Rust maximum-error validators explicitly reject nonfinite errors
+before reducing them. Several older sparse, solve, training and contraction checks
+used `f64::max`, which can discard NaN. Their archived reported error alone cannot
+rule out a nonfinite output. Historical files remain immutable. The 0.13.1
+comparison remeasures exact 0.13.0 with the hardened harness for both versions;
+it does not reinterpret or silently repair historical observations.
+
 Use the standalone development harness; it does not add dependencies to Kernix or
 its published crates. Its lockfile pins ndarray, nalgebra, faer and Candle. The
 harness uses stable Rust separately from the library's MSRV/no_std checks. The
