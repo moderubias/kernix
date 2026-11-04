@@ -96,3 +96,5 @@ feature profiles on clean source against fixed 0.13.0.
 The GitHub release supplies the complete current patch evidence archive, standalone
 PDF/HTML and API receipt. The historical offline archive remains available with
 0.13.0; the archive index links both scopes explicitly.
+All four public asset digests match local SHA-256 values; an independently
+downloaded public PDF matches the retained report byte-for-byte.

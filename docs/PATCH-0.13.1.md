@@ -11,7 +11,7 @@ No claim of eliminating every possible defect or winning on every workload.
 - [x] Run feature, portability, lint, harness, Python, API and packaging checks.
 - [x] Commit source; measure clean source and exact registry baseline, then frozen paired processes.
 - [x] Retain Markdown/HTML/PDF/raw evidence; publish patch crates and verify downloads.
-- [ ] Publish the GitHub release and complete evidence bundle.
+- [x] Publish the GitHub release and complete current patch evidence bundle.
 
 ## Investigation
 
@@ -38,3 +38,4 @@ No claim of eliminating every possible defect or winning on every workload.
 - Published registry consumer: five Rust 1.86 no_std tests plus stable Wasm check; all three registry versions exactly 0.13.1.
 - Candidate: 175 observations over all 51 workloads. Baseline: all 51 Kernix operations; unchanged peers measured in candidate only. Nine process pairs cover 12 affected/guard workloads.
 - CSR product paired latency ratio 0.720; construction 0.963. Retained dense guard losses: f32 GEMM 1.009, QR 1.022. Training recording allocations decrease 22→20, peak requested bytes 6832→6712. Full observations and uncertainty are retained.
+- GitHub release v0.13.1 is public. All four uploaded asset SHA-256 digests match local files; a fresh public PDF download is byte-identical. Current patch evidence is 9,670,349 bytes. The historical offline archive stays at its existing 0.13.0 URL; a slow duplicate-history upload was stopped.
