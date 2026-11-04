@@ -1,6 +1,6 @@
 # Kernix performance archive
 
-Read the reports below directly on GitHub: every workload has a chart and a plain-language caption. Download the [complete offline archive](https://github.com/moderubias/kernix/releases/latest/download/kernix-benchmark-archive.zip) for the interactive edition, or open [index.html](index.html) locally.
+Read the reports below directly on GitHub: every workload has a chart and a plain-language caption. Download the [current patch evidence](https://github.com/moderubias/kernix/releases/latest/download/kernix-benchmark-archive.zip) or the [historical offline archive through 0.13.0](https://github.com/moderubias/kernix/releases/download/v0.13.0/kernix-benchmark-archive.zip). The repository [index.html](index.html) also opens locally.
 
 All raw measurements, process pairs, source archives, locks and original methods are preserved. Chart labels use six significant digits with ≈ for rounding. Exact tables preserve all source digits through Decimal unit conversion.
 

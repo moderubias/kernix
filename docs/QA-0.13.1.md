@@ -92,3 +92,7 @@ A separate ordinary registry consumer resolves all three packages exactly to
 1.86 and a stable Wasm no_std compile. The retained
 [API check](../benchmarks/results/0.13.1-final/api-compatibility.json) passes both
 feature profiles on clean source against fixed 0.13.0.
+
+The GitHub release supplies the complete current patch evidence archive, standalone
+PDF/HTML and API receipt. The historical offline archive remains available with
+0.13.0; the archive index links both scopes explicitly.
