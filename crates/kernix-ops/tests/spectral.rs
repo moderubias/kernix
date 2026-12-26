@@ -163,3 +163,43 @@ fn spectral_f32_and_rejections() {
     assert!(SymmetricEigen::factor(&a).is_err());
     assert!(Svd::factor(&a).is_err());
 }
+
+#[test]
+fn tridiagonal_handles_zero_panels_repeated_roots_and_f32() {
+    for values in [
+        [0., 0., 0., 0., 0., 0., 0., 0., 0.],
+        [2., 0., 0., 0., 2., 0., 0., 0., -1.],
+        [4., -1., 0., -1., 4., -1., 0., -1., 4.],
+        [1., 1., 1., 1., 1., 1., 1., 1., 1.],
+    ] {
+        for scale in [1.0f32, 1e18, 1e-18] {
+            let a =
+                Tensor::from_values([3, 3], values.iter().map(|&v| v * scale).collect()).unwrap();
+            let e = SymmetricEigen::factor(&a).unwrap();
+            let v = e.vectors();
+            let d = e.values().storage_slice();
+            for i in 0..3 {
+                for j in 0..3 {
+                    let recovered: f32 = (0..3)
+                        .map(|k| {
+                            *v.get(&[i, k]).unwrap() * (d[k] / scale) * *v.get(&[j, k]).unwrap()
+                        })
+                        .sum();
+                    assert!((recovered - values[i * 3 + j]).abs() < 5e-5);
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn singular_values_preserve_uniform_subnormal_columns() {
+    let tiny = f64::from_bits(4);
+    let a = Tensor::from_rows([[tiny, tiny], [tiny, -tiny]]).unwrap();
+    let f = Svd::factor(&a).unwrap();
+    orthogonal(f.u(), false);
+    orthogonal(f.vt(), true);
+    for &s in f.singular_values().storage_slice() {
+        assert_eq!(s.to_bits(), 6);
+    }
+}

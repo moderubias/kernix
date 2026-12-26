@@ -154,6 +154,20 @@ impl<T> Drop for AlignedAllocation<T> {
 }
 
 impl<T> CpuBuffer<T> {
+    // Natural layouts need no custom ownership. Reserve fallibly before the
+    // initializer runs so into_vec can transfer the original allocation.
+    fn reserve_natural(len: usize) -> Result<Vec<T>, StorageError> {
+        let bytes = validate_len::<T>(len)?;
+        let mut values = Vec::new();
+        values
+            .try_reserve_exact(len)
+            .map_err(|_| StorageError::AllocationFailed {
+                bytes,
+                alignment: align_of::<T>(),
+            })?;
+        Ok(values)
+    }
+
     /// Adopt a Vec with no element copies, moves, or new allocations.
     pub fn try_from_vec(values: Vec<T>) -> Result<Self, StorageError> {
         validate_len::<T>(values.len())?;
@@ -190,6 +204,13 @@ impl<T> CpuBuffer<T> {
     where
         F: FnMut(usize) -> T,
     {
+        if alignment == align_of::<T>() {
+            let mut values = Self::reserve_natural(len)?;
+            values.extend((0..len).map(init));
+            return Ok(Self {
+                backing: Backing::Vec(values),
+            });
+        }
         let mut buffer = AlignedAllocation::<T>::allocate(len, alignment)?;
         for index in 0..len {
             buffer.push(init(index));
@@ -209,6 +230,17 @@ impl<T> CpuBuffer<T> {
     where
         F: FnMut(usize) -> Result<T, E>,
     {
+        if alignment == align_of::<T>() {
+            let mut values = Self::reserve_natural(len)?;
+            for index in 0..len {
+                values.push(
+                    init(index).map_err(|error| StorageBuildError::Initialize { index, error })?,
+                );
+            }
+            return Ok(Self {
+                backing: Backing::Vec(values),
+            });
+        }
         let mut buffer = AlignedAllocation::<T>::allocate(len, alignment)?;
         for index in 0..len {
             let value =

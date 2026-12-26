@@ -36,6 +36,7 @@ mod cholesky_update;
 mod householder;
 mod rz;
 mod triangular;
+mod tridiagonal;
 
 mod diagnostics;
 pub use diagnostics::{

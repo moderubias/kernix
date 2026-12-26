@@ -2,10 +2,11 @@
 
 ## 0.14.0
 
-- Add thin SVD and symmetric Jacobi eigendecomposition, sparse conjugate
+- Add thin SVD and symmetric eigendecomposition, sparse conjugate
   gradients and allocation-free CSR matrix-vector output reuse.
 - Add an optional kernix-vulkan backend and facade feature for f32 matmul
   with device-owned buffers, validation and explicit transfer boundaries.
+- Preserve naturally aligned initialized buffers when returning Vec storage.
 - Reuse packed QR storage when forming Q. Vectorize dense and sparse finite
   checks and multiple-RHS substitution, gather permuted RHS rows directly,
   specialize small AVX2/FMA tiles and improve contiguous contractions.

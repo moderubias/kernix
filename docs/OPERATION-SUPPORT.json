@@ -1922,7 +1922,7 @@
       "operation": "linalg::SymmetricEigen::factor",
       "vjp": "unsupported",
       "tape": [],
-      "contract": "Symmetric eigensystem. No recorded derivative.",
+      "contract": "Real symmetric eigensystem. No recorded derivative.",
       "tests": [
         "crates/kernix-ops/tests/spectral.rs::symmetric_eigen_reconstructs_real_indefinite_input"
       ]

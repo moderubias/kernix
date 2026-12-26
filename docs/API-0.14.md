@@ -19,7 +19,7 @@ wgpu dependency. kernix-core and kernix-ops remain independently usable.
 | Tall full-column-rank least squares | Qr | Thin Q and R plus packing and optional panel workspace |
 | Rank-deficient or underdetermined least squares | PivotedQr | Permutation, orthogonal factors and solve scratch |
 | Singular vectors or principal directions | Svd | Thin factors. Cyclic sweeps are intended for small and medium matrices |
-| Real symmetric eigenproblem | SymmetricEigen | Two square buffers while iterating |
+| Real symmetric eigenproblem | SymmetricEigen | Eigenvector buffer and O(n) scratch on the tridiagonal path |
 | Sparse symmetric positive-definite system | CsrMatrix::solve_cg | Solution and three scratch vectors, no dense expansion |
 | Repeated CSR products | CsrMatrix::matvec_into | Reusable caller-owned vector |
 | Repeated GPU products | Vulkan::matmul_into | Reusable device output, synchronous submission |
@@ -48,8 +48,10 @@ order. Vector signs and the choice of basis for repeated values can differ
 between implementations. Compare reconstruction and orthogonality instead
 of comparing the signs of individual entries.
 
-Jacobi sweeps stop after convergence or return a checked error at the sweep
-limit. Inputs and outputs must be finite. These are CPU operations and have
+The symmetric solver uses Householder tridiagonalization and shifted QL,
+with Jacobi rotations for tiny or extreme-range inputs. SVD uses one-sided
+Jacobi sweeps with a scaled fallback for extreme column norms. Both solvers
+report nonconvergence at the iteration limit. Inputs and outputs must be finite. These are CPU operations and have
 no recorded derivative. The existing PivotedQr method remains the preferred
 minimum-norm solve when singular vectors are unnecessary.
 

@@ -1,4 +1,4 @@
-//! Symmetric eigendecomposition using cyclic Jacobi sweeps.
+//! Symmetric eigendecomposition using tridiagonalization and implicit QL.
 use super::{
     LinalgError, LinalgFloat, TensorInput, check_finite, copy_matrix, eye, jacobi, max_abs, square,
 };
@@ -15,9 +15,10 @@ pub struct SymmetricEigen<T> {
 
 impl<T: LinalgFloat> SymmetricEigen<T> {
     /// Decompose a finite square matrix. The lower triangle is authoritative
-    /// after checking symmetry with the Cholesky tolerance. Cyclic sweeps
-    /// cost O(n³) each and use O(n²) memory. Returns an error after 64 sweeps
-    /// without convergence. Empty and one-element matrices are accepted.
+    /// after checking symmetry with the Cholesky tolerance. Householder
+    /// reduction and implicit QL use O(n³) time and O(n) scratch in addition
+    /// to the factors. Tiny or extreme-range inputs use Jacobi rotations.
+    /// Nonconvergence is reported. Empty and one-element inputs are accepted.
     ///
     /// ```
     /// use kernix_core::tensor::Tensor;
@@ -40,6 +41,18 @@ impl<T: LinalgFloat> SymmetricEigen<T> {
                 }
                 data[j * n + i] = value;
             }
+        }
+        let scale = max_abs(data);
+        if n >= 3
+            && scale > T::zero()
+            && (scale * T::from_count(n) * T::from_count(16)).is_finite()
+            && scale * T::EPSILON > T::zero()
+        {
+            let mut values = Tensor::<T>::zeros([n])?;
+            super::tridiagonal::factor(data, values.storage_slice_mut())?;
+            sort(values.storage_slice_mut(), data);
+            a.transpose_in_place()?;
+            return Ok(Self { values, vectors: a });
         }
         let mut vectors = eye::<T>(n)?.into_storage_vec();
         let mut converged = false;
@@ -93,18 +106,7 @@ impl<T: LinalgFloat> SymmetricEigen<T> {
         for i in 0..n {
             d[i] = data[i * n + i];
         }
-        for i in 0..n {
-            let mut j = i;
-            for k in i + 1..n {
-                if d[k] < d[j] {
-                    j = k;
-                }
-            }
-            if j != i {
-                d.swap(i, j);
-                jacobi::swap(&mut vectors, n, i, j);
-            }
-        }
+        sort(d, &mut vectors);
         Ok(Self {
             values,
             vectors: Tensor::from_vec(vectors, Kahen::new([n, n])?, Order::F)?,
@@ -118,5 +120,21 @@ impl<T: LinalgFloat> SymmetricEigen<T> {
     /// Column-major orthonormal eigenvectors of shape `[n,n]`.
     pub fn vectors(&self) -> &Tensor<T> {
         &self.vectors
+    }
+}
+
+fn sort<T: LinalgFloat>(d: &mut [T], vectors: &mut [T]) {
+    let n = d.len();
+    for i in 0..n {
+        let mut j = i;
+        for k in i + 1..n {
+            if d[k] < d[j] {
+                j = k;
+            }
+        }
+        if j != i {
+            d.swap(i, j);
+            jacobi::swap(vectors, n, i, j);
+        }
     }
 }

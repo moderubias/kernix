@@ -263,3 +263,19 @@ fn storage_mutable_view_preserves_exclusive_borrowing() {
     }
     assert_eq!(s.as_slice(), &[100, 20, 30, 400]);
 }
+
+#[test]
+fn natural_initializers_transfer_their_allocation_into_vec() {
+    let a = CpuStorage::try_from_fn(65, align_of::<u64>(), |i| i as u64).unwrap();
+    let ptr = a.as_slice().as_ptr();
+    let owned = a.into_vec();
+    assert_eq!(owned.as_ptr(), ptr);
+    assert_eq!(owned[64], 64);
+    let b =
+        CpuStorage::try_from_fn_fallible(7, align_of::<String>(), |i| Ok::<_, ()>(i.to_string()))
+            .unwrap();
+    let ptr = b.as_slice().as_ptr();
+    let v = b.into_vec();
+    assert_eq!(v.as_ptr(), ptr);
+    assert_eq!(v[6], "6");
+}

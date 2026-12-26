@@ -254,7 +254,7 @@ No operation silently detaches: unsupported recording requires explicit caller c
 | `linalg::Svd::singular_values` | not_applicable | — | Access to an existing factor or iterative result, outside the tape. |
 | `linalg::Svd::u` | not_applicable | — | Access to an existing factor or iterative result, outside the tape. |
 | `linalg::Svd::vt` | not_applicable | — | Access to an existing factor or iterative result, outside the tape. |
-| `linalg::SymmetricEigen::factor` | unsupported | — | Symmetric eigensystem. No recorded derivative. |
+| `linalg::SymmetricEigen::factor` | unsupported | — | Real symmetric eigensystem. No recorded derivative. |
 | `linalg::SymmetricEigen::values` | not_applicable | — | Access to an existing factor or iterative result, outside the tape. |
 | `linalg::SymmetricEigen::vectors` | not_applicable | — | Access to an existing factor or iterative result, outside the tape. |
 | `sparse::CgSolution::converged` | not_applicable | — | Access to an existing factor or iterative result, outside the tape. |

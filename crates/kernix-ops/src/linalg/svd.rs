@@ -115,28 +115,10 @@ fn orthogonalize<T: LinalgFloat>(
             for q in p + 1..r {
                 let x = &columns[p * h..(p + 1) * h];
                 let y = &columns[q * h..(q + 1) * h];
-                let (sx, nx) = jacobi::norm_parts(x);
-                let (sy, ny) = jacobi::norm_parts(y);
-                if sx == T::zero() || sy == T::zero() {
+                let Some((xx, yy, xy)) = moments(x, y, threshold)? else {
                     continue;
-                }
-                let mut inner = T::zero();
-                for (&a, &b) in x.iter().zip(y) {
-                    inner += (a / sx) * (b / sy);
-                }
-                if !inner.is_finite() {
-                    return Err(LinalgError::NonFinite);
-                }
-                if inner.abs() <= threshold * nx * ny {
-                    continue;
-                }
-                let scale = if sx > sy { sx } else { sy };
-                let (a, b) = (sx / scale, sy / scale);
-                let cross = inner * a * b;
-                if cross == T::zero() {
-                    return Err(LinalgError::Invalid("Jacobi rotation underflow"));
-                }
-                let (_, c, s) = jacobi::rotation((a * nx) * (a * nx), (b * ny) * (b * ny), cross);
+                };
+                let (_, c, s) = jacobi::rotation(xx, yy, xy);
                 jacobi::rotate(columns, h, p, q, c, s);
                 jacobi::rotate(right, r, p, q, c, s);
                 changed = true;
@@ -150,6 +132,68 @@ fn orthogonalize<T: LinalgFloat>(
     Err(LinalgError::Invalid(
         "one-sided Jacobi iteration did not converge",
     ))
+}
+
+// Accumulate the three local inner products in one pass. No full Gram
+// matrix is formed. Recompute at independent scales if squaring a column
+// could overflow or lose precision in the subnormal range.
+fn moments<T: LinalgFloat>(
+    x: &[T],
+    y: &[T],
+    threshold: T,
+) -> Result<Option<(T, T, T)>, LinalgError> {
+    let mut xx = [T::zero(); 4];
+    let mut yy = [T::zero(); 4];
+    let mut xy = [T::zero(); 4];
+    let mut xs = x.chunks_exact(4);
+    let mut ys = y.chunks_exact(4);
+    for (a, b) in xs.by_ref().zip(ys.by_ref()) {
+        for lane in 0..4 {
+            xx[lane] += a[lane] * a[lane];
+            yy[lane] += b[lane] * b[lane];
+            xy[lane] += a[lane] * b[lane];
+        }
+    }
+    let sum = |v: [T; 4]| (v[0] + v[1]) + (v[2] + v[3]);
+    let (mut aa, mut bb, mut ab) = (sum(xx), sum(yy), sum(xy));
+    for (&a, &b) in xs.remainder().iter().zip(ys.remainder()) {
+        aa += a * a;
+        bb += b * b;
+        ab += a * b;
+    }
+    if aa.is_finite()
+        && bb.is_finite()
+        && ab.is_finite()
+        && aa * T::EPSILON > T::zero()
+        && bb * T::EPSILON > T::zero()
+    {
+        if ab.abs() <= threshold * aa.sqrt() * bb.sqrt() {
+            return Ok(None);
+        }
+        return Ok(Some((aa, bb, ab)));
+    }
+    let (sx, nx) = jacobi::norm_parts(x);
+    let (sy, ny) = jacobi::norm_parts(y);
+    if sx == T::zero() || sy == T::zero() {
+        return Ok(None);
+    }
+    let mut inner = T::zero();
+    for (&a, &b) in x.iter().zip(y) {
+        inner += (a / sx) * (b / sy);
+    }
+    if !inner.is_finite() {
+        return Err(LinalgError::NonFinite);
+    }
+    if inner.abs() <= threshold * nx * ny {
+        return Ok(None);
+    }
+    let scale = if sx > sy { sx } else { sy };
+    let (a, b) = (sx / scale, sy / scale);
+    let cross = inner * a * b;
+    if cross == T::zero() {
+        return Err(LinalgError::Invalid("Jacobi rotation underflow"));
+    }
+    Ok(Some(((a * nx) * (a * nx), (b * ny) * (b * ny), cross)))
 }
 
 /// Two passes of modified Gram-Schmidt on coordinate vectors fill null columns.
