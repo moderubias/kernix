@@ -1,22 +1,36 @@
-# Public API freeze
+# API compatibility
 
-The public API of `kernix`, `kernix-core` and `kernix-ops` is frozen at 0.13.0
-(tag `v0.13.0`, source `7c11b2165b0cb7b523db4d938a36f1396396a138`).
-Existing downstream projects must continue compiling without source edits.
+The compatibility floor for kernix, kernix-core and kernix-ops is 0.13.0
+(tag v0.13.0, source 7c11b2165b0cb7b523db4d938a36f1396396a138).
+Existing downstream code must continue compiling without source edits.
+The approved 0.14 minor release adds spectral and sparse solvers and an
+optional Vulkan backend. Existing features and defaults are unchanged.
 
-Patch releases fix bugs, improve numerical accuracy and optimize internal
-execution. They do not add, remove or rename public items, alter signatures,
-trait requirements, feature names/defaults, serialization formats or documented
-shape/stride/error contracts. Rust 1.86 and no_std remain supported. Any future
-API extension/change requires an explicit separate decision by the maintainer;
-it must never be bundled into a performance patch.
+Patch releases preserve every public item, signature, trait requirement,
+feature, default, serialization format and documented shape, stride and
+error contract. The CPU crates retain Rust 1.86 and no_std with alloc.
+A public addition requires a separate minor release decision.
 
-CI runs `python tools/check_api.py` against the fixed 0.13.0 baseline with an
-explicit patch policy, for all features and no defaults, across all three crates.
-Do not advance this baseline with each release: that could hide accumulated
-compatibility regressions. This checks source incompatibilities, not an exact
-inventory freeze or numerical equivalence. Review must additionally reject public
-additions and contract changes; regression tests cover execution semantics.
+CI runs python tools/check_api.py with a patch compatibility policy, both
+all features and no defaults. The three pre-existing crates keep their
+0.13.0 baseline. kernix-vulkan first ships in 0.14.0 and cannot be compared
+against 0.13. Add a separate 0.14 baseline for its subsequent patches without
+moving the older baseline. Source compatibility checks complement explicit
+review of public additions and numerical behavior.
+
+## Module boundaries
+
+Use kernix-core for shape, layout, storage and device contracts. kernix-ops
+implements CPU algorithms over those contracts. kernix-vulkan implements the
+same device and matrix traits. kernix re-exports these capabilities and owns
+the recording, training and checkpoint layers. Users can select only the
+lower layers or enable the Vulkan feature explicitly.
+
+Production Rust modules have one responsibility and a 400-line maximum.
+CI checks this limit, crate dependency direction and actual default and
+no-default CPU graphs. The limit is a review boundary. Code size, dependency
+compilation and runtime memory are separate measurements. Moving functions
+between files does not by itself make a program faster.
 
 Floating last bits and execution costs can change within documented tolerances.
-Benchmarks must retain accuracy checks, prior-version comparisons and any losses.
+Retain accuracy checks, comparable measurements and regressions.

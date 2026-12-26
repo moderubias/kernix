@@ -45,7 +45,8 @@ pub use kernix_ops::linalg;
 /// ```
 pub mod prelude {
     pub use crate::linalg::{
-        Cholesky, LinalgError, Lu, PivotedQr, Qr, least_squares, residual_norm, solve,
+        Cholesky, LinalgError, Lu, PivotedQr, Qr, Svd, SymmetricEigen, least_squares,
+        residual_norm, solve,
     };
     pub use crate::{
         CsrMatrix, Kahen, Kotei, Matrix, MatrixStorage, Order, Shape, Tensor, TensorError,
@@ -53,3 +54,7 @@ pub mod prelude {
         tensor,
     };
 }
+
+/// Optional hardware Vulkan acceleration. No GPU runtime is needed by default.
+#[cfg(feature = "vulkan")]
+pub use kernix_vulkan as vulkan;

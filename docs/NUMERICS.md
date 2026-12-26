@@ -233,12 +233,36 @@ workspace is opaque and not included in Rust allocation probes. The portable CPU
 remains the default. Dimensions passed to the SDK fit signed32-bit integers; empty
 products are handled without BLAS. The optional SDK bridge needs an Apple C toolchain.
 
-## Small dense kernels (0.11.1)
+See the [API and performance audit](UX-PERFORMANCE-AUDIT.md) and
+[paired CPU measurements](../benchmarks/audit-0.13.1/README.md) for recent
+kernel changes and the experimental [Vulkan backend](../experiments/vulkan/README.md).
+
+## Finite validation
+
+Dense factor/solve and sparse validation can check independent elements in
+blocks of 256. With x86-64/std and runtime AVX2, blocks use vectorized
+predicates. The check visits every element of a block before deciding whether
+to stop. It rejects NaN and both infinities without a floating maximum reduction.
+The numerical accumulation order and error variants are unchanged.
+
+## Multiple right-hand sides
+
+LU gathers the permuted right-hand side directly into one fallibly reserved
+output buffer. Above four columns the triangular solver updates a whole row,
+reusing each output load for up to four successive coefficients. With std on
+x86-64, widths of at least 16 can use AVX after runtime detection. SIMD lanes
+correspond to independent columns. Each column retains increasing-k subtraction
+and separate multiply and subtract operations. The fallback uses the same order.
+
+## Small dense kernels
 
 On x86-64 with `std`, runtime AVX2 and FMA support enables a bounded no-packing
 path for dense f32/f64 products: rows 4–32, contraction 4–64, columns at most 16
-in complete tiles of 16 (f32) or 8 (f64). Four rows and two SIMD vectors per row
-reuse each loaded right-hand tile. Remaining rows use smaller specializations;
+in complete tiles of 16 (f32) or 8 (f64). The exact 32×32 by 32×32 and 16×32 by 32×16
+cases use this path with fixed four-row slices and no packing. Other products
+with more than 16 columns stay on the general engine.
+Four rows and two SIMD vectors per row reuse each loaded right-hand tile.
+Remaining rows use smaller specializations;
 column tails outside those tiles retain the general engine. Exact input/output
 lengths are checked before dispatch. No aligned-input assumption is made.
 

@@ -88,6 +88,11 @@ impl<T: LinalgFloat> Workspace<T> {
         check_finite(t).is_ok()
     }
 
+    pub(super) fn reflector(&self, k: usize) -> &[T] {
+        let start = (k - self.start) * self.m;
+        &self.v[start + k + 1..start + self.m]
+    }
+
     // Produce V op(T) V^T A in disjoint scratch. The caller commits only after
     // every subtraction is finite; unsupported/range-limited kernels can decline
     // without changing A, then individual reflectors remain a valid fallback.

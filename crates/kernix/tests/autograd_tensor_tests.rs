@@ -665,3 +665,33 @@ fn large_matmul_gradients_use_positive_transpose_kernels_without_changing_the_ap
         }
     }
 }
+
+#[test]
+fn shared_square_preserves_accumulation_order_and_rejects_overflow() {
+    let mut tape = Tape::new();
+    let x = tape
+        .variable(Tensor::from_values([1], vec![1.0f64]).unwrap())
+        .unwrap();
+    let square = tape.mul(&x, &x).unwrap();
+    let big = tape
+        .constant(Tensor::from_values([1], vec![2f64.powi(53)]).unwrap())
+        .unwrap();
+    let y = tape.mul(&x, &big).unwrap();
+    let z = tape.add(&square, &y).unwrap();
+    let g = tape
+        .backward_with(&z, &Tensor::from_values([1], vec![1.]).unwrap())
+        .unwrap();
+    // 2^53 + 1 + 1 rounds twice. Grouping as 2^53 + 2 is observably different.
+    assert_eq!(
+        g.get(&x).unwrap().unwrap().storage_slice(),
+        &[2f64.powi(53)]
+    );
+    let prior = tape
+        .backward_with(&square, &Tensor::from_values([1], vec![3.]).unwrap())
+        .unwrap();
+    assert!(
+        tape.backward_with(&square, &Tensor::from_values([1], vec![f64::MAX]).unwrap())
+            .is_err()
+    );
+    assert_eq!(prior.get(&x).unwrap().unwrap().storage_slice(), &[6.]);
+}

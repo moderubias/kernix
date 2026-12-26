@@ -161,10 +161,12 @@ macro_rules! floating {
                     return false;
                 };
                 #[cfg(all(feature = "std", target_arch = "x86_64", not(miri)))]
-                if (4..=32).contains(&m)
+                let small = (4..=32).contains(&m)
                     && (4..=64).contains(&k)
                     && ($columns..=16).contains(&n)
-                    && n % $columns == 0
+                    && n % $columns == 0;
+                #[cfg(all(feature = "std", target_arch = "x86_64", not(miri)))]
+                if (small || (m, k, n) == (32, 32, 32))
                     && std::arch::is_x86_feature_detected!("avx2")
                     && std::arch::is_x86_feature_detected!("fma")
                 {

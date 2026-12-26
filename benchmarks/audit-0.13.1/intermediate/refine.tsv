@@ -1,0 +1,17 @@
+workload	version	pairs	median_paired_ratio	wins
+cholesky_rank_downdate_256_f64	final	6	0.98317	4
+cholesky_rank_downdate_256_f64	simd	6	0.56029	6
+cholesky_rank_update_256_f64	final	6	0.95506	4
+cholesky_rank_update_256_f64	simd	6	0.56139	6
+matmul_32_f64	final	6	0.73424	6
+matmul_32_f64	simd	6	0.789	5
+matmul_batched_4x16x32x16_f32	final	6	1.05916	2
+matmul_batched_4x16x32x16_f32	simd	6	0.71683	6
+matmul_batched_4x16x32x16_f64	final	6	1.25699	3
+matmul_batched_4x16x32x16_f64	simd	6	0.83085	3
+sparse_matmul_512x32_f32	final	6	1.08459	2
+sparse_matmul_512x32_f32	simd	6	0.84622	4
+sparse_matmul_512x32_f64	final	6	1.18131	1
+sparse_matmul_512x32_f64	simd	6	0.79363	6
+sparse_matvec_2048_f64	final	6	1.18349	2
+sparse_matvec_2048_f64	simd	6	0.62266	5

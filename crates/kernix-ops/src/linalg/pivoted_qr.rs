@@ -1,5 +1,5 @@
 //! Column-pivoted QR and minimum-norm solves without normal equations.
-use super::{LinalgError, LinalgFloat, apply_reflector, check_finite, max_abs, rz::Rz};
+use super::{LinalgError, LinalgFloat, check_finite, householder, max_abs, rz::Rz};
 use crate::{FloatMath, TensorInput};
 use alloc::vec::Vec;
 use kernix_core::{shape::Kahen, tensor::Tensor};
@@ -30,27 +30,7 @@ pub struct PivotedQr<T: LinalgFloat> {
     relative_tolerance: T,
 }
 
-// Scaled sum of squares avoids overflow/underflow of unscaled squares.
-fn norm_parts<T: LinalgFloat>(column: &[T]) -> (T, T) {
-    let scale = max_abs(column);
-    if scale == T::zero() {
-        return (T::zero(), T::zero());
-    }
-    let mut lanes = [T::zero(); 4];
-    let mut chunks = column.chunks_exact(4);
-    for values in chunks.by_ref() {
-        for i in 0..4 {
-            let ratio = values[i] / scale;
-            lanes[i] += ratio * ratio;
-        }
-    }
-    let mut sum = (lanes[0] + lanes[1]) + (lanes[2] + lanes[3]);
-    for &value in chunks.remainder() {
-        let ratio = value / scale;
-        sum += ratio * ratio;
-    }
-    (scale, FloatMath::sqrt(sum))
-}
+use super::jacobi::norm_parts;
 fn column_norm<T: LinalgFloat>(column: &[T]) -> Result<T, LinalgError> {
     let (scale, unit) = norm_parts(column);
     let norm = scale * unit;
@@ -128,11 +108,7 @@ impl<T: LinalgFloat> PivotedQr<T> {
         let mut packed = Tensor::<T>::zeros([n, m])?.into_storage_vec();
         if let Some(values) = contiguous {
             check_finite(values)?;
-            for (j, col) in packed.chunks_exact_mut(m).enumerate() {
-                for (i, value) in col.iter_mut().enumerate() {
-                    *value = values[i * n + j];
-                }
-            }
+            householder::transpose(values, &mut packed, m, n);
         } else {
             for (j, col) in packed.chunks_exact_mut(m).enumerate() {
                 for (i, value) in col.iter_mut().enumerate() {
@@ -196,8 +172,8 @@ impl<T: LinalgFloat> PivotedQr<T> {
             packed[k * m + k] = -sign * norm;
             let (done, remaining) = packed.split_at_mut((k + 1) * m);
             let reflector = &done[k * m + k + 1..(k + 1) * m];
-            for (offset, column) in remaining.chunks_exact_mut(m).enumerate() {
-                apply_reflector(&mut column[k..], reflector, tau[k]);
+            householder::project(remaining, m, k, reflector, tau[k]);
+            for (offset, column) in remaining.chunks_exact(m).enumerate() {
                 let j = k + 1 + offset;
                 if norms[j] != T::zero() {
                     // Remove the eliminated component from the current estimate.
@@ -219,21 +195,6 @@ impl<T: LinalgFloat> PivotedQr<T> {
             }
         }
         check_finite(&packed)?;
-        let mut columns = Tensor::<T>::zeros([thin, m])?.into_storage_vec();
-        for i in 0..thin {
-            columns[i * m + i] = T::one();
-        }
-        for k in (0..thin).rev() {
-            let reflector = &packed[k * m + k + 1..(k + 1) * m];
-            for column in columns.chunks_exact_mut(m).skip(k) {
-                apply_reflector(&mut column[k..], reflector, tau[k]);
-            }
-        }
-        for j in 0..thin {
-            for i in 0..m {
-                q.storage_slice_mut()[i * thin + j] = columns[j * m + i];
-            }
-        }
         let mut largest = T::zero();
         for i in 0..thin {
             for j in i..n {
@@ -250,6 +211,11 @@ impl<T: LinalgFloat> PivotedQr<T> {
                 diagonal > T::zero() && (tolerance == T::zero() || diagonal / largest > tolerance)
             })
             .count();
+        let columns = &mut packed[..thin * m];
+        for k in (0..thin).rev() {
+            householder::generate(columns, m, k, tau[k]);
+        }
+        householder::transpose(columns, q.storage_slice_mut(), thin, m);
         check_finite(q.storage_slice())?;
         check_finite(r.storage_slice())?;
         Ok(Self {

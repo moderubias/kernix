@@ -23,6 +23,7 @@ include = [
 ]
 
 [features]
+vulkan = ["std", "dep:kernix-vulkan"]
 default = ["std", "config"]
 portable-math = ["kernix-ops/portable-math"]
 std = ["kernix-core/std", "kernix-ops/std", "thiserror/std"]
@@ -33,6 +34,7 @@ accelerate = ["std", "kernix-ops/accelerate"]
 config = ["std", "dep:serde", "dep:toml"]
 
 [dependencies]
+kernix-vulkan = { version = "0.14.0", path = "../kernix-vulkan", optional = true }
 thiserror.workspace = true
 serde = { workspace = true, optional = true }
 toml = { version = "0.8", optional = true }
@@ -50,6 +52,11 @@ rustdoc-args = ["--cfg", "docsrs"]
 name = "train_patterns"
 required-features = ["std"]
 
+[[example]]
+name = "pretrained_mnist"
+required-features = ["std"]
+
 [dev-dependencies]
 ndarray = "0.17.2"
+safetensors = "0.8"
 serde_json.workspace = true

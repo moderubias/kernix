@@ -50,7 +50,7 @@ jobs:
           cargo test -p kernix-ops --target x86_64-unknown-linux-gnu
           --features parallel
           --test native_kernel_tests --test factorization_regressions --test diagnostics_tests --test pivoted_qr_tests
-          --test contraction_paths --test execution_tests --test blocked_cholesky_tests --test small_matmul_tests --test blocked_qr_tests --test cholesky_update_tests --test many_rhs_tests
+          --test contraction_paths --test execution_tests --test blocked_cholesky_tests --test small_matmul_tests --test blocked_qr_tests --test cholesky_update_tests --test many_rhs_tests --test solve_many --test spectral --test cg
           --locked
         env:
           RUSTFLAGS: -Zsanitizer=address
@@ -72,7 +72,15 @@ jobs:
           tool: cargo-llvm-cov@0.9.1
       - name: Remove stale workspace coverage objects
         run: cargo llvm-cov clean
+      - name: Provide a headless Vulkan adapter for the backend tests
+        run: |
+          if ! ls /usr/share/vulkan/icd.d/lvp*.json >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y libvulkan1 mesa-vulkan-drivers
+          fi
       - name: Require the measured library line-coverage floor
+        env:
+          KERNIX_TEST_SOFTWARE_VULKAN: '1'
         run: >-
           cargo llvm-cov --workspace --all-features --locked
           --target x86_64-unknown-linux-gnu --json --summary-only

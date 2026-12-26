@@ -2,8 +2,10 @@
 
 Kernix is a general linear algebra and tensor library. Numerical analysis, data
 processing, simulations and neural models use the same validated shape/layout
-foundation. This guide follows the public 0.13 API; the linked rustdoc contains
+foundation. This guide follows the public 0.14 API; the linked rustdoc contains
 function-specific types, errors and runnable examples. The project is experimental.
+
+See [the 0.14 guide](API-0.14.md) for spectral and sparse solvers and Vulkan.
 
 ## Choose the layer
 
@@ -192,6 +194,12 @@ decomposition derivatives, general integer gather/scatter VJPs and arbitrary cal
 Domain failures or nonfinite gradients return errors rather than silently updating
 parameters. ReLU at zero uses derivative zero; max-pool ties follow the documented
 first-winner convention. Normalization has a free inference API, not a tape API.
+
+## Load pretrained weights
+
+For a working example with external weights, see [pretrained MNIST](PRETRAINED.md).
+The example reads F32 SafeTensors and constructs `nn::Linear` layers directly.
+Use the Kernix checkpoint functions below for weights and optimizer state saved by Kernix.
 
 ## Update, save and resume
 

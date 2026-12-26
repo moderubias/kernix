@@ -1,7 +1,7 @@
 # kernix-ops
 
 Portable CPU tensor operations for [Kernix](https://github.com/moderubias/kernix).
-Use `kernix = "0.13.0"` for the complete public facade, or add `kernix-ops` and
+Use `kernix` for the complete public facade, or add `kernix-ops` and
 `kernix-core` directly. The crate supports `no_std` with `alloc`; the `std` feature
 is enabled by default. No BLAS, GPU driver or system math library is required.
 
@@ -17,7 +17,7 @@ Ok(())
 ```
 
 Inputs use logical indexing, so strided, reversed, C/F-order and broadcast views
-have the same mathematical contract. Outputs allocate C-contiguous CPU storage.
+have the same mathematical contract. Most tensor outputs use C order. Svd::u and SymmetricEigen::vectors expose column-major factors.
 Native arithmetic follows Rust scalar semantics; use `checked_*` for checked
 integers. Finite-only reductions/softmax return indexed errors on nonfinite data.
 Floating precision is finite, and no implicit dtype promotion occurs.
@@ -27,10 +27,10 @@ contractions, structural transforms, indexing, sorting and stable activations.
 See https://docs.rs/kernix-ops for contracts and runnable function examples.
 Dense f32/f64 GEMM uses checked native Rust kernels; ordered reference
 matmul and compensated sums remain explicit choices. `linalg` provides pivoted LU,
-Cholesky, Householder QR, solves, inverse/determinants and least squares. `neural`
+Cholesky, Householder QR, solves, inverse/determinants and least squares. Thin SVD, symmetric eigendecomposition and CSR conjugate gradients are available in 0.14. `neural`
 provides convolution/pooling/losses; `vision` provides borrowed RGB preprocessing.
 The facade adds explicit autodiff, trainable layers, optimizers and checkpoints.
-There is no GPU backend. Native kernels can change floating accumulation order.
+The optional kernix-vulkan crate implements device multiplication. Native kernels can change floating accumulation order.
 Large dense f32/f64 products on x86-64/std may use serial gemm engines with runtime
 SIMD checks. Packing can allocate and retain thread-local scratch until thread exit;
 ordered matmul avoids native packing. See the [numerical contracts](https://github.com/moderubias/kernix/blob/main/docs/NUMERICS.md)

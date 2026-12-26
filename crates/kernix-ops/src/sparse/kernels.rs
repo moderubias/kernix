@@ -97,8 +97,9 @@ impl<T: FloatMath + MatmulElement> CsrMatrix<T> {
         let mut heap = BinaryHeap::new();
         heap.try_reserve_exact(width)?;
         for row in 0..self.shape[0] {
-            for pa in self.ptr[row]..self.ptr[row + 1] {
-                let k = self.indices[pa];
+            let start = self.ptr[row];
+            for (offset, &k) in self.indices[start..self.ptr[row + 1]].iter().enumerate() {
+                let pa = start + offset;
                 let pb = rhs.ptr[k];
                 let end = rhs.ptr[k + 1];
                 if pb < end {

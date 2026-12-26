@@ -7,7 +7,7 @@ records the runner's actual CPU/backend and retains raw distributions and readab
 reports as artifacts. Hosted runner labels do not guarantee Intel versus AMD;
 dedicated machines and repeatable ARM tuning remain work to do.
 
-`python tools/check_api.py` compares all three packages against the immutable
+`python tools/check_api.py` compares the three original packages against the immutable
 v0.13.0 source, both with all features and without default features. The explicit
 patch policy rejects removals/signature incompatibilities
 independently of the next 0.x version. Its JSON report records baseline/current
@@ -16,21 +16,16 @@ underlying tool currently has no stable structured findings output, so diagnosti
 are retained as text rather than parsed into guessed API changes. Static checking
 cannot establish mathematical or performance compatibility.
 
-The [public API freeze](API-STABILITY.md) also prohibits additions and feature/
+The [API compatibility policy](API-STABILITY.md) also prohibits additions and feature/
 contract changes without a separate explicit maintainer decision.
 
 `python tools/check_advisories.py` audits both lockfiles and retains unfiltered
-RustSec JSON. The library lockfile has no vulnerability exceptions. Both dependency
-trees currently include the unmaintained `paste` warning RUSTSEC-2024-0436 through
-numerical dependencies; this warning is visible, not a clean-maintenance claim.
-
-Candle 0.11 requires zip 8.6. The comparator harness constructs synthetic tensors
-and does not load or extract archives. A narrow, expiring development-only exception
-covers RUSTSEC-2026-0367/0368/0369 for exactly zip 8.6.0, until 2026-11-22. Full
-findings remain in the audit artifact. Unknown advisories, another package/version,
-runtime occurrences and expiry fail the gate. Track the [upstream release issue](https://github.com/huggingface/candle/issues/4043);
-remove exceptions when a compatible release uses patched zip. Do not alter a
-comparator's numerical source or silently substitute a framework version.
+RustSec JSON. Any reported vulnerability fails CI for either lockfile.
+The reports also retain the [maintenance warning for paste](https://rustsec.org/advisories/RUSTSEC-2024-0436.html).
+The benchmark harness now pins Candle 0.11.1 with zip 9.x. This removes the
+old comparator-only exceptions for zip 8.6. Archived results retain their original
+comparator versions and driver lockfiles. Compare new measurements only after
+checking the recorded dependency versions.
 
 AddressSanitizer exercises native checked wrappers, decomposition regressions, pivoted minimum-norm solves and
 condition/refinement diagnostics, contiguous contractions, explicit parallel execution and

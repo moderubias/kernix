@@ -1,0 +1,29 @@
+2e0c100c062ac340ed8f096d8b161f5b451d8c94a571b412480c4c9f4fba0b72  simd-time
+000000000038ec60 <kernix_ops::linalg::triangular::solve_avx::<f64, <kernix_ops::linalg::Lu<f64>>::solve<kernix_core::tensor::owned::Tensor<f64>>::{closure#0}>>:
+  38ef86:	c4 41 55 59 0c c7    	vmulpd (%r15,%rax,8),%ymm5,%ymm9
+  38ef8c:	c4 41 3d 5c c1       	vsubpd %ymm9,%ymm8,%ymm8
+  38ef91:	c5 4d 59 4c c5 00    	vmulpd 0x0(%rbp,%rax,8),%ymm6,%ymm9
+  38ef97:	c4 41 45 59 14 c4    	vmulpd (%r12,%rax,8),%ymm7,%ymm10
+  38ef9d:	c4 41 3d 5c c1       	vsubpd %ymm9,%ymm8,%ymm8
+  38efa2:	c4 41 3d 5c c2       	vsubpd %ymm10,%ymm8,%ymm8
+  38efa7:	c4 41 5d 59 4c c5 00 	vmulpd 0x0(%r13,%rax,8),%ymm4,%ymm9
+  38efae:	c4 41 3d 5c c1       	vsubpd %ymm9,%ymm8,%ymm8
+  38f1c4:	c4 c1 6d 59 34 c7    	vmulpd (%r15,%rax,8),%ymm2,%ymm6
+  38f1ca:	c5 e5 5c de          	vsubpd %ymm6,%ymm3,%ymm3
+  38f1ce:	c4 c1 6d 59 74 c7 20 	vmulpd 0x20(%r15,%rax,8),%ymm2,%ymm6
+00000000003a5bb0 <kernix_ops::all_finite::vector::<f64>>:
+  3a5c40:	c4 21 75 54 14 07    	vandpd (%rdi,%r8,1),%ymm1,%ymm10
+  3a5c46:	c5 2d c2 d2 0c       	vcmpneq_oqpd %ymm2,%ymm10,%ymm10
+  3a5c5a:	c4 21 75 54 54 07 20 	vandpd 0x20(%rdi,%r8,1),%ymm1,%ymm10
+  3a5c61:	c5 2d c2 d2 0c       	vcmpneq_oqpd %ymm2,%ymm10,%ymm10
+  3a5c75:	c4 21 75 54 54 07 40 	vandpd 0x40(%rdi,%r8,1),%ymm1,%ymm10
+  3a5c7c:	c5 2d c2 d2 0c       	vcmpneq_oqpd %ymm2,%ymm10,%ymm10
+  3a5c91:	c4 21 75 54 54 07 60 	vandpd 0x60(%rdi,%r8,1),%ymm1,%ymm10
+00000000003a5d60 <kernix_ops::all_finite::vector::<f32>>:
+  3a5dd2:	c5 dc 54 37          	vandps (%rdi),%ymm4,%ymm6
+  3a5ddc:	c5 cc c2 f5 0c       	vcmpneq_oqps %ymm5,%ymm6,%ymm6
+  3a5de1:	c5 dc 54 7f 20       	vandps 0x20(%rdi),%ymm4,%ymm7
+  3a5de6:	c5 c4 c2 fd 0c       	vcmpneq_oqps %ymm5,%ymm7,%ymm7
+  3a5deb:	c5 5c 54 47 40       	vandps 0x40(%rdi),%ymm4,%ymm8
+  3a5df0:	c5 3c c2 c5 0c       	vcmpneq_oqps %ymm5,%ymm8,%ymm8
+  3a5df5:	c5 5c 54 4f 60       	vandps 0x60(%rdi),%ymm4,%ymm9

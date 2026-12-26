@@ -39,20 +39,24 @@ mod allocations {
         {
             return;
         }
-        let a = [0.5; 16 * 32];
-        let b = [0.25; 32 * 16];
-        let mut out64 = [f64::NAN; 16 * 16];
-        let mut out32 = [f32::NAN; 16 * 16];
-        let af = a.map(|v| v as f32);
-        let bf = b.map(|v| v as f32);
-        COUNT.with(|c| c.set(Some(0)));
-        let ok64 = f64::try_dense_matmul(&a, &b, &mut out64, 16, 32, 16);
-        let ok32 = f32::try_dense_matmul(&af, &bf, &mut out32, 16, 32, 16);
-        let count = COUNT.with(|c| c.replace(None));
-        assert!(ok64 && ok32);
-        assert_eq!(count, Some(0));
-        assert_eq!(out64, [4.0; 16 * 16]);
-        assert_eq!(out32, [4.0; 16 * 16]);
+        fn check<const N: usize, const INPUT: usize, const OUTPUT: usize>() {
+            let a = [0.5; INPUT];
+            let b = [0.25; INPUT];
+            let mut out64 = [f64::NAN; OUTPUT];
+            let mut out32 = [f32::NAN; OUTPUT];
+            let af = a.map(|v| v as f32);
+            let bf = b.map(|v| v as f32);
+            COUNT.with(|c| c.set(Some(0)));
+            let ok64 = f64::try_dense_matmul(&a, &b, &mut out64, N, 32, N);
+            let ok32 = f32::try_dense_matmul(&af, &bf, &mut out32, N, 32, N);
+            let count = COUNT.with(|c| c.replace(None));
+            assert!(ok64 && ok32);
+            assert_eq!(count, Some(0));
+            assert_eq!(out64, [4.0; OUTPUT]);
+            assert_eq!(out32, [4.0; OUTPUT]);
+        }
+        check::<16, 512, 256>();
+        check::<32, 1024, 1024>();
     }
 }
 

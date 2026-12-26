@@ -8,6 +8,8 @@
 //! Sparse products can fill in: use [`Matrix::matmul_with_limit`] to bound output
 //! entries. All constructors/operations allocate fallibly. Sparse algebra is not
 //! recorded by Tape; converting to a dense tensor is explicit.
+mod cg;
+pub use cg::CgSolution;
 mod kernels;
 mod matrix;
 mod storage;
@@ -84,7 +86,7 @@ fn payload<T>(rows: usize, entries: usize) -> Result<usize, SparseError> {
         .ok_or(SparseError::SizeOverflow)
 }
 fn finite<T: crate::FloatMath>(values: &[T]) -> Result<(), SparseError> {
-    if values.iter().all(|&v| v.is_finite()) {
+    if crate::all_finite(values) {
         Ok(())
     } else {
         Err(SparseError::NonFinite)

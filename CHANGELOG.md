@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.14.0
+
+- Add thin SVD and symmetric Jacobi eigendecomposition, sparse conjugate
+  gradients and allocation-free CSR matrix-vector output reuse.
+- Add an optional kernix-vulkan backend and facade feature for f32 matmul
+  with device-owned buffers, validation and explicit transfer boundaries.
+- Reuse packed QR storage when forming Q. Vectorize dense and sparse finite
+  checks and multiple-RHS substitution, gather permuted RHS rows directly,
+  specialize small AVX2/FMA tiles and improve contiguous contractions.
+- Split large modules and enforce dependency boundaries in CI.
+- Update the comparison harness and verify the solver and pretrained examples.
+
 ## 0.13.1
 
 - Fix MSE underflow when individually divided subnormal squared differences all

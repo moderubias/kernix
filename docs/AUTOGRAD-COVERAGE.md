@@ -1,4 +1,4 @@
-# Forward and reverse-mode coverage (0.13 series)
+# Forward and reverse-mode coverage (0.14 series)
 
 Generated from `OPERATION-SUPPORT.json`; run `python tools/check_operation_support.py`.
 
@@ -250,6 +250,20 @@ No operation silently detaches: unsupported recording requires explicit caller c
 | `sparse::Matrix::payload_bytes` | not_applicable | — | Checked construction, inspection, ownership transfer or explicit representation conversion; no recording. |
 | `sparse::Matrix::sparse` | not_applicable | — | Checked construction, inspection, ownership transfer or explicit representation conversion; no recording. |
 | `sparse::Matrix::storage_kind` | not_applicable | — | Checked construction, inspection, ownership transfer or explicit representation conversion; no recording. |
+| `linalg::Svd::factor` | unsupported | — | Thin one-sided Jacobi SVD. No recorded derivative. |
+| `linalg::Svd::singular_values` | not_applicable | — | Access to an existing factor or iterative result, outside the tape. |
+| `linalg::Svd::u` | not_applicable | — | Access to an existing factor or iterative result, outside the tape. |
+| `linalg::Svd::vt` | not_applicable | — | Access to an existing factor or iterative result, outside the tape. |
+| `linalg::SymmetricEigen::factor` | unsupported | — | Symmetric eigensystem. No recorded derivative. |
+| `linalg::SymmetricEigen::values` | not_applicable | — | Access to an existing factor or iterative result, outside the tape. |
+| `linalg::SymmetricEigen::vectors` | not_applicable | — | Access to an existing factor or iterative result, outside the tape. |
+| `sparse::CgSolution::converged` | not_applicable | — | Access to an existing factor or iterative result, outside the tape. |
+| `sparse::CgSolution::into_solution` | not_applicable | — | Access to an existing factor or iterative result, outside the tape. |
+| `sparse::CgSolution::iterations` | not_applicable | — | Access to an existing factor or iterative result, outside the tape. |
+| `sparse::CgSolution::relative_residual` | not_applicable | — | Access to an existing factor or iterative result, outside the tape. |
+| `sparse::CgSolution::solution` | not_applicable | — | Access to an existing factor or iterative result, outside the tape. |
+| `sparse::CsrMatrix::matvec_into` | unsupported | — | Writes a caller-owned vector. No recorded derivative. |
+| `sparse::CsrMatrix::solve_cg` | unsupported | — | Iterative SPD solve with verified residual. No recorded derivative. |
 
 The checker detects missing/new exports, stale Tape method names, duplicate rows,
 unclassified recording methods and missing regression-test evidence. It does not

@@ -231,6 +231,25 @@ where
                     parameter: "contiguous capability length mismatch",
                 });
             }
+            // Visit adjacent right-hand columns together. Each output still
+            // receives exactly one pair of clones per increasing inner index.
+            // Avoid reloading the output row for vector or very narrow products.
+            if n >= 4 && k > 1 {
+                let mut out =
+                    Tensor::from_fn(result_shape, Order::C, align_of::<T>(), |_| T::zero())?;
+                for (row, left) in out
+                    .storage_slice_mut()
+                    .chunks_exact_mut(n)
+                    .zip(a.chunks_exact(k))
+                {
+                    for (x, right) in left.iter().zip(b.chunks_exact(n)) {
+                        for (sum, y) in row.iter_mut().zip(right) {
+                            *sum += x.clone() * y.clone();
+                        }
+                    }
+                }
+                return Ok(out);
+            }
             let mut linear = 0;
             return Ok(Tensor::from_fn(
                 result_shape,

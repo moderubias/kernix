@@ -1,0 +1,88 @@
+0 END cargo fmt --all -- --check
+0 END cargo test --workspace --locked
+0 END cargo test --workspace --all-features --locked
+0 END cargo run -p kernix --example train_patterns --locked
+0 END cargo test -p kernix --example pretrained_mnist --locked
+0 END cargo run -p kernix --example temporal_state --locked
+0 END cargo run -p kernix --example sparse --locked
+0 END python tools/check_doc_examples.py
+0 END python tools/check_ergonomics.py
+0 END python tools/check_operation_support.py
+0 END cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+0 END cargo check -p kernix --no-default-features --locked
+0 END cargo doc --workspace --all-features --no-deps --locked
+0 END cargo +1.86.0 check --workspace --locked
+0 END python tools/check_ergonomics.py --toolchain 1.86.0
+0 END cargo check -p kernix --no-default-features --target wasm32-unknown-unknown --locked
+0 END cargo check -p kernix --no-default-features --target i686-unknown-linux-gnu --locked
+0 END cargo check -p kernix --no-default-features --target aarch64-unknown-linux-gnu --locked
+0 END python tools/check_ergonomics.py --target wasm32-unknown-unknown
+0 END python tools/check_ergonomics.py --target i686-unknown-linux-gnu
+0 END python tools/check_ergonomics.py --target aarch64-unknown-linux-gnu
+0 END cargo fmt --manifest-path benchmarks/harness/Cargo.toml -- --check
+0 END cargo test --manifest-path benchmarks/harness/Cargo.toml --locked
+0 END cargo test --manifest-path benchmarks/harness/Cargo.toml --locked --features allocation-counting -- --test-threads=1
+0 END cargo clippy --manifest-path benchmarks/harness/Cargo.toml --all-targets --locked -- -D warnings
+0 END cargo clippy --manifest-path benchmarks/harness/Cargo.toml --all-targets --all-features --locked -- -D warnings
+0 END cargo run --manifest-path benchmarks/harness/Cargo.toml --locked -- matmul_sum_backward_32x16x8_f64 candle first
+0 END cargo run --manifest-path benchmarks/harness/Cargo.toml --locked -- qr_96x32_f64 faer first
+
+Linux x86_64 workspace totals including doctests
+590 passed cargo test --workspace --locked
+596 passed cargo test --workspace --all-features --locked
+2 passed cargo test -p kernix --example pretrained_mnist --locked
+20 passed python tools/check_doc_examples.py
+5 passed python tools/check_ergonomics.py
+5 passed python tools/check_ergonomics.py --toolchain 1.86.0
+14 passed cargo test --manifest-path benchmarks/harness/Cargo.toml --locked
+9 passed cargo test --manifest-path benchmarks/harness/Cargo.toml --locked --features allocation-counting -- --test-threads=1
+
+Local Python unittest suites (isolated environment)
+Ran 8 tests in 0.315s
+
+OK
+Ran 40 tests in 38.512s
+
+OK
+
+Additional downstream doc check including UX-PERFORMANCE-AUDIT.md
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+cargo-semver-checks 0.51.0, patch policy against v0.13.0
+
+final-all-features.log
+    Checking kernix v0.13.0 -> v0.13.1 (assume patch change)
+     Checked [   0.032s] 229 checks: 229 pass, 31 skip
+     Summary no semver update required
+    Checking kernix-core v0.13.0 -> v0.13.1 (assume patch change)
+     Checked [   0.061s] 229 checks: 229 pass, 31 skip
+     Summary no semver update required
+    Checking kernix-ops v0.13.0 -> v0.13.1 (assume patch change)
+     Checked [   0.052s] 229 checks: 229 pass, 31 skip
+     Summary no semver update required
+
+final-only-explicit-features.log
+    Checking kernix v0.13.0 -> v0.13.1 (assume patch change)
+     Checked [   0.040s] 229 checks: 229 pass, 31 skip
+     Summary no semver update required
+    Checking kernix-core v0.13.0 -> v0.13.1 (assume patch change)
+     Checked [   0.062s] 229 checks: 229 pass, 31 skip
+     Summary no semver update required
+    Checking kernix-ops v0.13.0 -> v0.13.1 (assume patch change)
+     Checked [   0.058s] 229 checks: 229 pass, 31 skip
+     Summary no semver update required
+
+Hardware test (release)
+
+running 1 test
+Vulkan device: Intel(R) Graphics (ADL GT2)
+test tiled_product_and_errors ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
+
+Additional portability checks
+7 passed cargo test --locked --no-default-features -p kernix-ops --lib --test solve_many --test contraction_paths
+0 END cargo +1.86.0 check --locked --workspace --all-features
+0 END cargo +1.86.0 check --locked --all-targets (experiments/vulkan)
+0 END cargo clippy --locked --all-targets -- -D warnings (experiments/vulkan)
+0 END cargo fmt -- --check (experiments/vulkan)

@@ -1,0 +1,20 @@
+[package]
+name = "kernix-vulkan"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Optional Vulkan compute backend for Kernix f32 matrices."
+readme = "README.md"
+include = ["src/**", "tests/**", "examples/**", "README.md", "LICENSE", "LICENSES/**", "KIYOSHIMA.json"]
+
+[dependencies]
+kernix-core = { workspace = true, features = ["std"] }
+kernix-ops = { workspace = true, features = ["std"] }
+wgpu = { version = "25", default-features = false, features = ["vulkan", "wgsl"] }
+pollster = "0.4"
+bytemuck = "1"
+
+[lints]
+workspace = true

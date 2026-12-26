@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "series": "0.13",
+  "series": "0.14",
   "operations": [
     {
       "operation": "Tensor::permute",
@@ -402,7 +402,7 @@
       "operation": "linalg::Cholesky::rank_one_downdate",
       "vjp": "unsupported",
       "tape": [],
-      "contract": "Owned factor modification; no Tape recording API. O(n\u00b2), finite checks and transactional failure.",
+      "contract": "Owned factor modification; no Tape recording API. O(n²), finite checks and transactional failure.",
       "tests": [
         "crates/kernix-ops/tests/cholesky_update_tests.rs::updates_downdates_reconstruct_solve_and_preserve_inputs"
       ]
@@ -411,7 +411,7 @@
       "operation": "linalg::Cholesky::rank_one_update",
       "vjp": "unsupported",
       "tape": [],
-      "contract": "Owned factor modification; no Tape recording API. O(n\u00b2), finite checks and transactional failure.",
+      "contract": "Owned factor modification; no Tape recording API. O(n²), finite checks and transactional failure.",
       "tests": [
         "crates/kernix-ops/tests/cholesky_update_tests.rs::updates_downdates_reconstruct_solve_and_preserve_inputs"
       ]
@@ -1880,6 +1880,132 @@
       "contract": "Checked construction, inspection, ownership transfer or explicit representation conversion; no recording.",
       "tests": [
         "crates/kernix-ops/tests/sparse_tests.rs::auto_storage_preserves_dense_buffer_and_uses_exact_zero_memory_policy"
+      ]
+    },
+    {
+      "operation": "linalg::Svd::factor",
+      "vjp": "unsupported",
+      "tape": [],
+      "contract": "Thin one-sided Jacobi SVD. No recorded derivative.",
+      "tests": [
+        "crates/kernix-ops/tests/spectral.rs::thin_svd_rectangular_strides_and_scale"
+      ]
+    },
+    {
+      "operation": "linalg::Svd::singular_values",
+      "vjp": "not_applicable",
+      "tape": [],
+      "contract": "Access to an existing factor or iterative result, outside the tape.",
+      "tests": [
+        "crates/kernix-ops/tests/spectral.rs::thin_svd_rectangular_strides_and_scale"
+      ]
+    },
+    {
+      "operation": "linalg::Svd::u",
+      "vjp": "not_applicable",
+      "tape": [],
+      "contract": "Access to an existing factor or iterative result, outside the tape.",
+      "tests": [
+        "crates/kernix-ops/tests/spectral.rs::thin_svd_rectangular_strides_and_scale"
+      ]
+    },
+    {
+      "operation": "linalg::Svd::vt",
+      "vjp": "not_applicable",
+      "tape": [],
+      "contract": "Access to an existing factor or iterative result, outside the tape.",
+      "tests": [
+        "crates/kernix-ops/tests/spectral.rs::thin_svd_rectangular_strides_and_scale"
+      ]
+    },
+    {
+      "operation": "linalg::SymmetricEigen::factor",
+      "vjp": "unsupported",
+      "tape": [],
+      "contract": "Symmetric eigensystem. No recorded derivative.",
+      "tests": [
+        "crates/kernix-ops/tests/spectral.rs::symmetric_eigen_reconstructs_real_indefinite_input"
+      ]
+    },
+    {
+      "operation": "linalg::SymmetricEigen::values",
+      "vjp": "not_applicable",
+      "tape": [],
+      "contract": "Access to an existing factor or iterative result, outside the tape.",
+      "tests": [
+        "crates/kernix-ops/tests/spectral.rs::symmetric_eigen_reconstructs_real_indefinite_input"
+      ]
+    },
+    {
+      "operation": "linalg::SymmetricEigen::vectors",
+      "vjp": "not_applicable",
+      "tape": [],
+      "contract": "Access to an existing factor or iterative result, outside the tape.",
+      "tests": [
+        "crates/kernix-ops/tests/spectral.rs::symmetric_eigen_reconstructs_real_indefinite_input"
+      ]
+    },
+    {
+      "operation": "sparse::CgSolution::converged",
+      "vjp": "not_applicable",
+      "tape": [],
+      "contract": "Access to an existing factor or iterative result, outside the tape.",
+      "tests": [
+        "crates/kernix-ops/tests/cg.rs::tridiagonal_cg_checks_actual_residual"
+      ]
+    },
+    {
+      "operation": "sparse::CgSolution::into_solution",
+      "vjp": "not_applicable",
+      "tape": [],
+      "contract": "Access to an existing factor or iterative result, outside the tape.",
+      "tests": [
+        "crates/kernix-ops/tests/cg.rs::tridiagonal_cg_checks_actual_residual"
+      ]
+    },
+    {
+      "operation": "sparse::CgSolution::iterations",
+      "vjp": "not_applicable",
+      "tape": [],
+      "contract": "Access to an existing factor or iterative result, outside the tape.",
+      "tests": [
+        "crates/kernix-ops/tests/cg.rs::tridiagonal_cg_checks_actual_residual"
+      ]
+    },
+    {
+      "operation": "sparse::CgSolution::relative_residual",
+      "vjp": "not_applicable",
+      "tape": [],
+      "contract": "Access to an existing factor or iterative result, outside the tape.",
+      "tests": [
+        "crates/kernix-ops/tests/cg.rs::tridiagonal_cg_checks_actual_residual"
+      ]
+    },
+    {
+      "operation": "sparse::CgSolution::solution",
+      "vjp": "not_applicable",
+      "tape": [],
+      "contract": "Access to an existing factor or iterative result, outside the tape.",
+      "tests": [
+        "crates/kernix-ops/tests/cg.rs::tridiagonal_cg_checks_actual_residual"
+      ]
+    },
+    {
+      "operation": "sparse::CsrMatrix::matvec_into",
+      "vjp": "unsupported",
+      "tape": [],
+      "contract": "Writes a caller-owned vector. No recorded derivative.",
+      "tests": [
+        "crates/kernix-ops/tests/cg.rs::tridiagonal_cg_checks_actual_residual"
+      ]
+    },
+    {
+      "operation": "sparse::CsrMatrix::solve_cg",
+      "vjp": "unsupported",
+      "tape": [],
+      "contract": "Iterative SPD solve with verified residual. No recorded derivative.",
+      "tests": [
+        "crates/kernix-ops/tests/cg.rs::tridiagonal_cg_checks_actual_residual"
       ]
     }
   ]

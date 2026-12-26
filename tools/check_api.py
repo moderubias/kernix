@@ -20,9 +20,9 @@ def main():
     version=subprocess.check_output(['cargo','semver-checks','--version'],cwd=ROOT,text=True).strip()
     runs=[]
     # Keep the compatibility floor fixed even while patch versions advance.
-    # The written API freeze also prohibits additions; this tool checks breaks.
+    # The new Vulkan crate has no 0.13 baseline. Check all existing crates for breaks.
     for profile,features in [('all-features',['--all-features']),('no-default-features',['--only-explicit-features'])]:
-        command=['cargo','semver-checks','--workspace','--baseline-rev',baseline,
+        command=['cargo','semver-checks','--workspace','--exclude','kernix-vulkan','--baseline-rev',baseline,
                  '--release-type','patch','--color','never',*features]
         result=subprocess.run(command,cwd=ROOT,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,env=os.environ)
         runs.append(dict(profile=profile,command=command,exit_code=result.returncode,diagnostics=result.stdout))

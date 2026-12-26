@@ -2,6 +2,8 @@
 *.png binary
 *.ttf binary
 *.woff2 binary
+# Keep the generated reports out of GitHub language statistics and default diffs.
+benchmarks/results/** linguist-generated
 benchmarks/results/**/*.svg binary
 benchmarks/assets/OFL.txt -whitespace
 benchmarks/results/**/original-report.txt -whitespace

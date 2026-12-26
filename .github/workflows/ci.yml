@@ -11,6 +11,9 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
@@ -18,11 +21,14 @@ jobs:
       - run: cargo test --workspace --locked
       - run: cargo test --workspace --all-features --locked
       - run: cargo run -p kernix --example train_patterns --locked
+      - run: cargo test -p kernix --example pretrained_mnist --locked
       - run: cargo run -p kernix --example temporal_state --locked
       - run: cargo run -p kernix --example sparse --locked
       - run: python tools/check_doc_examples.py
       - run: python tools/check_ergonomics.py
       - run: python tools/check_operation_support.py
+      - run: python tools/check_modularity.py
+      - run: cargo test --locked --no-default-features -p kernix-ops --lib --test solve_many --test contraction_paths --test spectral --test cg
       - run: python -m unittest discover -s tools -p 'test_*.py'
       - run: python -m unittest discover -s benchmarks -p 'test_*.py'
       - run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings

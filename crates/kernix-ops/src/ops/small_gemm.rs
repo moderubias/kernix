@@ -54,6 +54,22 @@ macro_rules! kernel {
                 // Dispatch accepts only complete vector column tiles. Row tails
                 // use the const-generic specializations below, without overreads.
             }
+            // The fixed shapes have neither row nor column tails. Expose the
+            // exact extents to LLVM without widening general rectangular dispatch.
+            if (m, k, n) == (16, 32, 16) {
+                for (rows, output) in a.chunks_exact(128).zip(out.chunks_exact_mut(64)) {
+                    // SAFETY: four full rows and the validated 32×16 RHS.
+                    unsafe { tile::<4>(rows, b, output, 32, 16, 0) };
+                }
+                return;
+            }
+            if (m, k, n) == (32, 32, 32) {
+                for (rows, output) in a.chunks_exact(128).zip(out.chunks_exact_mut(128)) {
+                    // SAFETY: four full rows and the validated 32×32 RHS.
+                    unsafe { tile::<4>(rows, b, output, 32, 32, 0) };
+                }
+                return;
+            }
             let full = m / 4 * 4;
             for first in (0..full).step_by(4) {
                 // SAFETY: full tiles and the following tail partition the rows.

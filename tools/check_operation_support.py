@@ -36,6 +36,12 @@ def methods(source, typename):
     return found
 
 
+def module_source(directory, module):
+    """Read the root module and its private implementation files."""
+    files = [directory / (module + '.rs'), *sorted((directory / module).rglob('*.rs'))]
+    return '\n'.join(path.read_text(encoding='utf-8') for path in files)
+
+
 def discover(root=ROOT):
     ops = root / 'crates/kernix-ops/src'
     exports = code_only((ops / 'ops.rs').read_text(encoding='utf-8'))
@@ -45,7 +51,7 @@ def discover(root=ROOT):
     names.update(re.findall(r'^pub fn\s+(\w+)', code_only((ops / 'lib.rs').read_text(encoding='utf-8')), re.M))
     for match in re.finditer(r'pub use (\w+)::\{([^}]+)\};', exports):
         module, values = match.groups()
-        body = code_only((ops / 'ops' / (module + '.rs')).read_text(encoding='utf-8'))
+        body = code_only(module_source(ops / 'ops', module))
         declarations = set(re.findall(r'\bpub\s+fn\s+(\w+)', body))
         declarations.update(re.findall(
             r'^(?:binary_op|comparison|assign_op|checked_binary|float_unary)!\(\s*(\w+)',
@@ -55,21 +61,17 @@ def discover(root=ROOT):
                 raise ValueError(f'unrecognized function export: {module}::{name}')
             names.add(name)
     for module in ['neural', 'linalg']:
-        body = (ops / (module + '.rs')).read_text(encoding='utf-8')
+        body = module_source(ops, module)
         names.update(module + '::' + n for n in re.findall(r'^pub fn\s+(\w+)', code_only(body), re.M))
-    diagnostics = (ops / 'linalg/diagnostics.rs').read_text(encoding='utf-8')
-    names.update('linalg::' + n for n in re.findall(r'^pub fn\s+(\w+)', code_only(diagnostics), re.M))
-    names.update('linalg::RefinedSolution::' + n for n in methods(diagnostics, 'RefinedSolution'))
-    pivoted=(ops / 'linalg/pivoted_qr.rs').read_text(encoding='utf-8')
-    names.update('linalg::PivotedQr::'+n for n in methods(pivoted,'PivotedQr'))
-    for typename in ['Lu', 'Cholesky', 'Qr']:
-        names.update(f'linalg::{typename}::{n}' for n in methods((ops / 'linalg.rs').read_text(encoding='utf-8'), typename))
+    dense = module_source(ops, 'linalg')
+    for typename in ['Lu', 'Cholesky', 'Qr', 'PivotedQr', 'RefinedSolution', 'Svd', 'SymmetricEigen']:
+        names.update(f'linalg::{typename}::{n}' for n in methods(dense, typename))
     sparse = '\n'.join(p.read_text(encoding='utf-8') for p in sorted((ops / 'sparse').glob('*.rs')))
-    for typename in ['CsrMatrix', 'CscView', 'Matrix']:
+    for typename in ['CsrMatrix', 'CscView', 'Matrix', 'CgSolution']:
         names.update(f'sparse::{typename}::{name}' for name in methods(sparse, typename))
     names.update('vision::RgbFrame::' + n for n in methods((ops / 'vision.rs').read_text(encoding='utf-8'), 'RgbFrame'))
     names.update(['Tensor::reshape_view', 'Tensor::permute', 'Tensor::slice_axis'])
-    tape = methods((root / 'crates/kernix/src/autograd.rs').read_text(encoding='utf-8'), 'Tape') - CONTROL
+    tape = methods(module_source(root / 'crates/kernix/src', 'autograd'), 'Tape') - CONTROL
     return names, tape
 
 
