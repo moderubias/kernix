@@ -15,10 +15,10 @@ need a host C/C++ toolchain. None becomes a Kernix runtime requirement.
 
 ```sh
 python benchmarks/evidence.py unique-run --require-openblas
-python benchmarks/evidence.py unique-baseline --registry-baseline 0.5.0 --require-openblas
+python benchmarks/evidence.py unique-baseline --registry-baseline 0.14.0 --require-openblas
 ```
 
-The selected Python needs NumPy, ReportLab and Pillow. PNG/PDF charts and the standalone HTML report are rendered locally. `--require-openblas` rejects a different NumPy BLAS build rather
+The selected Python needs NumPy, SciPy, ReportLab and Pillow. PNG/PDF charts and the standalone HTML report are rendered locally. `--require-openblas` rejects a different NumPy BLAS build rather
 than silently substituting it. Use an environment with an optimized NumPy wheel
 or a documented vendor build. The NumPy build supplies its recorded BLAS backend; macOS Accelerate is supported
 with verified same-worker-thread control. GPU baselines are not provided. Candle CPU supplies the equivalent automatic-differentiation case;
@@ -29,9 +29,10 @@ working-tree changes, checks the revision again afterward, and archives committe
 bytes. It records source/tree IDs, archive and executable SHA-256, dependency tree,
 actual driver manifest/lockfile, compiler versions/flags, CPU/RAM/governor, thread
 limits and NumPy backend configuration. Results are created at a unique local
-ignored path; existing runs are never overwritten. Copy a completed official run
-into `benchmarks/results/<run>/` only after measurement. That later report commit
-is distinct from the measured source commit, which is named in its metadata.
+ignored path; existing runs are never overwritten. Keep generated reports in `web/` and
+attach the full data bundle to a release. Only the compact peer comparison
+and its CSV, chart and compressed inputs belong on main. Report commits
+are distinct from the measured source revision in the metadata.
 
 The registry-baseline mode pins all three Kernix packages to the requested exact
 version. It retains the generated driver and resolved lockfile, preventing a newer
@@ -294,16 +295,14 @@ NumPy controller's source hash and verified thread settings must match; separate
 linked Mach-O binary hashes remain recorded as provenance. Historical records
 without controller source identity retain strict binary comparison.
 
-## Presentation archive (2026-10-24)
+## Historical presentation archive
 
-[Open the archive](../benchmarks/results/index.html) for all 53 retained reports:
-45 measurement runs and eight paired-process studies. The redesign changes only
-presentation; it neither reruns workers nor changes any recorded measurements.
-Original report commentary is retained beside each run as `original-report.txt`;
-original `DETAILS.md`, JSON, source snapshots and driver locks stay byte-identical.
-The archive's [integrity manifest](../benchmarks/results/presentation-integrity.json)
-records their SHA-256 values. Earlier instructions to retain historical *presentation*
-unchanged are superseded by this explicit archive-wide redesign; evidence remains immutable.
+[The archive](../benchmarks/results/README.md) contains 77 measurement runs
+and 24 paired-process studies through 0.13.1. The original 3,758 files,
+including raw measurements, locks, source snapshots, charts, PDF and HTML,
+are pinned to v0.14.0. Tests on main exercise all 8,362 medians and 419
+paired intervals through a compact fixture extracted with `benchmarks/history.py`.
+The historical files remain available for independent verification.
 
 HTML uses embedded, licensed IBM Plex Sans and works offline. Charts use direct
 labels, zero-based latency bars and a consistent distinction between default Kernix,
@@ -325,7 +324,9 @@ The presentation tools are development dependencies, outside the published crate
 
 ```sh
 python -m pip install -r benchmarks/requirements.txt
-python benchmarks/archive.py
+mkdir -p web/history
+git archive v0.14.0 benchmarks/results | tar -xf - -C web/history
+python benchmarks/archive.py --root web/history/benchmarks/results
 python -m unittest discover -s benchmarks -p 'test_*.py'
 ```
 

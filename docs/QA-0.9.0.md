@@ -89,9 +89,9 @@ or forward-error guarantee. Neither decomposition has an autodiff VJP.
 
 ## Local performance evidence
 
-[100-case candidate](../benchmarks/results/0.9.0-final/README.md),
-[exact 0.8.0 registry baseline, 88 cases](../benchmarks/results/0.8.0-registry-090/README.md),
-and [nine paired process blocks](../benchmarks/results/0.9.0-paired-final/README.md)
+[100-case candidate](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.9.0-final/README.md),
+[exact 0.8.0 registry baseline, 88 cases](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.8.0-registry-090/README.md),
+and [nine paired process blocks](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.9.0-paired-final/README.md)
 retain individual/batch/first-use observations, accuracy checks, allocation probes,
 source/manifest/lock snapshots, binary hashes and backend metadata. The old version
 lacks the four new workloads; no substitute is presented as historical Kernix.
@@ -150,10 +150,10 @@ Microseconds, Kernix / NumPy for GEMM and minimum-norm solving; Kernix / faer fo
 
 | Host | GEMM 128 f64 | GEMM 128 f32 | Minimum norm 64×32 rank16 | Minimum norm 32×64 rank32 | Pivoted QR 256×64 | Report |
 |---|---:|---:|---:|---:|---:|---|
-| AMD EPYC 7763 64-Core Processor, Linux | 92.974 / 101.749 | 46.076 / 48.992 | 66.464 / 102.662 | 106.679 / 185.075 | 849.293 / 344.391 | [100 cases](../benchmarks/results/runner-ubuntu-latest-39980084433/README.md) |
-| Neoverse-N2, Linux | 210.410 / 196.011 | 94.506 / 100.065 | 76.059 / 93.706 | 114.616 / 176.460 | 786.763 / 474.936 | [100 cases](../benchmarks/results/runner-ubuntu-24.04-arm-39980084433/README.md) |
-| AMD EPYC 9V74 80-Core Processor, Windows | 80.300 / 102.100 | 40.500 / 46.900 | 90.800 / 85.600 | 153.400 / 159.000 | 752.700 / 320.200 | [100 cases](../benchmarks/results/runner-windows-latest-39980084433/README.md) |
-| Apple M1 (Virtual), macOS | 102.541 / 17.667 | 52.459 / 6.125 | 51.250 / 81.000 | 95.917 / 136.125 | 605.417 / 309.791 | [100 cases](../benchmarks/results/runner-macos-latest-39980084433/README.md) |
+| AMD EPYC 7763 64-Core Processor, Linux | 92.974 / 101.749 | 46.076 / 48.992 | 66.464 / 102.662 | 106.679 / 185.075 | 849.293 / 344.391 | [100 cases](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-ubuntu-latest-39980084433/README.md) |
+| Neoverse-N2, Linux | 210.410 / 196.011 | 94.506 / 100.065 | 76.059 / 93.706 | 114.616 / 176.460 | 786.763 / 474.936 | [100 cases](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-ubuntu-24.04-arm-39980084433/README.md) |
+| AMD EPYC 9V74 80-Core Processor, Windows | 80.300 / 102.100 | 40.500 / 46.900 | 90.800 / 85.600 | 153.400 / 159.000 | 752.700 / 320.200 | [100 cases](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-windows-latest-39980084433/README.md) |
+| Apple M1 (Virtual), macOS | 102.541 / 17.667 | 52.459 / 6.125 | 51.250 / 81.000 | 95.917 / 136.125 | 605.417 / 309.791 | [100 cases](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-macos-latest-39980084433/README.md) |
 
 Minimum-norm fixtures win most of these measured NumPy comparisons, with the
 algorithm/cutoff differences described above. The Windows rank-16 case loses

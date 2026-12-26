@@ -255,6 +255,8 @@ def main():
         "--root", type=Path, default=Path(__file__).with_name("results")
     )
     args = parser.parse_args()
+    if not any(args.root.glob("*/raw.json")):
+        parser.error("Pass --root pointing at an extracted archive. See docs/BENCHMARKING.md.")
     result = rebuild(args.root)
     print(
         "Verified:",

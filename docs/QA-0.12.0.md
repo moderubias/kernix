@@ -2,8 +2,8 @@
 
 0.12 preserves existing public signatures and generic scalar bounds, speeds up
 reusable multi-RHS solves and large thin QR, and adds owned Cholesky rank-one
-updates/downdates. The [local report](../benchmarks/results/0.12.0-final/README.md)
-and [complete archive](../benchmarks/results/README.md) include exact source values,
+updates/downdates. The [local report](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.12.0-final/README.md)
+and [complete archive](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/README.md) include exact source values,
 readable workload charts and separate version/library comparisons.
 
 ## Implementation and costs

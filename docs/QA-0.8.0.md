@@ -70,9 +70,9 @@ runtime, other-version and expired findings fail. See [assurance policy](ASSURAN
 
 ## Local before/after evidence
 
-[88-case candidate](../benchmarks/results/0.8.0-clean-18b91c6/README.md),
-[exact 0.7.3 baseline](../benchmarks/results/0.7.3-registry-fix080/README.md) and
-[nine paired process repetitions](../benchmarks/results/0.8.0-paired-final/README.md)
+[88-case candidate](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.8.0-clean-18b91c6/README.md),
+[exact 0.7.3 baseline](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.7.3-registry-fix080/README.md) and
+[nine paired process repetitions](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.8.0-paired-final/README.md)
 retain raw observations, source snapshots, actual manifests/locks and binary hashes.
 Each ordinary run shuffles workers, warms at least eight calls and 10 ms, and
 separates per-call p50/p95/p99 from batch means. The paired bootstrap resamples
@@ -111,10 +111,10 @@ within-host comparisons, not a ranking of hardware or statistically paired runs:
 
 | Host | NumPy backend | 128 f64 | 128 f32 | Report |
 |---|---|---:|---:|---|
-| AMD EPYC 7763, Linux VM | OpenBLAS | 93.687 / 100.990 | 46.287 / 48.983 | [88 cases](../benchmarks/results/runner-ubuntu-latest-39719312815/README.md) |
-| Neoverse N2, Linux VM | OpenBLAS | 225.569 / 194.635 | 97.833 / 99.833 | [88 cases](../benchmarks/results/runner-ubuntu-24.04-arm-39719312815/README.md) |
-| AMD EPYC 7763, Windows VM | OpenBLAS | 137.700 / 100.800 | 76.000 / 56.200 | [88 cases](../benchmarks/results/runner-windows-latest-39719312815/README.md) |
-| Apple M1 virtual, macOS | Accelerate, verified single-thread policy | 103.166 / 16.125 | 53.917 / 6.083 | [88 cases](../benchmarks/results/runner-macos-latest-39720416210/README.md) |
+| AMD EPYC 7763, Linux VM | OpenBLAS | 93.687 / 100.990 | 46.287 / 48.983 | [88 cases](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-ubuntu-latest-39719312815/README.md) |
+| Neoverse N2, Linux VM | OpenBLAS | 225.569 / 194.635 | 97.833 / 99.833 | [88 cases](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-ubuntu-24.04-arm-39719312815/README.md) |
+| AMD EPYC 7763, Windows VM | OpenBLAS | 137.700 / 100.800 | 76.000 / 56.200 | [88 cases](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-windows-latest-39719312815/README.md) |
+| Apple M1 virtual, macOS | Accelerate, verified single-thread policy | 103.166 / 16.125 | 53.917 / 6.083 | [88 cases](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-macos-latest-39720416210/README.md) |
 
 These results expose substantial Apple and Windows gaps; no claim of universal
 leadership is supported. Further work needs actual backend/dispatch/kernel

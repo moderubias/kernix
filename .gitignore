@@ -25,3 +25,7 @@ __pycache__/
 /fuzz/corpus/
 /fuzz/artifacts/
 /fuzz/coverage/
+
+# Render reports in web/. Only legacy links live under results.
+/benchmarks/results/*
+!/benchmarks/results/README.md

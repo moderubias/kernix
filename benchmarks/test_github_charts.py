@@ -7,6 +7,7 @@ import tempfile
 import unittest
 
 import archive
+import history
 import github_charts as g
 import presentation as p
 from test_presentation import sample
@@ -61,7 +62,9 @@ class GithubChartsTests(unittest.TestCase):
             self.assertNotEqual(g.filename(w), g.filename(w + "x"))
 
     def test_every_workload_gets_a_github_chart_link_and_group(self):
-        records = archive.entries(Path(__file__).with_name("results"))
+        records = list(history.records())
+        self.assertEqual(len(records), 101)
+        self.assertEqual(sum(len(r["data"]["results"]) for r in records if r["paired"]), 419)
         for record in records:
             if record["paired"]:
                 shown = [
@@ -96,7 +99,8 @@ class GithubChartsTests(unittest.TestCase):
         import report
         from reportlab.pdfbase.pdfmetrics import stringWidth
 
-        records = archive.entries(Path(__file__).with_name("results"))
+        records = list(history.records())
+        self.assertEqual(len(records), 101)
         for record in records:
             h = dict(
                 label=report.label,

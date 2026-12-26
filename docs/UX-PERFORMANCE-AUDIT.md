@@ -18,7 +18,7 @@
 ## Как читать результаты
 
 Проверены 77 архивов raw.json, 8362 записи, из них 207 в старой схеме.
-Отдельно приведены данные для каждого из 51 сценария [0.13.1-final](../benchmarks/results/0.13.1-final/DETAILS.md).
+Отдельно приведены данные для каждого из 51 сценария [0.13.1-final](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.13.1-final/DETAILS.md).
 Из 46 с конкурентами 14 дали Kernix минимальную медиану или ничью. Это счёт
 сценариев, не рейтинг библиотек. Размеры, хосты, число потоков, границы таймера
 и конкуренты менялись. Ранние валидаторы могли пропустить NaN, см.
@@ -385,116 +385,116 @@ std для wasm32, i686, aarch64 и совместимость трёх крей
 
 | Архив | Все записи | Kernix | С отчётом аллокатора | Минимум | Некорректный p50 |
 |---|---:|---:|---:|---:|---:|
-| [0.1.1](../benchmarks/results/0.1.1/raw.json) | 15 | 5 | 0 | 0/5 | 0 |
-| [0.10.0-final](../benchmarks/results/0.10.0-final/raw.json) | 108 | 31 | 31 | 9/26 | 0 |
-| [0.10.0-registry-011](../benchmarks/results/0.10.0-registry-011/raw.json) | 116 | 34 | 34 | 14/29 | 0 |
-| [0.11.0-final](../benchmarks/results/0.11.0-final/raw.json) | 116 | 34 | 34 | 14/29 | 0 |
-| [0.11.0-registry-0111](../benchmarks/results/0.11.0-registry-0111/raw.json) | 119 | 35 | 35 | 11/30 | 0 |
-| [0.11.1-final](../benchmarks/results/0.11.1-final/raw.json) | 119 | 35 | 35 | 14/30 | 0 |
-| [0.11.1-registry-0120](../benchmarks/results/0.11.1-registry-0120/raw.json) | 149 | 43 | 43 | 12/38 | 0 |
-| [0.12.0-final](../benchmarks/results/0.12.0-final/raw.json) | 152 | 46 | 46 | 13/41 | 0 |
-| [0.12.0-git-0130](../benchmarks/results/0.12.0-git-0130/raw.json) | 170 | 46 | 46 | 14/41 | 0 |
-| [0.13.0-final](../benchmarks/results/0.13.0-final/raw.json) | 175 | 51 | 51 | 15/46 | 0 |
-| [0.13.0-registry-0131](../benchmarks/results/0.13.0-registry-0131/raw.json) | 51 | 51 | 51 | 0/0 | 0 |
-| [0.13.1-final](../benchmarks/results/0.13.1-final/raw.json) | 175 | 51 | 51 | 14/46 | 0 |
-| [0.2.0](../benchmarks/results/0.2.0/raw.json) | 21 | 7 | 0 | 0/7 | 0 |
-| [0.3.0](../benchmarks/results/0.3.0/raw.json) | 27 | 9 | 0 | 1/9 | 0 |
-| [0.4.0](../benchmarks/results/0.4.0/raw.json) | 38 | 13 | 0 | 5/13 | 0 |
-| [0.4.0-openblas](../benchmarks/results/0.4.0-openblas/raw.json) | 38 | 13 | 0 | 4/13 | 0 |
-| [0.5.0](../benchmarks/results/0.5.0/raw.json) | 53 | 18 | 0 | 3/18 | 0 |
-| [0.5.0-registry-041f2a1](../benchmarks/results/0.5.0-registry-041f2a1/raw.json) | 40 | 9 | 9 | 1/9 | 0 |
-| [0.6.0-clean-041f2a1](../benchmarks/results/0.6.0-clean-041f2a1/raw.json) | 40 | 9 | 9 | 1/9 | 0 |
-| [0.6.0-registry-aa7347a](../benchmarks/results/0.6.0-registry-aa7347a/raw.json) | 43 | 10 | 10 | 1/10 | 0 |
-| [0.7.0-clean-aa7347a](../benchmarks/results/0.7.0-clean-aa7347a/raw.json) | 50 | 14 | 14 | 3/13 | 0 |
-| [0.7.0-registry-4f60380](../benchmarks/results/0.7.0-registry-4f60380/raw.json) | 50 | 14 | 14 | 3/13 | 0 |
-| [0.7.1-clean-4f60380](../benchmarks/results/0.7.1-clean-4f60380/raw.json) | 50 | 14 | 14 | 5/13 | 0 |
-| [0.7.1-registry-5067333](../benchmarks/results/0.7.1-registry-5067333/raw.json) | 62 | 16 | 16 | 5/15 | 0 |
-| [0.7.2-clean-5067333](../benchmarks/results/0.7.2-clean-5067333/raw.json) | 62 | 16 | 16 | 8/15 | 0 |
-| [0.7.2-registry-bc459f4](../benchmarks/results/0.7.2-registry-bc459f4/raw.json) | 80 | 19 | 19 | 8/18 | 0 |
-| [0.7.3-clean-bc459f4](../benchmarks/results/0.7.3-clean-bc459f4/raw.json) | 80 | 19 | 19 | 9/18 | 0 |
-| [0.7.3-registry-fix080](../benchmarks/results/0.7.3-registry-fix080/raw.json) | 88 | 21 | 21 | 9/20 | 0 |
-| [0.8.0-clean-18b91c6](../benchmarks/results/0.8.0-clean-18b91c6/raw.json) | 88 | 21 | 21 | 10/20 | 0 |
-| [0.8.0-registry-090](../benchmarks/results/0.8.0-registry-090/raw.json) | 88 | 21 | 21 | 9/20 | 0 |
-| [0.9.0-final](../benchmarks/results/0.9.0-final/raw.json) | 100 | 25 | 25 | 11/24 | 0 |
-| [0.9.0-registry-010](../benchmarks/results/0.9.0-registry-010/raw.json) | 108 | 31 | 31 | 11/26 | 0 |
-| [baseline-0.1.0](../benchmarks/results/baseline-0.1.0/raw.json) | 15 | 5 | 0 | 0/5 | 0 |
-| [baseline-macos-latest-40059566395](../benchmarks/results/baseline-macos-latest-40059566395/raw.json) | 116 | 34 | 34 | 7/29 | 0 |
-| [baseline-macos-latest-40161751367](../benchmarks/results/baseline-macos-latest-40161751367/raw.json) | 123 | 35 | 35 | 8/30 | 0 |
-| [baseline-macos-latest-40270611933](../benchmarks/results/baseline-macos-latest-40270611933/raw.json) | 153 | 43 | 43 | 8/38 | 0 |
-| [baseline-macos-latest-40289723446](../benchmarks/results/baseline-macos-latest-40289723446/raw.json) | 174 | 46 | 46 | 8/41 | 0 |
-| [baseline-ubuntu-24.04-arm-40059566395](../benchmarks/results/baseline-ubuntu-24.04-arm-40059566395/raw.json) | 116 | 34 | 34 | 8/29 | 0 |
-| [baseline-ubuntu-24.04-arm-40161751367](../benchmarks/results/baseline-ubuntu-24.04-arm-40161751367/raw.json) | 119 | 35 | 35 | 14/30 | 0 |
-| [baseline-ubuntu-24.04-arm-40270611933](../benchmarks/results/baseline-ubuntu-24.04-arm-40270611933/raw.json) | 149 | 43 | 43 | 14/38 | 0 |
-| [baseline-ubuntu-24.04-arm-40289723446](../benchmarks/results/baseline-ubuntu-24.04-arm-40289723446/raw.json) | 170 | 46 | 46 | 14/41 | 0 |
-| [baseline-ubuntu-latest-40059566395](../benchmarks/results/baseline-ubuntu-latest-40059566395/raw.json) | 116 | 34 | 34 | 11/29 | 0 |
-| [baseline-ubuntu-latest-40161751367](../benchmarks/results/baseline-ubuntu-latest-40161751367/raw.json) | 119 | 35 | 35 | 14/30 | 0 |
-| [baseline-ubuntu-latest-40270611933](../benchmarks/results/baseline-ubuntu-latest-40270611933/raw.json) | 149 | 43 | 43 | 8/38 | 0 |
-| [baseline-ubuntu-latest-40289723446](../benchmarks/results/baseline-ubuntu-latest-40289723446/raw.json) | 170 | 46 | 46 | 13/41 | 0 |
-| [baseline-windows-latest-40059566395](../benchmarks/results/baseline-windows-latest-40059566395/raw.json) | 116 | 34 | 34 | 12/29 | 0 |
-| [baseline-windows-latest-40161751367](../benchmarks/results/baseline-windows-latest-40161751367/raw.json) | 119 | 35 | 35 | 14/30 | 0 |
-| [baseline-windows-latest-40270611933](../benchmarks/results/baseline-windows-latest-40270611933/raw.json) | 149 | 43 | 43 | 13/38 | 0 |
-| [baseline-windows-latest-40289723446](../benchmarks/results/baseline-windows-latest-40289723446/raw.json) | 170 | 46 | 46 | 16/41 | 0 |
-| [runner-macos-latest-39720416210](../benchmarks/results/runner-macos-latest-39720416210/raw.json) | 88 | 21 | 21 | 5/20 | 0 |
-| [runner-macos-latest-39980084433](../benchmarks/results/runner-macos-latest-39980084433/raw.json) | 100 | 25 | 25 | 7/24 | 0 |
-| [runner-macos-latest-40000558153](../benchmarks/results/runner-macos-latest-40000558153/raw.json) | 108 | 31 | 31 | 8/26 | 0 |
-| [runner-macos-latest-40059566395](../benchmarks/results/runner-macos-latest-40059566395/raw.json) | 120 | 34 | 34 | 7/29 | 0 |
-| [runner-macos-latest-40161751367](../benchmarks/results/runner-macos-latest-40161751367/raw.json) | 123 | 35 | 35 | 7/30 | 0 |
-| [runner-macos-latest-40270611933](../benchmarks/results/runner-macos-latest-40270611933/raw.json) | 156 | 46 | 46 | 7/41 | 0 |
-| [runner-macos-latest-40289723446](../benchmarks/results/runner-macos-latest-40289723446/raw.json) | 179 | 51 | 51 | 8/46 | 0 |
-| [runner-ubuntu-24.04-arm-39719312815](../benchmarks/results/runner-ubuntu-24.04-arm-39719312815/raw.json) | 88 | 21 | 21 | 5/20 | 0 |
-| [runner-ubuntu-24.04-arm-39980084433](../benchmarks/results/runner-ubuntu-24.04-arm-39980084433/raw.json) | 100 | 25 | 25 | 7/24 | 0 |
-| [runner-ubuntu-24.04-arm-40000558153](../benchmarks/results/runner-ubuntu-24.04-arm-40000558153/raw.json) | 108 | 31 | 31 | 7/26 | 0 |
-| [runner-ubuntu-24.04-arm-40059566395](../benchmarks/results/runner-ubuntu-24.04-arm-40059566395/raw.json) | 116 | 34 | 34 | 12/29 | 0 |
-| [runner-ubuntu-24.04-arm-40161751367](../benchmarks/results/runner-ubuntu-24.04-arm-40161751367/raw.json) | 119 | 35 | 35 | 14/30 | 0 |
-| [runner-ubuntu-24.04-arm-40270611933](../benchmarks/results/runner-ubuntu-24.04-arm-40270611933/raw.json) | 152 | 46 | 46 | 15/41 | 0 |
-| [runner-ubuntu-24.04-arm-40289723446](../benchmarks/results/runner-ubuntu-24.04-arm-40289723446/raw.json) | 175 | 51 | 51 | 14/46 | 0 |
-| [runner-ubuntu-latest-39719312815](../benchmarks/results/runner-ubuntu-latest-39719312815/raw.json) | 88 | 21 | 21 | 8/20 | 0 |
-| [runner-ubuntu-latest-39980084433](../benchmarks/results/runner-ubuntu-latest-39980084433/raw.json) | 100 | 25 | 25 | 13/24 | 0 |
-| [runner-ubuntu-latest-40000558153](../benchmarks/results/runner-ubuntu-latest-40000558153/raw.json) | 108 | 31 | 31 | 10/26 | 0 |
-| [runner-ubuntu-latest-40059566395](../benchmarks/results/runner-ubuntu-latest-40059566395/raw.json) | 116 | 34 | 34 | 13/29 | 0 |
-| [runner-ubuntu-latest-40161751367](../benchmarks/results/runner-ubuntu-latest-40161751367/raw.json) | 119 | 35 | 35 | 13/30 | 0 |
-| [runner-ubuntu-latest-40270611933](../benchmarks/results/runner-ubuntu-latest-40270611933/raw.json) | 152 | 46 | 46 | 8/41 | 0 |
-| [runner-ubuntu-latest-40289723446](../benchmarks/results/runner-ubuntu-latest-40289723446/raw.json) | 175 | 51 | 51 | 14/46 | 0 |
-| [runner-windows-latest-39719312815](../benchmarks/results/runner-windows-latest-39719312815/raw.json) | 88 | 21 | 21 | 8/20 | 0 |
-| [runner-windows-latest-39980084433](../benchmarks/results/runner-windows-latest-39980084433/raw.json) | 100 | 25 | 25 | 5/24 | 0 |
-| [runner-windows-latest-40000558153](../benchmarks/results/runner-windows-latest-40000558153/raw.json) | 108 | 31 | 31 | 8/26 | 0 |
-| [runner-windows-latest-40059566395](../benchmarks/results/runner-windows-latest-40059566395/raw.json) | 116 | 34 | 34 | 11/29 | 0 |
-| [runner-windows-latest-40161751367](../benchmarks/results/runner-windows-latest-40161751367/raw.json) | 119 | 35 | 35 | 13/30 | 0 |
-| [runner-windows-latest-40270611933](../benchmarks/results/runner-windows-latest-40270611933/raw.json) | 152 | 46 | 46 | 14/41 | 0 |
-| [runner-windows-latest-40289723446](../benchmarks/results/runner-windows-latest-40289723446/raw.json) | 175 | 51 | 51 | 16/46 | 0 |
+| [0.1.1](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.1.1/raw.json) | 15 | 5 | 0 | 0/5 | 0 |
+| [0.10.0-final](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.10.0-final/raw.json) | 108 | 31 | 31 | 9/26 | 0 |
+| [0.10.0-registry-011](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.10.0-registry-011/raw.json) | 116 | 34 | 34 | 14/29 | 0 |
+| [0.11.0-final](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.11.0-final/raw.json) | 116 | 34 | 34 | 14/29 | 0 |
+| [0.11.0-registry-0111](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.11.0-registry-0111/raw.json) | 119 | 35 | 35 | 11/30 | 0 |
+| [0.11.1-final](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.11.1-final/raw.json) | 119 | 35 | 35 | 14/30 | 0 |
+| [0.11.1-registry-0120](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.11.1-registry-0120/raw.json) | 149 | 43 | 43 | 12/38 | 0 |
+| [0.12.0-final](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.12.0-final/raw.json) | 152 | 46 | 46 | 13/41 | 0 |
+| [0.12.0-git-0130](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.12.0-git-0130/raw.json) | 170 | 46 | 46 | 14/41 | 0 |
+| [0.13.0-final](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.13.0-final/raw.json) | 175 | 51 | 51 | 15/46 | 0 |
+| [0.13.0-registry-0131](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.13.0-registry-0131/raw.json) | 51 | 51 | 51 | 0/0 | 0 |
+| [0.13.1-final](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.13.1-final/raw.json) | 175 | 51 | 51 | 14/46 | 0 |
+| [0.2.0](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.2.0/raw.json) | 21 | 7 | 0 | 0/7 | 0 |
+| [0.3.0](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.3.0/raw.json) | 27 | 9 | 0 | 1/9 | 0 |
+| [0.4.0](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.4.0/raw.json) | 38 | 13 | 0 | 5/13 | 0 |
+| [0.4.0-openblas](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.4.0-openblas/raw.json) | 38 | 13 | 0 | 4/13 | 0 |
+| [0.5.0](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.5.0/raw.json) | 53 | 18 | 0 | 3/18 | 0 |
+| [0.5.0-registry-041f2a1](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.5.0-registry-041f2a1/raw.json) | 40 | 9 | 9 | 1/9 | 0 |
+| [0.6.0-clean-041f2a1](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.6.0-clean-041f2a1/raw.json) | 40 | 9 | 9 | 1/9 | 0 |
+| [0.6.0-registry-aa7347a](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.6.0-registry-aa7347a/raw.json) | 43 | 10 | 10 | 1/10 | 0 |
+| [0.7.0-clean-aa7347a](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.7.0-clean-aa7347a/raw.json) | 50 | 14 | 14 | 3/13 | 0 |
+| [0.7.0-registry-4f60380](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.7.0-registry-4f60380/raw.json) | 50 | 14 | 14 | 3/13 | 0 |
+| [0.7.1-clean-4f60380](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.7.1-clean-4f60380/raw.json) | 50 | 14 | 14 | 5/13 | 0 |
+| [0.7.1-registry-5067333](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.7.1-registry-5067333/raw.json) | 62 | 16 | 16 | 5/15 | 0 |
+| [0.7.2-clean-5067333](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.7.2-clean-5067333/raw.json) | 62 | 16 | 16 | 8/15 | 0 |
+| [0.7.2-registry-bc459f4](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.7.2-registry-bc459f4/raw.json) | 80 | 19 | 19 | 8/18 | 0 |
+| [0.7.3-clean-bc459f4](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.7.3-clean-bc459f4/raw.json) | 80 | 19 | 19 | 9/18 | 0 |
+| [0.7.3-registry-fix080](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.7.3-registry-fix080/raw.json) | 88 | 21 | 21 | 9/20 | 0 |
+| [0.8.0-clean-18b91c6](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.8.0-clean-18b91c6/raw.json) | 88 | 21 | 21 | 10/20 | 0 |
+| [0.8.0-registry-090](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.8.0-registry-090/raw.json) | 88 | 21 | 21 | 9/20 | 0 |
+| [0.9.0-final](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.9.0-final/raw.json) | 100 | 25 | 25 | 11/24 | 0 |
+| [0.9.0-registry-010](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.9.0-registry-010/raw.json) | 108 | 31 | 31 | 11/26 | 0 |
+| [baseline-0.1.0](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/baseline-0.1.0/raw.json) | 15 | 5 | 0 | 0/5 | 0 |
+| [baseline-macos-latest-40059566395](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/baseline-macos-latest-40059566395/raw.json) | 116 | 34 | 34 | 7/29 | 0 |
+| [baseline-macos-latest-40161751367](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/baseline-macos-latest-40161751367/raw.json) | 123 | 35 | 35 | 8/30 | 0 |
+| [baseline-macos-latest-40270611933](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/baseline-macos-latest-40270611933/raw.json) | 153 | 43 | 43 | 8/38 | 0 |
+| [baseline-macos-latest-40289723446](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/baseline-macos-latest-40289723446/raw.json) | 174 | 46 | 46 | 8/41 | 0 |
+| [baseline-ubuntu-24.04-arm-40059566395](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/baseline-ubuntu-24.04-arm-40059566395/raw.json) | 116 | 34 | 34 | 8/29 | 0 |
+| [baseline-ubuntu-24.04-arm-40161751367](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/baseline-ubuntu-24.04-arm-40161751367/raw.json) | 119 | 35 | 35 | 14/30 | 0 |
+| [baseline-ubuntu-24.04-arm-40270611933](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/baseline-ubuntu-24.04-arm-40270611933/raw.json) | 149 | 43 | 43 | 14/38 | 0 |
+| [baseline-ubuntu-24.04-arm-40289723446](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/baseline-ubuntu-24.04-arm-40289723446/raw.json) | 170 | 46 | 46 | 14/41 | 0 |
+| [baseline-ubuntu-latest-40059566395](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/baseline-ubuntu-latest-40059566395/raw.json) | 116 | 34 | 34 | 11/29 | 0 |
+| [baseline-ubuntu-latest-40161751367](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/baseline-ubuntu-latest-40161751367/raw.json) | 119 | 35 | 35 | 14/30 | 0 |
+| [baseline-ubuntu-latest-40270611933](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/baseline-ubuntu-latest-40270611933/raw.json) | 149 | 43 | 43 | 8/38 | 0 |
+| [baseline-ubuntu-latest-40289723446](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/baseline-ubuntu-latest-40289723446/raw.json) | 170 | 46 | 46 | 13/41 | 0 |
+| [baseline-windows-latest-40059566395](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/baseline-windows-latest-40059566395/raw.json) | 116 | 34 | 34 | 12/29 | 0 |
+| [baseline-windows-latest-40161751367](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/baseline-windows-latest-40161751367/raw.json) | 119 | 35 | 35 | 14/30 | 0 |
+| [baseline-windows-latest-40270611933](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/baseline-windows-latest-40270611933/raw.json) | 149 | 43 | 43 | 13/38 | 0 |
+| [baseline-windows-latest-40289723446](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/baseline-windows-latest-40289723446/raw.json) | 170 | 46 | 46 | 16/41 | 0 |
+| [runner-macos-latest-39720416210](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-macos-latest-39720416210/raw.json) | 88 | 21 | 21 | 5/20 | 0 |
+| [runner-macos-latest-39980084433](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-macos-latest-39980084433/raw.json) | 100 | 25 | 25 | 7/24 | 0 |
+| [runner-macos-latest-40000558153](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-macos-latest-40000558153/raw.json) | 108 | 31 | 31 | 8/26 | 0 |
+| [runner-macos-latest-40059566395](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-macos-latest-40059566395/raw.json) | 120 | 34 | 34 | 7/29 | 0 |
+| [runner-macos-latest-40161751367](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-macos-latest-40161751367/raw.json) | 123 | 35 | 35 | 7/30 | 0 |
+| [runner-macos-latest-40270611933](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-macos-latest-40270611933/raw.json) | 156 | 46 | 46 | 7/41 | 0 |
+| [runner-macos-latest-40289723446](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-macos-latest-40289723446/raw.json) | 179 | 51 | 51 | 8/46 | 0 |
+| [runner-ubuntu-24.04-arm-39719312815](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-ubuntu-24.04-arm-39719312815/raw.json) | 88 | 21 | 21 | 5/20 | 0 |
+| [runner-ubuntu-24.04-arm-39980084433](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-ubuntu-24.04-arm-39980084433/raw.json) | 100 | 25 | 25 | 7/24 | 0 |
+| [runner-ubuntu-24.04-arm-40000558153](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-ubuntu-24.04-arm-40000558153/raw.json) | 108 | 31 | 31 | 7/26 | 0 |
+| [runner-ubuntu-24.04-arm-40059566395](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-ubuntu-24.04-arm-40059566395/raw.json) | 116 | 34 | 34 | 12/29 | 0 |
+| [runner-ubuntu-24.04-arm-40161751367](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-ubuntu-24.04-arm-40161751367/raw.json) | 119 | 35 | 35 | 14/30 | 0 |
+| [runner-ubuntu-24.04-arm-40270611933](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-ubuntu-24.04-arm-40270611933/raw.json) | 152 | 46 | 46 | 15/41 | 0 |
+| [runner-ubuntu-24.04-arm-40289723446](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-ubuntu-24.04-arm-40289723446/raw.json) | 175 | 51 | 51 | 14/46 | 0 |
+| [runner-ubuntu-latest-39719312815](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-ubuntu-latest-39719312815/raw.json) | 88 | 21 | 21 | 8/20 | 0 |
+| [runner-ubuntu-latest-39980084433](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-ubuntu-latest-39980084433/raw.json) | 100 | 25 | 25 | 13/24 | 0 |
+| [runner-ubuntu-latest-40000558153](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-ubuntu-latest-40000558153/raw.json) | 108 | 31 | 31 | 10/26 | 0 |
+| [runner-ubuntu-latest-40059566395](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-ubuntu-latest-40059566395/raw.json) | 116 | 34 | 34 | 13/29 | 0 |
+| [runner-ubuntu-latest-40161751367](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-ubuntu-latest-40161751367/raw.json) | 119 | 35 | 35 | 13/30 | 0 |
+| [runner-ubuntu-latest-40270611933](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-ubuntu-latest-40270611933/raw.json) | 152 | 46 | 46 | 8/41 | 0 |
+| [runner-ubuntu-latest-40289723446](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-ubuntu-latest-40289723446/raw.json) | 175 | 51 | 51 | 14/46 | 0 |
+| [runner-windows-latest-39719312815](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-windows-latest-39719312815/raw.json) | 88 | 21 | 21 | 8/20 | 0 |
+| [runner-windows-latest-39980084433](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-windows-latest-39980084433/raw.json) | 100 | 25 | 25 | 5/24 | 0 |
+| [runner-windows-latest-40000558153](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-windows-latest-40000558153/raw.json) | 108 | 31 | 31 | 8/26 | 0 |
+| [runner-windows-latest-40059566395](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-windows-latest-40059566395/raw.json) | 116 | 34 | 34 | 11/29 | 0 |
+| [runner-windows-latest-40161751367](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-windows-latest-40161751367/raw.json) | 119 | 35 | 35 | 13/30 | 0 |
+| [runner-windows-latest-40270611933](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-windows-latest-40270611933/raw.json) | 152 | 46 | 46 | 14/41 | 0 |
+| [runner-windows-latest-40289723446](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-windows-latest-40289723446/raw.json) | 175 | 51 | 51 | 16/46 | 0 |
 
 ## Парные исторические сравнения
 
 В 24 архивах paired.json проверено 419 отношений и интервалов. Столбцы
 «Быстрее» и «Медленнее» считают только случаи, когда опубликованный 95%-й
 интервал целиком ниже или выше 1. Это исследовательские сравнения без
-поправки на множество гипотез. Например, в [0.13.1 против 0.13.0](../benchmarks/results/0.13.1-paired-final/README.md)
+поправки на множество гипотез. Например, в [0.13.1 против 0.13.0](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.13.1-paired-final/README.md)
 медиана для CSR×CSR снизилась на 28%, для QR 256×64 выросла на 2,2%,
 для GEMM 128 f32 выросла на 0,9%.
 
 | Сравнение | Сценариев | Быстрее | Медленнее |
 |---|---:|---:|---:|
-| [0.10.0-paired-final](../benchmarks/results/0.10.0-paired-final/paired.json) | 13 | 5 | 0 |
-| [0.11.0-paired-final](../benchmarks/results/0.11.0-paired-final/paired.json) | 12 | 2 | 1 |
-| [0.11.1-paired-final](../benchmarks/results/0.11.1-paired-final/paired.json) | 16 | 4 | 0 |
-| [0.12.0-paired-final](../benchmarks/results/0.12.0-paired-final/paired.json) | 24 | 9 | 2 |
-| [0.13.0-paired-final](../benchmarks/results/0.13.0-paired-final/paired.json) | 24 | 0 | 1 |
-| [0.13.1-paired-final](../benchmarks/results/0.13.1-paired-final/paired.json) | 12 | 6 | 2 |
-| [0.8.0-paired-final](../benchmarks/results/0.8.0-paired-final/paired.json) | 7 | 4 | 2 |
-| [0.9.0-paired-final](../benchmarks/results/0.9.0-paired-final/paired.json) | 7 | 0 | 0 |
-| [paired-macos-latest-40059566395](../benchmarks/results/paired-macos-latest-40059566395/paired.json) | 12 | 5 | 0 |
-| [paired-macos-latest-40161751367](../benchmarks/results/paired-macos-latest-40161751367/paired.json) | 16 | 1 | 0 |
-| [paired-macos-latest-40270611933](../benchmarks/results/paired-macos-latest-40270611933/paired.json) | 24 | 5 | 0 |
-| [paired-macos-latest-40289723446](../benchmarks/results/paired-macos-latest-40289723446/paired.json) | 24 | 1 | 1 |
-| [paired-ubuntu-24.04-arm-40059566395](../benchmarks/results/paired-ubuntu-24.04-arm-40059566395/paired.json) | 12 | 11 | 1 |
-| [paired-ubuntu-24.04-arm-40161751367](../benchmarks/results/paired-ubuntu-24.04-arm-40161751367/paired.json) | 16 | 2 | 1 |
-| [paired-ubuntu-24.04-arm-40270611933](../benchmarks/results/paired-ubuntu-24.04-arm-40270611933/paired.json) | 24 | 6 | 5 |
-| [paired-ubuntu-24.04-arm-40289723446](../benchmarks/results/paired-ubuntu-24.04-arm-40289723446/paired.json) | 24 | 1 | 3 |
-| [paired-ubuntu-latest-40059566395](../benchmarks/results/paired-ubuntu-latest-40059566395/paired.json) | 12 | 2 | 2 |
-| [paired-ubuntu-latest-40161751367](../benchmarks/results/paired-ubuntu-latest-40161751367/paired.json) | 16 | 3 | 5 |
-| [paired-ubuntu-latest-40270611933](../benchmarks/results/paired-ubuntu-latest-40270611933/paired.json) | 24 | 5 | 1 |
-| [paired-ubuntu-latest-40289723446](../benchmarks/results/paired-ubuntu-latest-40289723446/paired.json) | 24 | 3 | 2 |
-| [paired-windows-latest-40059566395](../benchmarks/results/paired-windows-latest-40059566395/paired.json) | 12 | 2 | 0 |
-| [paired-windows-latest-40161751367](../benchmarks/results/paired-windows-latest-40161751367/paired.json) | 16 | 3 | 0 |
-| [paired-windows-latest-40270611933](../benchmarks/results/paired-windows-latest-40270611933/paired.json) | 24 | 7 | 1 |
-| [paired-windows-latest-40289723446](../benchmarks/results/paired-windows-latest-40289723446/paired.json) | 24 | 3 | 1 |
+| [0.10.0-paired-final](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.10.0-paired-final/paired.json) | 13 | 5 | 0 |
+| [0.11.0-paired-final](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.11.0-paired-final/paired.json) | 12 | 2 | 1 |
+| [0.11.1-paired-final](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.11.1-paired-final/paired.json) | 16 | 4 | 0 |
+| [0.12.0-paired-final](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.12.0-paired-final/paired.json) | 24 | 9 | 2 |
+| [0.13.0-paired-final](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.13.0-paired-final/paired.json) | 24 | 0 | 1 |
+| [0.13.1-paired-final](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.13.1-paired-final/paired.json) | 12 | 6 | 2 |
+| [0.8.0-paired-final](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.8.0-paired-final/paired.json) | 7 | 4 | 2 |
+| [0.9.0-paired-final](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.9.0-paired-final/paired.json) | 7 | 0 | 0 |
+| [paired-macos-latest-40059566395](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/paired-macos-latest-40059566395/paired.json) | 12 | 5 | 0 |
+| [paired-macos-latest-40161751367](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/paired-macos-latest-40161751367/paired.json) | 16 | 1 | 0 |
+| [paired-macos-latest-40270611933](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/paired-macos-latest-40270611933/paired.json) | 24 | 5 | 0 |
+| [paired-macos-latest-40289723446](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/paired-macos-latest-40289723446/paired.json) | 24 | 1 | 1 |
+| [paired-ubuntu-24.04-arm-40059566395](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/paired-ubuntu-24.04-arm-40059566395/paired.json) | 12 | 11 | 1 |
+| [paired-ubuntu-24.04-arm-40161751367](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/paired-ubuntu-24.04-arm-40161751367/paired.json) | 16 | 2 | 1 |
+| [paired-ubuntu-24.04-arm-40270611933](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/paired-ubuntu-24.04-arm-40270611933/paired.json) | 24 | 6 | 5 |
+| [paired-ubuntu-24.04-arm-40289723446](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/paired-ubuntu-24.04-arm-40289723446/paired.json) | 24 | 1 | 3 |
+| [paired-ubuntu-latest-40059566395](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/paired-ubuntu-latest-40059566395/paired.json) | 12 | 2 | 2 |
+| [paired-ubuntu-latest-40161751367](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/paired-ubuntu-latest-40161751367/paired.json) | 16 | 3 | 5 |
+| [paired-ubuntu-latest-40270611933](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/paired-ubuntu-latest-40270611933/paired.json) | 24 | 5 | 1 |
+| [paired-ubuntu-latest-40289723446](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/paired-ubuntu-latest-40289723446/paired.json) | 24 | 3 | 2 |
+| [paired-windows-latest-40059566395](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/paired-windows-latest-40059566395/paired.json) | 12 | 2 | 0 |
+| [paired-windows-latest-40161751367](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/paired-windows-latest-40161751367/paired.json) | 16 | 3 | 0 |
+| [paired-windows-latest-40270611933](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/paired-windows-latest-40270611933/paired.json) | 24 | 7 | 1 |
+| [paired-windows-latest-40289723446](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/paired-windows-latest-40289723446/paired.json) | 24 | 3 | 1 |

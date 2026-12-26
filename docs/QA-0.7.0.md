@@ -53,8 +53,8 @@ Clean source `aa7347a201ce9294b02990b7598af146470bca65` and crates tree
 `fa1808e9b63894b529e661372b801b02750a5d25` were measured with clean status
 before/after. Retained reports:
 
-- [Workspace0.7](../benchmarks/results/0.7.0-clean-aa7347a/README.md): 50 validated cases.
-- [Registry0.6 baseline](../benchmarks/results/0.6.0-registry-aa7347a/README.md):
+- [Workspace0.7](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.7.0-clean-aa7347a/README.md): 50 validated cases.
+- [Registry0.6 baseline](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.6.0-registry-aa7347a/README.md):
   43 cases; all three packages pinned0.6.0, registry VCS `56e71f0`. Unsupported
   new Tape stages are listed as unavailable, never replaced by manual derivatives.
 

@@ -10,6 +10,7 @@ import unittest
 from unittest.mock import patch
 
 import archive
+import history
 import presentation as p
 import report
 
@@ -189,8 +190,8 @@ class ArchiveTests(unittest.TestCase):
             self.assertTrue((root / "index.html").exists())
 
     def test_full_archive_exact_cells_match_every_original_median(self):
-        # Uses the retained corpus only; tests real schema and dtype diversity.
-        root = Path(__file__).with_name("results")
+        # Re-render the complete historical latency corpus. Only the inputs
+        # needed for this check live on main. The release preserves all bytes.
         from html.parser import HTMLParser
 
         class Cells(HTMLParser):
@@ -202,21 +203,21 @@ class ArchiveTests(unittest.TestCase):
                 if tag == "td" and "data-ns" in dict(attrs):
                     self.values.append(Decimal(dict(attrs)["data-ns"]))
 
-        for path in root.glob("*/raw.json"):
-            if not (path.parent / "presentation.json").exists():
-                continue
-            receipt = json.loads(
-                (path.parent / "presentation.json").read_text(encoding="utf-8")
-            )
-            if receipt.get("design_version") != 2:
-                continue
-            data = p.normalize(p.load(path))
-            parser = Cells()
-            parser.feed((path.parent / "report.html").read_text(encoding="utf-8"))
-            expected = sorted(
-                Decimal(str(p.median(v))) for v in data["results"].values()
-            )
-            self.assertEqual(sorted(parser.values), expected, str(path))
+        runs = count = 0
+        with tempfile.TemporaryDirectory() as temp, patch.object(report, "render_chart"):
+            dest = Path(temp)
+            for record in history.records():
+                if record["paired"]:
+                    continue
+                data = record["data"]
+                report.render_report(dest, data)
+                parser = Cells()
+                parser.feed((dest / "report.html").read_text(encoding="utf-8"))
+                expected = sorted(p.median(v) for v in data["results"].values())
+                self.assertEqual(sorted(parser.values), expected, record["run"])
+                runs += 1
+                count += len(expected)
+        self.assertEqual((runs, count), (77, 8362))
 
     @unittest.skipUnless(
         importlib.util.find_spec("reportlab") and importlib.util.find_spec("PIL"),

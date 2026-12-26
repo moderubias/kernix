@@ -39,9 +39,9 @@ tested on tiny f32 cases where indices make CSR larger than dense.
 
 ## Comparative evidence
 
-The [local report](../benchmarks/results/0.13.0-final/README.md),
-[paired dense guards](../benchmarks/results/0.13.0-paired-final/README.md) and
-[complete archive](../benchmarks/results/README.md) retain every raw sample, first
+The [local report](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.13.0-final/README.md),
+[paired dense guards](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.13.0-paired-final/README.md) and
+[complete archive](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/README.md) retain every raw sample, first
 call, allocation probe, driver/lock, exact source archive and paired observation.
 Four additional hosts run the same frozen source. Previous-version drivers pin all
 three dependencies to exact signed Git 0.12 source 90cbbff, whose crate payloads were

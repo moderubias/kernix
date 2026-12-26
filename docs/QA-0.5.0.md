@@ -35,7 +35,7 @@ mismatches, zero-sized elements and qualified macro use from downstream code.
 
 ## Measurements
 
-The retained [0.5.0 benchmark report](../benchmarks/results/0.5.0/README.md)
+The retained [0.5.0 benchmark report](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.5.0/README.md)
 includes raw batches, dependencies, source archive/hash and printable PDF/charts.
 It measures four QR sizes against nalgebra and NumPy, and dynamic owned tensor
 construction against ndarray and NumPy, alongside the existing workloads.

@@ -1,8 +1,8 @@
 # Kernix 0.11.1 verification — 2026-10-25
 
 0.11.1 improves small dense x86-64 products and makes every retained workload
-readable directly on GitHub. The [local report](../benchmarks/results/0.11.1-final/README.md)
-and [complete archive](../benchmarks/results/README.md) retain exact source values.
+readable directly on GitHub. The [local report](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.11.1-final/README.md)
+and [complete archive](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/README.md) retain exact source values.
 [Release downloads](https://github.com/moderubias/kernix/releases/tag/v0.11.1)
 provide the interactive HTML, vector PDF and original measurement evidence.
 

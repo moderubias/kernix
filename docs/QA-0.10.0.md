@@ -80,9 +80,9 @@ benchmarks and fuzz artifacts are absent from the crates.
 
 ## Local paired performance
 
-[108-pair current report](../benchmarks/results/0.10.0-final/README.md),
-[108-pair exact registry 0.9.0 baseline](../benchmarks/results/0.9.0-registry-010/README.md),
-[nine paired process blocks](../benchmarks/results/0.10.0-paired-final/README.md).
+[108-pair current report](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.10.0-final/README.md),
+[108-pair exact registry 0.9.0 baseline](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.9.0-registry-010/README.md),
+[nine paired process blocks](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.10.0-paired-final/README.md).
 Reports retain individual/batch/first-call samples, allocation probes, accuracy checks,
 source/manifest/lock snapshots and executable hashes. Standalone HTML provides searchable
 human-readable labels, library tables, expandable distributions and explicit thread/output policies.
@@ -136,10 +136,10 @@ Median µs per ordinary allocating call, Kernix / NumPy:
 
 | Host | GEMM128 f64 | GEMM128 f32 | Wide minimum norm 32×64 |
 |---|---:|---:|---:|
-| [AMD EPYC 7763 / Linux](../benchmarks/results/runner-ubuntu-latest-40000558153/README.md) | 93.655 / 101.269 | 46.327 / 49.122 | 86.080 / 183.693 |
-| [Neoverse N2 / Linux](../benchmarks/results/runner-ubuntu-24.04-arm-40000558153/README.md) | 208.887 / 195.222 | 94.356 / 99.836 | 96.523 / 176.404 |
-| [Intel Xeon Platinum 8573C / Windows](../benchmarks/results/runner-windows-latest-40000558153/README.md) | 106.900 / 72.200 | 54.200 / 38.200 | 114.600 / 177.600 |
-| [Apple M1 / macOS](../benchmarks/results/runner-macos-latest-40000558153/README.md) | 102.541 / 19.250 | 48.875 / 5.542 | 68.542 / 138.459 |
+| [AMD EPYC 7763 / Linux](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-ubuntu-latest-40000558153/README.md) | 93.655 / 101.269 | 46.327 / 49.122 | 86.080 / 183.693 |
+| [Neoverse N2 / Linux](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-ubuntu-24.04-arm-40000558153/README.md) | 208.887 / 195.222 | 94.356 / 99.836 | 96.523 / 176.404 |
+| [Intel Xeon Platinum 8573C / Windows](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-windows-latest-40000558153/README.md) | 106.900 / 72.200 | 54.200 / 38.200 | 114.600 / 177.600 |
+| [Apple M1 / macOS](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-macos-latest-40000558153/README.md) | 102.541 / 19.250 | 48.875 / 5.542 | 68.542 / 138.459 |
 
 Kernix does not lead every row. Windows small rank-16 minimum norm also loses (102.0 versus
 99.4 µs), and contraction loses to NumPy on all four hosts. Explicit parallel Windows128

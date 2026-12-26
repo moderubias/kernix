@@ -54,9 +54,9 @@ The harness passes its two feature-enabled unit tests and strict Clippy.
 Both reports measure harness source `041f2a158c3e51340b5b9e6df6886fa52584f9b5`
 with a clean tree before/after and 40 validated library/workload cases each:
 
-- [Workspace 0.6.0](../benchmarks/results/0.6.0-clean-041f2a1/README.md),
+- [Workspace 0.6.0](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.6.0-clean-041f2a1/README.md),
   measured crates tree `ac83ebc428cbf804f058c55b9948b117e5ea0cb5`.
-- [Published 0.5.0 baseline](../benchmarks/results/0.5.0-registry-041f2a1/README.md),
+- [Published 0.5.0 baseline](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.5.0-registry-041f2a1/README.md),
   all three packages pinned exactly, registry VCS source `def2034`.
 
 The saved driver lockfiles resolve the same ndarray 0.17.2, nalgebra 0.35.0,

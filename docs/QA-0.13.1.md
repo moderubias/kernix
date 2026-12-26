@@ -48,15 +48,15 @@ Testing and compatibility checks do not prove absence of every possible defect.
 
 ## Measurements
 
-The [complete report](../benchmarks/results/0.13.1-final/README.md) retains 51
+The [complete report](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.13.1-final/README.md) retains 51
 workloads / 175 workload-library observations, HTML, vector PDF, charts, raw calls,
 allocation probes, first use, driver/lock and source archive. The exact
-[registry 0.13.0 baseline](../benchmarks/results/0.13.0-registry-0131/README.md)
+[registry 0.13.0 baseline](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.13.0-registry-0131/README.md)
 remeasures all 51 Kernix operations using the same hardened harness and Rust
 1.99.1; peer versions are measured in the candidate run. Its retained launcher
 changes only the library schedule, preserving fixtures and measurement boundaries.
 
-[Nine fresh-process pairs per selected workload](../benchmarks/results/0.13.1-paired-final/README.md)
+[Nine fresh-process pairs per selected workload](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.13.1-paired-final/README.md)
 give these current/baseline latency ratios on the same i3-1215U Linux host:
 
 | Workload | Ratio | Exploratory 95% interval |
@@ -78,7 +78,7 @@ intervals are exploratory and do not correct for multiple comparisons.
 All three packages were published from clean source 0f31778, matching the signed
 `v0.13.1` tag. Independently downloaded registry files match every packaged source
 and license byte, clean VCS identity, MSRV and normalized internal dependency.
-The [verification receipt](../benchmarks/results/0.13.1-final/registry-verification.json)
+The [verification receipt](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.13.1-final/registry-verification.json)
 retains hashes and file counts.
 
 | Package | Downloaded SHA-256 |
@@ -90,7 +90,7 @@ retains hashes and file counts.
 A separate ordinary registry consumer resolves all three packages exactly to
 0.13.1, with no Git/path patches. It passes five no_std workflow tests on Rust
 1.86 and a stable Wasm no_std compile. The retained
-[API check](../benchmarks/results/0.13.1-final/api-compatibility.json) passes both
+[API check](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.13.1-final/api-compatibility.json) passes both
 feature profiles on clean source against fixed 0.13.0.
 
 The GitHub release supplies the complete current patch evidence archive, standalone

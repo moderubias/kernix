@@ -36,9 +36,9 @@ three baseline packages are exact registry 0.7.2, VCS `62f32c1`. Environment, fl
 NumPy/OpenBLAS configuration and actual comparator versions match. Source archives
 exclude local planning/research files.
 
-- [Readable current comparison](../benchmarks/results/0.7.3-clean-bc459f4/README.md)
-  and [standalone HTML](../benchmarks/results/0.7.3-clean-bc459f4/report.html).
-- [Exact registry 0.7.2](../benchmarks/results/0.7.2-registry-bc459f4/README.md).
+- [Readable current comparison](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.7.3-clean-bc459f4/README.md)
+  and [standalone HTML](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.7.3-clean-bc459f4/report.html).
+- [Exact registry 0.7.2](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.7.2-registry-bc459f4/README.md).
 
 Allocation-inclusive per-call medians in microseconds:
 

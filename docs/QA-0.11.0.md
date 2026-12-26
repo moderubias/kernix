@@ -1,10 +1,10 @@
 # Kernix 0.11.0 verification — 2026-10-24
 
-Presentation update, 2026-10-24: the [complete archive](../benchmarks/results/index.html)
+Presentation update, 2026-10-24: the [complete archive](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/index.html)
 now uses a shared typographic design, vector exports and exact-value appendices.
 The checks below document the initial 0.11.0 release, including its original page
 counts. Numerical evidence, source archives, methods and published crate bytes are
-unchanged; the [presentation integrity manifest](../benchmarks/results/presentation-integrity.json)
+unchanged; the [presentation integrity manifest](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/presentation-integrity.json)
 records that preservation.
 
 0.11.0 adds blocked native Cholesky, explicit NEON selection on ARM and an optional,
@@ -100,9 +100,9 @@ post-publication registry execution on a Mac.
 
 ## Human-readable evidence
 
-[Local comparison](../benchmarks/results/0.11.0-final/README.md),
-[exact registry baseline](../benchmarks/results/0.10.0-registry-011/README.md),
-[nine paired process blocks](../benchmarks/results/0.11.0-paired-final/README.md).
+[Local comparison](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.11.0-final/README.md),
+[exact registry baseline](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.10.0-registry-011/README.md),
+[nine paired process blocks](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.11.0-paired-final/README.md).
 Current and baseline each retain 116 workload/library observations across 34 workloads.
 HTML has separate version/library views, paired intervals and interpretation, visible
 losses, searchable labels/dtypes, synchronized charts/resources and keyboard controls.
@@ -164,10 +164,10 @@ thread policy; matching controller source and verified settings are required.
 
 | Host | GEMM128 f64 ratio [95% interval] | Cholesky256 ratio [95% interval] | Cholesky512 ratio [95% interval] |
 |---|---:|---:|---:|
-| [AMD EPYC 7763 64-Core Processor / Linux](../benchmarks/results/runner-ubuntu-latest-40059566395/README.md) | 1.001 [0.995, 1.007] | 0.679 [0.673, 0.685] | 0.509 [0.506, 0.515] |
-| [Neoverse-N2 / Linux](../benchmarks/results/runner-ubuntu-24.04-arm-40059566395/README.md) | 0.804 [0.796, 0.808] | 0.387 [0.385, 0.389] | 0.285 [0.285, 0.286] |
-| [AMD EPYC 7763 64-Core Processor / Windows](../benchmarks/results/runner-windows-latest-40059566395/README.md) | 0.995 [0.985, 1.004] | 0.696 [0.686, 0.713] | 0.546 [0.545, 0.554] |
-| [Apple M1 (Virtual) / macOS](../benchmarks/results/runner-macos-latest-40059566395/README.md) | 0.981 [0.964, 1.032] | 0.520 [0.510, 0.522] | 0.372 [0.368, 0.398] |
+| [AMD EPYC 7763 64-Core Processor / Linux](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-ubuntu-latest-40059566395/README.md) | 1.001 [0.995, 1.007] | 0.679 [0.673, 0.685] | 0.509 [0.506, 0.515] |
+| [Neoverse-N2 / Linux](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-ubuntu-24.04-arm-40059566395/README.md) | 0.804 [0.796, 0.808] | 0.387 [0.385, 0.389] | 0.285 [0.285, 0.286] |
+| [AMD EPYC 7763 64-Core Processor / Windows](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-windows-latest-40059566395/README.md) | 0.995 [0.985, 1.004] | 0.696 [0.686, 0.713] | 0.546 [0.545, 0.554] |
+| [Apple M1 (Virtual) / macOS](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/runner-macos-latest-40059566395/README.md) | 0.981 [0.964, 1.032] | 0.520 [0.510, 0.522] | 0.372 [0.368, 0.398] |
 
 Observed ordinary allocating GEMM128 medians; µs per call. Peers have no process-paired confidence intervals in this suite.
 

@@ -18,3 +18,10 @@ benchmarks/results/**/source.tar.gz binary
 benchmarks/results/**/original-report.txt -text
 benchmarks/results/original-index.txt -text
 benchmarks/assets/OFL.txt -text
+# Presentation templates and generated evidence are documentation, not library languages.
+benchmarks/report_frontend.html linguist-documentation
+benchmarks/brief/*.html linguist-documentation
+benchmarks/peers/** linguist-generated
+benchmarks/fixtures/history.json.gz binary
+benchmarks/peers/**/*.csv -text
+benchmarks/peers/**/*.svg -text

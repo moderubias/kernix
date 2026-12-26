@@ -25,8 +25,8 @@ Clean measured source `4f60380` has crates tree
 `f948102931f8b83beaac963c8017acf3c064998f`; clean before/after status, accuracy
 budgets, samples, allocation probes, RSS, actual locks and source archives are retained:
 
-- [Workspace 0.7.1](../benchmarks/results/0.7.1-clean-4f60380/README.md): 50 cases.
-- [Exact registry 0.7.0](../benchmarks/results/0.7.0-registry-4f60380/README.md): 50 cases,
+- [Workspace 0.7.1](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.7.1-clean-4f60380/README.md): 50 cases.
+- [Exact registry 0.7.0](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.7.0-registry-4f60380/README.md): 50 cases,
   all three packages pinned 0.7.0 with VCS `b98ee37`. Comparator versions match.
 
 For normalized/sliced training, per-call medians in microseconds were:

@@ -40,9 +40,9 @@ Comparator versions, environment, flags and optimized NumPy/OpenBLAS configurati
 match: faer 0.24.4, Candle 0.11, ndarray 0.17.2 and nalgebra 0.35.0. Source archives
 exclude local research/planning files.
 
-- [Current readable comparison](../benchmarks/results/0.7.2-clean-5067333/README.md)
-  and [standalone HTML](../benchmarks/results/0.7.2-clean-5067333/report.html).
-- [Registry 0.7.1 baseline](../benchmarks/results/0.7.1-registry-5067333/README.md).
+- [Current readable comparison](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.7.2-clean-5067333/README.md)
+  and [standalone HTML](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.7.2-clean-5067333/report.html).
+- [Registry 0.7.1 baseline](https://github.com/moderubias/kernix/blob/v0.14.0/benchmarks/results/0.7.1-registry-5067333/README.md).
 
 Allocation-inclusive per-call medians in microseconds:
 
