@@ -14,8 +14,8 @@ A public addition requires a separate minor release decision.
 CI runs python tools/check_api.py with a patch compatibility policy, both
 all features and no defaults. The three pre-existing crates keep their
 0.13.0 baseline. kernix-vulkan first ships in 0.14.0 and cannot be compared
-against 0.13. Add a separate 0.14 baseline for its subsequent patches without
-moving the older baseline. Source compatibility checks complement explicit
+against 0.13. All four packages also have a separate v0.14.0 baseline.
+Both baselines are checked for every patch. Source compatibility checks complement explicit
 review of public additions and numerical behavior.
 
 ## Module boundaries

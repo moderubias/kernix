@@ -65,6 +65,10 @@ impl Vulkan {
     }
 
     fn open(accept: impl Fn(wgpu::DeviceType) -> bool) -> Result<Self> {
+        // Instance::new panics if this target was built with no usable backend.
+        if !wgpu::Instance::enabled_backend_features().contains(wgpu::Backends::VULKAN) {
+            return Err(Error::other("Vulkan is unavailable on this build target"));
+        }
         let instance = wgpu::Instance::new(&wgpu::InstanceDescriptor {
             backends: wgpu::Backends::VULKAN,
             ..Default::default()

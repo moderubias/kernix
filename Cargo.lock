@@ -497,7 +497,7 @@ dependencies = [
 
 [[package]]
 name = "kernix"
-version = "0.14.0"
+version = "0.14.1"
 dependencies = [
  "kernix-core",
  "kernix-ops",
@@ -512,7 +512,7 @@ dependencies = [
 
 [[package]]
 name = "kernix-core"
-version = "0.14.0"
+version = "0.14.1"
 dependencies = [
  "proptest",
  "serde",
@@ -523,7 +523,7 @@ dependencies = [
 
 [[package]]
 name = "kernix-ops"
-version = "0.14.0"
+version = "0.14.1"
 dependencies = [
  "cc",
  "gemm-common",
@@ -542,7 +542,7 @@ dependencies = [
 
 [[package]]
 name = "kernix-vulkan"
-version = "0.14.0"
+version = "0.14.1"
 dependencies = [
  "bytemuck",
  "kernix-core",

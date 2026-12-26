@@ -203,3 +203,77 @@ fn singular_values_preserve_uniform_subnormal_columns() {
         assert_eq!(s.to_bits(), 6);
     }
 }
+
+#[test]
+fn rank_one_svd_completes_an_orthogonal_basis_after_underflow() {
+    for (m, n) in [(6, 6), (8, 6), (6, 8), (10, 9), (9, 10), (15, 13)] {
+        let a = Tensor::from_values(
+            [m, n],
+            (0..m * n)
+                .map(|p| ((p / n + 1) * (p % n + 1)) as f64)
+                .collect(),
+        )
+        .unwrap();
+        let factor = Svd::factor(&a).unwrap();
+        orthogonal(factor.u(), false);
+        orthogonal(factor.vt(), true);
+        let d = factor.singular_values().storage_slice();
+        for i in 0..m {
+            for j in 0..n {
+                let value: f64 = d
+                    .iter()
+                    .enumerate()
+                    .map(|(k, &s)| {
+                        s * *factor.u().get(&[i, k]).unwrap() * *factor.vt().get(&[k, j]).unwrap()
+                    })
+                    .sum();
+                assert!((value - a.get(&[i, j]).unwrap()).abs() < 1e-10);
+            }
+        }
+    }
+}
+
+#[test]
+fn mixed_scale_svd_does_not_discard_independent_tiny_directions() {
+    for a in [
+        [[1e200f64, 1e-200], [0., 1e-200]],
+        [[1e-200, 1e200], [1e-200, 0.]],
+    ] {
+        let f = Svd::factor(&Tensor::from_rows(a).unwrap()).unwrap();
+        orthogonal(f.u(), false);
+        orthogonal(f.vt(), true);
+        let values = f.singular_values().storage_slice();
+        assert!((values[0] / 1e200 - 1.).abs() < 1e-12);
+        assert!((values[1] / 1e-200 - 1.).abs() < 1e-12);
+    }
+}
+
+#[test]
+fn nearly_dependent_f32_columns_preserve_reconstruction() {
+    for n in [3, 6, 8, 12] {
+        let a = Tensor::from_values(
+            [n, n],
+            (0..n * n)
+                .map(|p| ((p / n + 1) * (p % n + 1)) as f32)
+                .collect(),
+        )
+        .unwrap();
+        let f = Svd::factor(&a).unwrap();
+        for i in 0..n {
+            for j in 0..n {
+                let value: f32 = (0..n)
+                    .map(|k| {
+                        *f.u().get(&[i, k]).unwrap()
+                            * f.singular_values().storage_slice()[k]
+                            * *f.vt().get(&[k, j]).unwrap()
+                    })
+                    .sum();
+                assert!((value - a.storage_slice()[i * n + j]).abs() < 3e-4);
+                let dot: f32 = (0..n)
+                    .map(|k| *f.u().get(&[k, i]).unwrap() * *f.u().get(&[k, j]).unwrap())
+                    .sum();
+                assert!((dot - f32::from(i == j)).abs() < 5e-5);
+            }
+        }
+    }
+}

@@ -8,7 +8,8 @@ reports as artifacts. Hosted runner labels do not guarantee Intel versus AMD;
 dedicated machines and repeatable ARM tuning remain work to do.
 
 `python tools/check_api.py` compares the three original packages against the immutable
-v0.13.0 source, both with all features and without default features. The explicit
+v0.13.0 source and all four packages against v0.14.0. Each comparison runs
+with all features and without defaults. The explicit
 patch policy rejects removals/signature incompatibilities
 independently of the next 0.x version. Its JSON report records baseline/current
 revisions, tool version, commands, exit status and complete diagnostics. The

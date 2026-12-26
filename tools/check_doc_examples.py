@@ -11,12 +11,18 @@ with tempfile.TemporaryDirectory(prefix="kernix-doc-examples-") as directory:
     package = Path(directory)
     (package / "src").mkdir()
     manifest = ('[package]\nname="kernix-doc-examples"\nversion="0.0.0"\n'
-                'edition="2024"\n[dependencies]\nkernix={path='
-                + json.dumps((ROOT / "crates/kernix").as_posix()) + '}\n')
+                'edition="2024"\nrust-version="1.86"\n[dependencies]\n')
+    for name in ("kernix", "kernix-core", "kernix-ops"):
+        path = json.dumps((ROOT / "crates" / name).as_posix())
+        features = ', features=["vulkan"]' if name == "kernix" else ""
+        manifest += f"{name} = {{ path={path}{features} }}\n"
     (package / "Cargo.toml").write_text(manifest, encoding="utf-8")
     documents = (
         ROOT / "README.md",
         ROOT / "crates/kernix/README.md",
+        ROOT / "crates/kernix-core/README.md",
+        ROOT / "crates/kernix-ops/README.md",
+        ROOT / "crates/kernix-vulkan/README.md",
         ROOT / "docs/COOKBOOK.md",
         ROOT / "docs/USER_GUIDE.md",
         ROOT / "docs/API-ERGONOMICS.md",

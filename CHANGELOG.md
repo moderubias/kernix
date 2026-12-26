@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.14.1
+
+- Recover rank-deficient Jacobi SVD when a residual stalls in the subnormal
+  range. Preserve independent tiny columns. Use AVX on suitable x86-64 hosts.
+- Retry conjugate-gradient steps at a safe scale if the original curvature
+  or step overflows. Verify convergence with the original matrix.
+- Reuse shifted logits and exponentials for interior-axis softmax, and
+  preserve logical error coordinates for dense and strided inputs.
+- Return a checked error if the build has no Vulkan backend available.
+- Refresh the four package guides, compare CPU workloads with six external
+  libraries and move historical renderings to release storage.
+
 ## 0.14.0
 
 - Add thin SVD and symmetric eigendecomposition, sparse conjugate

@@ -1,113 +1,93 @@
-# Kernix
+<p align="center">
+  <img src="docs/assets/kernix.svg" alt="Kernix — Linear algebra for Rust" width="100%">
+</p>
 
-Kernix is a Rust library for tensors, linear algebra and neural
-networks. It includes dense and sparse matrices, numerical solvers, reverse-mode
-autodiff and trainable layers. The default build needs no BLAS or GPU runtime.
+<p align="center">
+  <a href="https://crates.io/crates/kernix"><img alt="crates.io" src="https://img.shields.io/crates/v/kernix?color=087f76&amp;label=crates.io"></a>
+  <a href="https://docs.rs/kernix"><img alt="API documentation" src="https://docs.rs/kernix/badge.svg"></a>
+  <a href="https://github.com/moderubias/kernix/actions/workflows/ci.yml"><img alt="Rust CI" src="https://github.com/moderubias/kernix/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="docs/API-STABILITY.md"><img alt="Minimum Rust version 1.86" src="https://img.shields.io/badge/rustc-1.86%2B-345269"></a>
+  <a href="LICENSE"><img alt="MIT or Apache 2.0" src="https://img.shields.io/badge/license-MIT%20or%20Apache--2.0-345269"></a>
+</p>
 
-[API reference](https://docs.rs/kernix) · [User guide](docs/USER_GUIDE.md) ·
-[Examples](docs/COOKBOOK.md) · [Pretrained MNIST](docs/PRETRAINED.md) ·
-[Benchmarks](benchmarks/results/0.13.1-final/README.md)
+<p align="center">
+  <a href="https://docs.rs/kernix"><strong>API reference</strong></a> ·
+  <a href="docs/USER_GUIDE.md">Guide</a> ·
+  <a href="docs/COOKBOOK.md">Examples</a> ·
+  <a href="benchmarks/README.md">Benchmarks</a> ·
+  <a href="https://github.com/moderubias/kernix/releases/latest">Latest release</a>
+</p>
 
-## New in 0.14
+**Kernix** provides dense and sparse linear algebra, N-dimensional tensors and reverse-mode autodiff for Rust. The default CPU build needs no system BLAS. Use `no_std` with an allocator, or opt into parallel CPU execution and Vulkan.
 
-[Choose a solver](docs/API-0.14.md) for thin SVD, symmetric eigendecomposition
-and sparse conjugate gradients. Reuse CPU and [Vulkan](crates/kernix-vulkan/README.md)
-output buffers. The optional GPU feature handles rank-two f32 products.
-The [performance audit](docs/UX-PERFORMANCE-AUDIT.md) records the development
-measurements and remaining trade-offs.
+## Solve a linear system
 
-## Quick start
-
-Add the following to `Cargo.toml` with Rust 1.86 or later.
+Add Kernix to your project with `cargo add kernix`, or specify the version in `Cargo.toml`.
 
 ```toml
 [dependencies]
-kernix = "0.14.0"
+kernix = "0.14.1"
 ```
 
-A linear classifier takes a batch of inputs, one row of weights per class and
-a bias for each class. Apply softmax along the last axis to get probabilities.
+For a symmetric positive-definite matrix, factor once and reuse the factor for each new right-hand side.
 
 ```rust
-use kernix::{argmax_axis, matrix, neural::linear, softmax, tensor};
+use kernix::prelude::*;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let inputs = matrix![2.0f32, 1.0; 0.0, 3.0]?;
-    let weights = matrix![1.0, 0.0; 0.0, 1.0; -1.0, -1.0]?;
-    let bias = tensor![0.0, 0.5, 0.0]?;
-    let logits = linear(&inputs, &weights, Some(&bias))?;
-    let probabilities = softmax(&logits, -1)?;
-    let classes = argmax_axis(&probabilities, -1, false)?;
-    assert_eq!(classes.storage_slice(), &[0, 1]);
+    let a = matrix![4.0_f64, 1.0; 1.0, 3.0]?;
+    let b = tensor![6.0, 7.0]?;
+    let factor = Cholesky::factor(&a)?;
+    let x = factor.solve(&b)?;
+
+    // x ≈ [1, 2]
+    assert!(residual_norm(&a, &x, &b)? < 1e-12);
     Ok(())
 }
 ```
 
-For `no_std` with an allocator, disable the default features.
+## Choose an operation
 
-```toml
-kernix = { version = "0.14.0", default-features = false }
-```
+| Task | API | Example |
+|---|---|---|
+| Solve a square system or fit measurements | `Lu`, `Cholesky`, `Qr`, `PivotedQr` | [Solvers and least squares](docs/USER_GUIDE.md#solve-systems-and-fit-observations) |
+| Find singular values or principal directions | `Svd`, `SymmetricEigen` | [Spectral decompositions](docs/API-0.14.md#spectral-decompositions) |
+| Work with sparse systems | `CsrMatrix`, `solve_cg`, `matvec_into` | [Sparse matrices](docs/SPARSE.md) |
+| Transpose, slice and broadcast without copying | `TensorView`, `Layout` | [Layouts and strides](docs/COOKBOOK.md#layouts-and-views) |
+| Differentiate and train a model | `Tape`, `Parameter`, `Adam` | [Training loop](crates/kernix/examples/train_patterns.rs) · [Gradient support](docs/AUTOGRAD-COVERAGE.md) |
+| Run a pretrained classifier | `neural::linear`, `softmax` | [MNIST with SafeTensors](docs/PRETRAINED.md) |
 
-See [platform setup](docs/COOKBOOK.md#platform-setup) and the [API compatibility policy](docs/API-STABILITY.md).
+## Performance
 
-## Run a model
+[**Compare all 58 workloads →**](benchmarks/README.md) · [0.14.0 results](benchmarks/peers/0.14.0/README.md) · [Methodology](docs/BENCHMARKING.md)
 
-[Load pretrained weights](docs/PRETRAINED.md) to classify handwritten digits on
-the CPU. The [example](crates/kernix/examples/pretrained_mnist.rs) reads six F32
-tensors from a SafeTensors file and runs a three-layer MNIST network. Each model
-needs its own architecture and preprocessing. Kernix has no general model importer.
+Compare Kernix with **faer, nalgebra, ndarray, Candle, NumPy and SciPy** on the same host. The tables include median and tail latency, Rust allocation counts, peak requested memory and cases where another library is faster. A separate comparison measures changes since 0.14.0.
 
-| Task | Start here |
+[![Selected CPU measurements with lower times to the left](benchmarks/peers/0.14.1/overview.svg)](benchmarks/README.md)
+
+## Choose a build
+
+| Dependency | Use it for |
 |---|---|
-| Train a classifier and resume from a checkpoint | [Training example](crates/kernix/examples/train_patterns.rs) · [Differentiable operations](docs/AUTOGRAD-COVERAGE.md) |
-| Carry state between observations | [Temporal example](crates/kernix/examples/temporal_state.rs) |
-| Solve a system or fit observations | [Solvers](docs/USER_GUIDE.md#solve-systems-and-fit-observations) · [Numerical contracts](docs/NUMERICS.md) |
-| Choose dense or sparse storage | [Matrix example](crates/kernix/examples/sparse.rs) · [CSR guide](docs/SPARSE.md) |
-| Work with tensor views and strides | [Layouts and views](docs/COOKBOOK.md#layouts-and-views) |
+| [`kernix`](https://crates.io/crates/kernix) | The public API, autodiff, training, checkpoints and configuration |
+| [`kernix-core`](https://crates.io/crates/kernix-core) | Shapes, layouts, storage and checked views |
+| [`kernix-ops`](https://crates.io/crates/kernix-ops) | CPU kernels, sparse matrices and factorizations |
+| [`kernix-vulkan`](https://crates.io/crates/kernix-vulkan) | Explicit device transfers and rank-two `f32` matrix products |
 
-## Historical CPU performance
-
-The [0.13.1 report](benchmarks/results/0.13.1-final/README.md) records 51 workloads
-on an Intel Core i3-1215U running Linux. Kernix had a lower median in 10 of 17
-workloads shared with Candle 0.11.0 and 10 of 26 shared with faer. The counts
-include near ties and describe this run only. Times below are per-call medians
-in microseconds. Lower is faster.
-
-| Workload, f64 | Kernix | Candle |
-|---|---:|---:|
-| Small batched MLP, inference | **7.374** | 11.632 |
-| Small batched MLP, backward on a prepared graph | **10.654** | 48.207 |
-| Shared variable, backward for `sum(X * X)`, 64 × 32 | 22.241 | **12.961** |
-| Row softmax, 256 × 64 | 286.445 | **268.743** |
-
-The benchmark MLP uses normalization and slicing. The MNIST example uses a
-different network and F32 weights. See the [methodology](docs/BENCHMARKING.md),
-[paired comparison with 0.13.0](benchmarks/results/0.13.1-paired-final/README.md)
-and [archive](benchmarks/results/README.md) for measurements and limitations.
+The facade enables `std` and `config` by default. Use `default-features = false` for `no_std` + `alloc`. Enable `parallel` for an explicitly sized CPU pool, or `vulkan` for [device-resident products](crates/kernix-vulkan/README.md). Enabling Vulkan leaves ordinary CPU calls unchanged.
 
 ## Development
 
-For a smaller checkout without the benchmark archive, start with a partial clone.
-
-```sh
-git clone --filter=blob:none --sparse https://github.com/moderubias/kernix.git
-cd kernix
-git sparse-checkout set crates docs tools
-```
-
-Run the library checks from the repository root.
+Rust 1.86 or later. See [platform setup](docs/COOKBOOK.md#platform-setup), [numerical contracts](docs/NUMERICS.md) and [compatibility checks](docs/ASSURANCE.md).
 
 ```sh
 cargo test --workspace --locked
 cargo test --workspace --all-features --locked
-cargo test -p kernix --example pretrained_mnist --locked
-python tools/check_doc_examples.py
+cargo run -p kernix --example sparse --locked
 ```
 
-[CI](.github/workflows/ci.yml) · [Compatibility checks](docs/ASSURANCE.md) ·
-[Release verification](docs/QA-0.14.0.md) · [Changelog](CHANGELOG.md)
+[Changelog](CHANGELOG.md) · [API policy](docs/API-STABILITY.md) · [Benchmark archive](benchmarks/results/README.md)
 
-Kernix is developed with OpenAI Codex under human direction and review.
-Licensed under [MIT OR Apache-2.0](LICENSE) at your option.
-[License texts](LICENSES) · [Kiyoshima Open profile](KIYOSHIMA.json)
+Licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE) at your option. [License details](KIYOSHIMA.json).
+
+Developed with OpenAI Codex under human direction and review.

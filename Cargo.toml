@@ -4,15 +4,15 @@ members = ["crates/*"]
 default-members = ["crates/kernix-core", "crates/kernix-ops", "crates/kernix"]
 
 [workspace.package]
-version = "0.14.0"
+version = "0.14.1"
 edition = "2024"
 rust-version = "1.86"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/moderubias/kernix"
 
 [workspace.dependencies]
-kernix-core = { version = "0.14.0", path = "crates/kernix-core", default-features = false }
-kernix-ops = { version = "0.14.0", path = "crates/kernix-ops", default-features = false }
+kernix-core = { version = "0.14.1", path = "crates/kernix-core", default-features = false }
+kernix-ops = { version = "0.14.1", path = "crates/kernix-ops", default-features = false }
 
 thiserror = { version = "2.0.21", default-features = false }
 

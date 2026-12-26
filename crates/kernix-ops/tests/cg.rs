@@ -68,3 +68,37 @@ fn cg_reports_limits_and_invalid_inputs() {
     let empty = CsrMatrix::<f64>::from_parts([0, 0], vec![0], vec![], vec![]).unwrap();
     assert!(empty.solve_cg(&[], 1e-6, 1).unwrap().converged());
 }
+
+#[test]
+fn cg_rescales_overflowing_curvature_and_subnormal_steps() {
+    for s in [1.0e308f64, 1.0e-310, f64::from_bits(1)] {
+        let a = CsrMatrix::from_parts([2, 2], vec![0, 1, 2], vec![0, 1], vec![s, s]).unwrap();
+        let solution = a.solve_cg(&[s, s], 1e-14, 4).unwrap();
+        assert!(solution.converged());
+        assert_eq!(solution.solution().storage_slice(), [1., 1.]);
+        assert_eq!(solution.relative_residual(), 0.);
+    }
+    let a = CsrMatrix::from_parts([2, 2], vec![0, 1, 2], vec![0, 1], vec![1e308, 1e-8]).unwrap();
+    let result = a.solve_cg(&[0., 1e-8], 1e-13, 1).unwrap();
+    assert!(result.converged());
+    assert_eq!(result.solution().storage_slice(), [0., 1.]);
+    let a = CsrMatrix::from_parts([2, 2], vec![0, 1, 2], vec![0, 1], vec![f32::MAX; 2]).unwrap();
+    assert!(a.solve_cg(&[f32::MAX; 2], 1e-6, 1).unwrap().converged());
+}
+
+#[test]
+fn cg_rescales_the_product_before_summing_extreme_rows() {
+    // The true solution is [0.5, 0.5]. The first A*p would overflow.
+    let a = CsrMatrix::from_parts(
+        [2, 2],
+        vec![0, 2, 4],
+        vec![0, 1, 0, 1],
+        vec![1.5e308f64, 5e307, 5e307, 1.5e308],
+    )
+    .unwrap();
+    let fit = a.solve_cg(&[1e308; 2], 1e-13, 4).unwrap();
+    assert!(fit.converged());
+    for x in fit.solution().storage_slice() {
+        assert!((x - 0.5).abs() < 1e-13);
+    }
+}

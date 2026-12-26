@@ -19,15 +19,22 @@ def main():
     baseline=subprocess.check_output(['git','rev-parse',args.baseline+'^{commit}'],cwd=ROOT,text=True).strip()
     version=subprocess.check_output(['cargo','semver-checks','--version'],cwd=ROOT,text=True).strip()
     runs=[]
-    # Keep the compatibility floor fixed even while patch versions advance.
-    # The new Vulkan crate has no 0.13 baseline. Check all existing crates for breaks.
-    for profile,features in [('all-features',['--all-features']),('no-default-features',['--only-explicit-features'])]:
-        command=['cargo','semver-checks','--workspace','--exclude','kernix-vulkan','--baseline-rev',baseline,
-                 '--release-type','patch','--color','never',*features]
-        result=subprocess.run(command,cwd=ROOT,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,env=os.environ)
-        runs.append(dict(profile=profile,command=command,exit_code=result.returncode,diagnostics=result.stdout))
-        print(profile+': '+('passed' if result.returncode==0 else 'FAILED'),flush=True)
-        if result.returncode:print(result.stdout,flush=True)
+    # Keep the historical CPU floor and check all four crates since Vulkan shipped.
+    series = subprocess.check_output(
+        ['git', 'rev-parse', 'v0.14.0^{commit}'], cwd=ROOT, text=True
+    ).strip()
+    for floor, flags in [(baseline, ['--exclude', 'kernix-vulkan']), (series, [])]:
+        for profile, features in [('all-features', ['--all-features']),
+                                  ('no-default-features', ['--only-explicit-features'])]:
+            command = ['cargo', 'semver-checks', '--workspace', *flags, '--baseline-rev', floor,
+                       '--release-type', 'patch', '--color', 'never', *features]
+            result = subprocess.run(command, cwd=ROOT, text=True, stdout=subprocess.PIPE,
+                                    stderr=subprocess.STDOUT, env=os.environ)
+            runs.append(dict(profile=profile, baseline=floor, command=command,
+                             exit_code=result.returncode, diagnostics=result.stdout))
+            print(floor[:8], profile, 'passed' if result.returncode == 0 else 'FAILED', flush=True)
+            if result.returncode:
+                print(result.stdout, flush=True)
     # The tool has no stable structured findings mode. Retain full diagnostics
     # without parsing human text into invented structured API findings.
     revision_after=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()

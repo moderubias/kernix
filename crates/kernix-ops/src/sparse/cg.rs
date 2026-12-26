@@ -70,11 +70,16 @@ impl<T: LinalgFloat> CsrMatrix<T> {
         self.apply(x, out)
     }
 
-    fn check_cg(&self) -> Result<(), SparseError> {
+    fn check_cg(&self) -> Result<T, SparseError> {
         finite(&self.values)?;
+        let mut largest = T::zero();
         for (i, row) in self.ptr.windows(2).enumerate() {
-            if self.get(i, i)?.is_none_or(|&d| d <= T::zero()) {
+            let diagonal = self.get(i, i)?.copied().unwrap_or_else(T::zero);
+            if diagonal <= T::zero() {
                 return Err(SparseError::Invalid("CG requires a positive diagonal"));
+            }
+            if diagonal > largest {
+                largest = diagonal;
             }
             for p in row[0]..row[1] {
                 let j = self.indices[p];
@@ -83,7 +88,60 @@ impl<T: LinalgFloat> CsrMatrix<T> {
                 }
             }
         }
-        Ok(())
+        Ok(largest)
+    }
+
+    // Keep ordinary systems and well-scaled directions of ill-conditioned
+    // systems on the original path. If pᵀAp or the step length is out of
+    // range, scale Ap and the denominator together. Final verification
+    // always uses the unscaled matrix and solution.
+    fn cg_step(&self, p: &[T], ap: &mut [T], rr: T, largest: T) -> Result<(T, T), SparseError> {
+        let mut divisor = largest;
+        if self.apply(p, ap).is_ok() {
+            if let Ok(curvature) = dot(p, ap) {
+                if curvature > T::zero() {
+                    let alpha = rr / curvature;
+                    if alpha.is_finite() && alpha > T::zero() {
+                        return Ok((alpha, T::one()));
+                    }
+                } else if curvature < T::zero() {
+                    return Err(SparseError::Invalid(
+                        "nonpositive CG curvature or numerical breakdown",
+                    ));
+                }
+            }
+            // Use the active direction rather than an unrelated huge diagonal.
+            let norm = ap
+                .iter()
+                .fold(T::zero(), |s, &x| if x.abs() > s { x.abs() } else { s });
+            if norm > T::zero() {
+                divisor = norm;
+            }
+        }
+        // Recompute from the finite operands so a rounded subnormal entry of
+        // Ap is not magnified. For SPD the largest diagonal bounds all entries.
+        for (row, value) in self.ptr.windows(2).zip(ap.iter_mut()) {
+            let mut sum = T::zero();
+            for j in row[0]..row[1] {
+                let x = p[self.indices[j]];
+                if x != T::zero() {
+                    sum += (self.values[j] / divisor) * x;
+                }
+            }
+            *value = sum;
+        }
+        finite(ap)?;
+        let curvature = dot(p, ap)?;
+        if curvature <= T::zero() {
+            return Err(SparseError::Invalid(
+                "nonpositive CG curvature or numerical breakdown",
+            ));
+        }
+        let alpha = rr / curvature;
+        if !alpha.is_finite() || alpha == T::zero() {
+            return Err(SparseError::NonFinite);
+        }
+        Ok((alpha, divisor))
     }
 
     /// Solve a symmetric positive-definite system with conjugate gradients.
@@ -121,7 +179,7 @@ impl<T: LinalgFloat> CsrMatrix<T> {
             ));
         }
         finite(b)?;
-        self.check_cg()?;
+        let largest = self.check_cg()?;
         let scale = b
             .iter()
             .fold(T::zero(), |s, &x| if x.abs() > s { x.abs() } else { s });
@@ -148,19 +206,15 @@ impl<T: LinalgFloat> CsrMatrix<T> {
         let mut rr = initial;
         let x = solution.storage_slice_mut();
         for step in 1..=max_iterations {
-            self.apply(p, ap)?;
-            let curvature = dot(p, ap)?;
-            if curvature <= T::zero() {
-                return Err(SparseError::Invalid(
-                    "nonpositive CG curvature or numerical breakdown",
-                ));
-            }
-            let alpha = rr / curvature;
-            if !alpha.is_finite() {
-                return Err(SparseError::NonFinite);
-            }
+            let (alpha, divisor) = self.cg_step(p, ap, rr, largest)?;
+            let ratio = scale / divisor;
             for i in 0..n {
-                x[i] += (alpha * p[i]) * scale;
+                let step_y = alpha * p[i];
+                x[i] += if ratio.is_finite() && ratio != T::zero() {
+                    step_y * ratio
+                } else {
+                    (step_y * scale) / divisor
+                };
                 r[i] = r[i] - alpha * ap[i];
             }
             finite(x)?;

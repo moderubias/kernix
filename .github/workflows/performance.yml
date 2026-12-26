@@ -34,7 +34,7 @@ jobs:
           RUSTC_WRAPPER: ''
           CARGO_BUILD_JOBS: '2'
       - name: Measure immutable previous release on the same host
-        run: python benchmarks/evidence.py baseline-${{ matrix.os }}-${{ github.run_id }} --git-baseline v0.13.1
+        run: python benchmarks/evidence.py baseline-${{ matrix.os }}-${{ github.run_id }} --git-baseline v0.14.0
         env:
           RUSTC_WRAPPER: ''
           CARGO_BUILD_JOBS: '2'

@@ -4,7 +4,7 @@ Use the facade in an existing project with Rust 1.86 or later.
 
 ```toml
 [dependencies]
-kernix = "0.14.0"
+kernix = "0.14.1"
 ```
 
 For no_std + alloc set default-features = false. To opt in to hardware

@@ -1,11 +1,13 @@
-# Kernix on Vulkan
+# kernix-vulkan
 
-Kernix 0.14 implements Device<f32> and MatmulDevice<f32> on Vulkan.
+[API reference](https://docs.rs/kernix-vulkan/0.14.1/kernix_vulkan/) · [Hardware example](https://github.com/moderubias/kernix/blob/main/crates/kernix-vulkan/examples/vulkan_compare.rs) · [Benchmarks](https://github.com/moderubias/kernix/tree/main/benchmarks)
+
+Hardware matrix multiplication for rank-two `f32` tensors through `Device<f32>` and `MatmulDevice<f32>`.
 Enable it through the facade with Rust 1.86 or later.
 
 ```toml
 [dependencies]
-kernix = { version = "0.14.0", features = ["vulkan"] }
+kernix = { version = "0.14.1", features = ["vulkan"] }
 ```
 
 Use a 64-bit little-endian host with a Vulkan loader and a compute-capable
@@ -13,7 +15,9 @@ hardware driver. The adapter must satisfy wgpu's default limits. The first
 integrated or discrete Vulkan GPU is selected. Software adapters are excluded.
 The implementation is synchronous and intended for one caller per context.
 
-```rust
+## Keep intermediate results on the GPU
+
+```rust,no_run
 use kernix::{Device, MatmulDevice};
 use kernix::vulkan::Vulkan;
 
@@ -27,6 +31,8 @@ fn main() -> std::io::Result<()> {
     Ok(())
 }
 ```
+
+## Measure transfer and execution costs
 
 From this directory, run the hardware test and comparison with
 
@@ -55,7 +61,7 @@ dimension returns zeros. There is no implicit CPU retry. A buffer retains its
 device and can feed another multiplication. Drop intermediates promptly.
 There is no GPU implementation of autograd, decompositions, f64 or batching.
 
-The [WGSL kernel](src/matmul.wgsl) uses 256 invocations per workgroup,
+The [WGSL kernel](https://github.com/moderubias/kernix/blob/main/crates/kernix-vulkan/src/matmul.wgsl) uses 256 invocations per workgroup,
 4096 bytes of workgroup arrays and a 2×2 register tile per invocation.
 Partial tiles are zero-padded and all lanes reach both barriers. On integrated
 GPUs supporting [mappable primary buffers](https://docs.rs/wgpu/25.0.2/wgpu/struct.Features.html#associatedconstant.MAPPABLE_PRIMARY_BUFFERS)
@@ -63,3 +69,5 @@ the backend maps storage directly. Other GPUs use staging. At 1024² the three
 f32 matrices alone require 12 MiB. Driver allocations, uniforms, host copies
 and staging are extra. Direct mapping does not guarantee zero-copy execution.
 The tests cover Intel hardware and a software Vulkan adapter selected only by the test harness. Production never falls back to software.
+
+Licensed under MIT or Apache-2.0 at your option.

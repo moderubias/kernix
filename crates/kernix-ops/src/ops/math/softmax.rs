@@ -12,6 +12,51 @@ fn normalize_axis(rank: usize, axis: isize) -> Result<usize, OpsError> {
         .ok_or(OpsError::AxisOutOfBounds { axis, rank })
 }
 
+fn nonfinite(dims: &[usize], mut linear: usize, logarithmic: bool) -> OpsError {
+    let mut indices = vec![0; dims.len()];
+    for (index, &dim) in indices.iter_mut().zip(dims).rev() {
+        *index = linear % dim;
+        linear /= dim;
+    }
+    OpsError::NonFiniteInput {
+        operation: if logarithmic {
+            "log_softmax"
+        } else {
+            "softmax"
+        },
+        indices,
+    }
+}
+
+// The output doubles as scratch for exponentials or shifted logits. Preserve
+// the scalar summation order for every axis and never log rounded probabilities.
+#[inline(always)]
+fn normalize<T: FloatMath>(
+    input: &[T],
+    output: &mut [T],
+    stride: usize,
+    maximum: T,
+    logarithmic: bool,
+) {
+    let mut sum = T::zero();
+    for (&x, y) in input.iter().zip(output.iter_mut()).step_by(stride) {
+        let shifted = x - maximum;
+        let e = FloatMath::exp(shifted);
+        sum = sum + e;
+        *y = if logarithmic { shifted } else { e };
+    }
+    if logarithmic {
+        let l = FloatMath::ln(sum);
+        for y in output.iter_mut().step_by(stride) {
+            *y = *y - l;
+        }
+    } else {
+        for y in output.iter_mut().step_by(stride) {
+            *y = *y / sum;
+        }
+    }
+}
+
 /// Numerically stable softmax (or log-softmax) along a chosen axis.
 /// Only *finite* input values are accepted, so the result never silently
 /// turns `+infinity - +infinity` or `-infinity - -infinity` into NaNs.
@@ -28,60 +73,63 @@ fn normalized_exp<T: FloatMath, A: TensorInput<T>>(
     if output.shape().numel() == 0 {
         return Ok(output);
     }
-    if axis + 1 == dims.len() {
-        if let Some(data) = source.as_c_contiguous_slice() {
-            if data.len() == output.numel() {
-                let columns = dims[axis];
-                let out = output.storage_slice_mut();
-                for (row, (input, dest)) in data
-                    .chunks_exact(columns)
-                    .zip(out.chunks_exact_mut(columns))
-                    .enumerate()
-                {
-                    let mut maximum = input[0];
-                    for (col, &value) in input.iter().enumerate() {
-                        if !FloatMath::is_finite(value) {
-                            let mut linear = row * columns + col;
-                            let mut indices = vec![0; dims.len()];
-                            for (index, &dim) in indices.iter_mut().zip(dims).rev() {
-                                *index = linear % dim;
-                                linear /= dim;
+    if let Some(data) = source.as_c_contiguous_slice() {
+        if data.len() == output.numel() {
+            let stride = dims[axis + 1..].iter().product::<usize>();
+            let block = dims[axis] * stride;
+            let out = output.storage_slice_mut();
+            for (batch, (input, dest)) in data
+                .chunks_exact(block)
+                .zip(out.chunks_exact_mut(block))
+                .enumerate()
+            {
+                // Visit groups in logical order, including for non-final axes.
+                // Keep the unit-stride case separate so LLVM sees dense slices.
+                if stride == 1 {
+                    if !crate::all_finite(input) {
+                        if let Some(col) = input.iter().position(|&x| !x.is_finite()) {
+                            return Err(nonfinite(dims, batch * block + col, logarithmic));
+                        }
+                    }
+                    let mut maxima = [input[0]; 4];
+                    let mut groups = input.chunks_exact(4);
+                    for xs in groups.by_ref() {
+                        for (m, &x) in maxima.iter_mut().zip(xs) {
+                            if x > *m {
+                                *m = x;
                             }
-                            return Err(OpsError::NonFiniteInput {
-                                operation: if logarithmic {
-                                    "log_softmax"
-                                } else {
-                                    "softmax"
-                                },
-                                indices,
-                            });
-                        }
-                        if value > maximum {
-                            maximum = value;
                         }
                     }
-                    let mut sum = T::zero();
-                    if logarithmic {
-                        for &value in input {
-                            sum = sum + FloatMath::exp(value - maximum);
-                        }
-                        let log_sum = FloatMath::ln(sum);
-                        for (dst, &value) in dest.iter_mut().zip(input) {
-                            *dst = (value - maximum) - log_sum;
-                        }
-                    } else {
-                        for (dst, &value) in dest.iter_mut().zip(input) {
-                            let e = FloatMath::exp(value - maximum);
-                            *dst = e;
-                            sum = sum + e;
-                        }
-                        for dst in dest {
-                            *dst = *dst / sum;
+                    let mut maximum = maxima[0];
+                    for &x in maxima[1..].iter().chain(groups.remainder()) {
+                        if x > maximum {
+                            maximum = x;
                         }
                     }
+                    normalize(input, dest, 1, maximum, logarithmic);
+                    continue;
                 }
-                return Ok(output);
+                for offset in 0..stride {
+                    let mut maximum = input[offset];
+                    for pos in (offset..block).step_by(stride) {
+                        let x = input[pos];
+                        if !x.is_finite() {
+                            return Err(nonfinite(dims, batch * block + pos, logarithmic));
+                        }
+                        if x > maximum {
+                            maximum = x;
+                        }
+                    }
+                    normalize(
+                        &input[offset..],
+                        &mut dest[offset..],
+                        stride,
+                        maximum,
+                        logarithmic,
+                    );
+                }
             }
+            return Ok(output);
         }
     }
     let mut outer_dims = dims.to_vec();
@@ -115,7 +163,11 @@ fn normalized_exp<T: FloatMath, A: TensorInput<T>>(
         let mut sum = T::zero();
         for position in 0..dims[axis] {
             index[axis] = position;
-            sum = sum + FloatMath::exp(*source.get(&index)? - maximum);
+            let e = FloatMath::exp(*source.get(&index)? - maximum);
+            sum = sum + e;
+            if !logarithmic {
+                *output.get_mut(&index)? = e;
+            }
         }
         let log_sum = if logarithmic {
             Some(FloatMath::ln(sum))
@@ -124,11 +176,11 @@ fn normalized_exp<T: FloatMath, A: TensorInput<T>>(
         };
         for position in 0..dims[axis] {
             index[axis] = position;
-            let delta = *source.get(&index)? - maximum;
-            *output.get_mut(&index)? = if let Some(log_sum) = log_sum {
-                delta - log_sum
+            let target = output.get_mut(&index)?;
+            *target = if let Some(log_sum) = log_sum {
+                (*source.get(&index)? - maximum) - log_sum
             } else {
-                FloatMath::exp(delta) / sum
+                *target / sum
             };
         }
         next_c(&mut outer, &outer_dims);

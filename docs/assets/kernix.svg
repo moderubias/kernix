@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="254" viewBox="0 0 1180 254" role="img" aria-labelledby="heading">
+<title id="heading">Kernix — Linear algebra for Rust</title>
+<defs>
+ <linearGradient id="night" x2="1" y2=".2"><stop stop-color="#081b2a"/><stop offset="1" stop-color="#102c3c"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#137773" stop-opacity=".45"/><stop offset="1" stop-color="#0e4459" stop-opacity="0"/></radialGradient>
+ <pattern id="grid" width="62" height="32" patternUnits="userSpaceOnUse"><path d="M0 0 62 32M62 0 0 32" stroke="#90d5db" fill="none" stroke-width=".8" opacity=".14"/></pattern>
+ <linearGradient id="fade"><stop offset=".38" stop-color="#0b1f2e"/><stop offset=".66" stop-color="#0b1f2e" stop-opacity="0"/></linearGradient>
+ <path id="tile" d="M0 0 25 12.9 0 25.8 -25 12.9Z"/>
+ <path id="rim" d="M-25 12.9 0 25.8 25 12.9V17L0 29.9 -25 17Z"/>
+ <clipPath id="frame"><rect width="1180" height="254" rx="14"/></clipPath>
+</defs>
+<g clip-path="url(#frame)">
+<rect width="1180" height="254" fill="url(#night)"/>
+<ellipse cx="903" cy="122" rx="417" ry="260" fill="url(#glow)"/>
+<rect width="1180" height="254" fill="url(#grid)"/>
+<rect width="1180" height="254" fill="url(#fade)"/>
+
+
+<g transform="translate(778 -19.6)" opacity="0.33"><use href="#rim" fill="#1c7778"/><use href="#tile" fill="#6ad9cb"/></g>
+<g transform="translate(840 -24.4)" opacity="0.56"><use href="#rim" fill="#1f8682"/><use href="#tile" fill="#9cf2da"/></g>
+<g transform="translate(902 -28.1)" opacity="0.79"><use href="#rim" fill="#1f8682"/><use href="#tile" fill="#9cf2da"/></g>
+<g transform="translate(964 -30.4)" opacity="0.56"><use href="#rim" fill="#218d87"/><use href="#tile" fill="#b5ffe1"/></g>
+<g transform="translate(1026 -31.2)" opacity="0.33"><use href="#rim" fill="#218d87"/><use href="#tile" fill="#b5ffe1"/></g>
+<g transform="translate(747 -1.7)" opacity="0.33"><use href="#rim" fill="#1c7778"/><use href="#tile" fill="#6ad9cb"/></g>
+<g transform="translate(809 -5.9)" opacity="0.56"><use href="#rim" fill="#1e7f7d"/><use href="#tile" fill="#83e5d3"/></g>
+<g transform="translate(871 -8.8)" opacity="0.79"><use href="#rim" fill="#1f8682"/><use href="#tile" fill="#9cf2da"/></g>
+<g transform="translate(933 -10.2)" opacity="0.79"><use href="#rim" fill="#1f8682"/><use href="#tile" fill="#9cf2da"/></g>
+<g transform="translate(995 -10.1)" opacity="0.56"><use href="#rim" fill="#1f8682"/><use href="#tile" fill="#9cf2da"/></g>
+<g transform="translate(1057 -8.6)" opacity="0.33"><use href="#rim" fill="#1f8682"/><use href="#tile" fill="#9cf2da"/></g>
+<g transform="translate(716 16.5)" opacity="0.33"><use href="#rim" fill="#1c7778"/><use href="#tile" fill="#6ad9cb"/></g>
+<g transform="translate(778 13.1)" opacity="0.56"><use href="#rim" fill="#1c7778"/><use href="#tile" fill="#6ad9cb"/></g>
+<g transform="translate(840 11.1)" opacity="0.79"><use href="#rim" fill="#1e7f7d"/><use href="#tile" fill="#83e5d3"/></g>
+<g transform="translate(902 10.7)" opacity="1"><use href="#rim" fill="#1e7f7d"/><use href="#tile" fill="#83e5d3"/></g>
+<g transform="translate(964 11.7)" opacity="0.79"><use href="#rim" fill="#1e7f7d"/><use href="#tile" fill="#83e5d3"/></g>
+<g transform="translate(1026 14.1)" opacity="0.56"><use href="#rim" fill="#1c7778"/><use href="#tile" fill="#6ad9cb"/></g>
+<g transform="translate(1088 17.6)" opacity="0.33"><use href="#rim" fill="#1b7073"/><use href="#tile" fill="#51ccc4"/></g>
+<g transform="translate(685 34.7)" opacity="0.33"><use href="#rim" fill="#1b7073"/><use href="#tile" fill="#51ccc4"/></g>
+<g transform="translate(747 32.3)" opacity="0.56"><use href="#rim" fill="#1c7778"/><use href="#tile" fill="#6ad9cb"/></g>
+<g transform="translate(809 31.3)" opacity="0.79"><use href="#rim" fill="#1c7778"/><use href="#tile" fill="#6ad9cb"/></g>
+<g transform="translate(871 31.9)" opacity="1"><use href="#rim" fill="#1c7778"/><use href="#tile" fill="#6ad9cb"/></g>
+<g transform="translate(933 33.8)" opacity="1"><use href="#rim" fill="#1b7073"/><use href="#tile" fill="#51ccc4"/></g>
+<g transform="translate(995 37.0)" opacity="0.79"><use href="#rim" fill="#1b7073"/><use href="#tile" fill="#51ccc4"/></g>
+<g transform="translate(1057 41.2)" opacity="0.56"><use href="#rim" fill="#19696e"/><use href="#tile" fill="#38bfbd"/></g>
+<g transform="translate(1119 46.0)" opacity="0.33"><use href="#rim" fill="#186269"/><use href="#tile" fill="#1fb2b6"/></g>
+<g transform="translate(654 52.5)" opacity="0.33"><use href="#rim" fill="#1b7073"/><use href="#tile" fill="#51ccc4"/></g>
+<g transform="translate(716 51.1)" opacity="0.56"><use href="#rim" fill="#1b7073"/><use href="#tile" fill="#51ccc4"/></g>
+<g transform="translate(778 51.3)" opacity="0.79"><use href="#rim" fill="#1b7073"/><use href="#tile" fill="#51ccc4"/></g>
+<g transform="translate(840 52.9)" opacity="1"><use href="#rim" fill="#1b7073"/><use href="#tile" fill="#51ccc4"/></g>
+<g transform="translate(902 55.7)" opacity="1"><use href="#rim" fill="#19696e"/><use href="#tile" fill="#38bfbd"/></g>
+<g transform="translate(964 59.7)" opacity="1"><use href="#rim" fill="#186269"/><use href="#tile" fill="#1fb2b6"/></g>
+<g transform="translate(1026 64.5)" opacity="0.79"><use href="#rim" fill="#165a65"/><use href="#tile" fill="#bcf883"/></g>
+<g transform="translate(1088 69.7)" opacity="0.56"><use href="#rim" fill="#155360"/><use href="#tile" fill="#14949f"/></g>
+<g transform="translate(1150 74.9)" opacity="0.33"><use href="#rim" fill="#134c5b"/><use href="#tile" fill="#158492"/></g>
+<g transform="translate(623 69.6)" opacity="0.33"><use href="#rim" fill="#1b7073"/><use href="#tile" fill="#51ccc4"/></g>
+<g transform="translate(685 69.4)" opacity="0.56"><use href="#rim" fill="#1b7073"/><use href="#tile" fill="#51ccc4"/></g>
+<g transform="translate(747 70.7)" opacity="0.79"><use href="#rim" fill="#19696e"/><use href="#tile" fill="#38bfbd"/></g>
+<g transform="translate(809 73.3)" opacity="1"><use href="#rim" fill="#19696e"/><use href="#tile" fill="#38bfbd"/></g>
+<g transform="translate(871 77.1)" opacity="1"><use href="#rim" fill="#186269"/><use href="#tile" fill="#1fb2b6"/></g>
+<g transform="translate(933 81.8)" opacity="1"><use href="#rim" fill="#165a65"/><use href="#tile" fill="#13a4ac"/></g>
+<g transform="translate(995 87.0)" opacity="1"><use href="#rim" fill="#155360"/><use href="#tile" fill="#bcf883"/></g>
+<g transform="translate(1057 92.4)" opacity="0.79"><use href="#rim" fill="#134c5b"/><use href="#tile" fill="#158492"/></g>
+<g transform="translate(1119 97.7)" opacity="0.56"><use href="#rim" fill="#124556"/><use href="#tile" fill="#167386"/></g>
+<g transform="translate(1181 102.3)" opacity="0.33"><use href="#rim" fill="#103d51"/><use href="#tile" fill="#176379"/></g>
+<g transform="translate(592 85.9)" opacity="0.33"><use href="#rim" fill="#1b7073"/><use href="#tile" fill="#51ccc4"/></g>
+<g transform="translate(654 86.8)" opacity="0.56"><use href="#rim" fill="#19696e"/><use href="#tile" fill="#38bfbd"/></g>
+<g transform="translate(716 89.2)" opacity="0.79"><use href="#rim" fill="#19696e"/><use href="#tile" fill="#38bfbd"/></g>
+<g transform="translate(778 92.8)" opacity="1"><use href="#rim" fill="#186269"/><use href="#tile" fill="#1fb2b6"/></g>
+<g transform="translate(840 97.4)" opacity="1"><use href="#rim" fill="#165a65"/><use href="#tile" fill="#13a4ac"/></g>
+<g transform="translate(902 102.8)" opacity="1"><use href="#rim" fill="#155360"/><use href="#tile" fill="#14949f"/></g>
+<g transform="translate(964 108.4)" opacity="1"><use href="#rim" fill="#134c5b"/><use href="#tile" fill="#bcf883"/></g>
+<g transform="translate(1026 114.0)" opacity="1"><use href="#rim" fill="#124556"/><use href="#tile" fill="#167386"/></g>
+<g transform="translate(1088 119.1)" opacity="0.79"><use href="#rim" fill="#103d51"/><use href="#tile" fill="#176379"/></g>
+<g transform="translate(1150 123.4)" opacity="0.56"><use href="#rim" fill="#0f364c"/><use href="#tile" fill="#18536d"/></g>
+<g transform="translate(1212 126.6)" opacity="0.33"><use href="#rim" fill="#0d2f47"/><use href="#tile" fill="#194360"/></g>
+<g transform="translate(561 101.3)" opacity="0.33"><use href="#rim" fill="#1b7073"/><use href="#tile" fill="#51ccc4"/></g>
+<g transform="translate(623 103.4)" opacity="0.56"><use href="#rim" fill="#19696e"/><use href="#tile" fill="#38bfbd"/></g>
+<g transform="translate(685 106.8)" opacity="0.79"><use href="#rim" fill="#19696e"/><use href="#tile" fill="#38bfbd"/></g>
+<g transform="translate(747 111.3)" opacity="1"><use href="#rim" fill="#186269"/><use href="#tile" fill="#1fb2b6"/></g>
+<g transform="translate(809 116.6)" opacity="1"><use href="#rim" fill="#165a65"/><use href="#tile" fill="#13a4ac"/></g>
+<g transform="translate(871 122.4)" opacity="1"><use href="#rim" fill="#134c5b"/><use href="#tile" fill="#158492"/></g>
+<g transform="translate(933 128.3)" opacity="1"><use href="#rim" fill="#124556"/><use href="#tile" fill="#bcf883"/></g>
+<g transform="translate(995 133.9)" opacity="1"><use href="#rim" fill="#103d51"/><use href="#tile" fill="#176379"/></g>
+<g transform="translate(1057 138.9)" opacity="1"><use href="#rim" fill="#0f364c"/><use href="#tile" fill="#18536d"/></g>
+<g transform="translate(1119 142.8)" opacity="0.79"><use href="#rim" fill="#0d2f47"/><use href="#tile" fill="#194360"/></g>
+<g transform="translate(1181 145.4)" opacity="0.56"><use href="#rim" fill="#0d2f47"/><use href="#tile" fill="#194360"/></g>
+<g transform="translate(592 119.0)" opacity="0.56"><use href="#rim" fill="#19696e"/><use href="#tile" fill="#38bfbd"/></g>
+<g transform="translate(654 123.4)" opacity="0.79"><use href="#rim" fill="#186269"/><use href="#tile" fill="#1fb2b6"/></g>
+<g transform="translate(716 128.7)" opacity="1"><use href="#rim" fill="#165a65"/><use href="#tile" fill="#13a4ac"/></g>
+<g transform="translate(778 134.6)" opacity="1"><use href="#rim" fill="#155360"/><use href="#tile" fill="#14949f"/></g>
+<g transform="translate(840 140.7)" opacity="1"><use href="#rim" fill="#134c5b"/><use href="#tile" fill="#158492"/></g>
+<g transform="translate(902 146.7)" opacity="1"><use href="#rim" fill="#124556"/><use href="#tile" fill="#bcf883"/></g>
+<g transform="translate(964 152.2)" opacity="1"><use href="#rim" fill="#0f364c"/><use href="#tile" fill="#18536d"/></g>
+<g transform="translate(1026 156.8)" opacity="1"><use href="#rim" fill="#0f364c"/><use href="#tile" fill="#18536d"/></g>
+<g transform="translate(1088 160.2)" opacity="1"><use href="#rim" fill="#0d2f47"/><use href="#tile" fill="#194360"/></g>
+<g transform="translate(1150 162.2)" opacity="0.79"><use href="#rim" fill="#0d2f47"/><use href="#tile" fill="#194360"/></g>
+<g transform="translate(1212 162.7)" opacity="0.56"><use href="#rim" fill="#0d2f47"/><use href="#tile" fill="#194360"/></g>
+<g transform="translate(623 139.1)" opacity="0.79"><use href="#rim" fill="#186269"/><use href="#tile" fill="#1fb2b6"/></g>
+<g transform="translate(685 145.1)" opacity="1"><use href="#rim" fill="#165a65"/><use href="#tile" fill="#13a4ac"/></g>
+<g transform="translate(747 151.4)" opacity="1"><use href="#rim" fill="#155360"/><use href="#tile" fill="#14949f"/></g>
+<g transform="translate(809 157.7)" opacity="1"><use href="#rim" fill="#134c5b"/><use href="#tile" fill="#158492"/></g>
+<g transform="translate(871 163.6)" opacity="1"><use href="#rim" fill="#103d51"/><use href="#tile" fill="#bcf883"/></g>
+<g transform="translate(933 168.8)" opacity="1"><use href="#rim" fill="#0f364c"/><use href="#tile" fill="#18536d"/></g>
+<g transform="translate(995 172.9)" opacity="1"><use href="#rim" fill="#0d2f47"/><use href="#tile" fill="#194360"/></g>
+<g transform="translate(1057 175.7)" opacity="1"><use href="#rim" fill="#0d2f47"/><use href="#tile" fill="#194360"/></g>
+<g transform="translate(1119 177.0)" opacity="1"><use href="#rim" fill="#0d2f47"/><use href="#tile" fill="#194360"/></g>
+<g transform="translate(1181 176.8)" opacity="0.79"><use href="#rim" fill="#0d2f47"/><use href="#tile" fill="#194360"/></g>
+<g transform="translate(654 160.6)" opacity="1"><use href="#rim" fill="#165a65"/><use href="#tile" fill="#13a4ac"/></g>
+<g transform="translate(716 167.1)" opacity="1"><use href="#rim" fill="#155360"/><use href="#tile" fill="#14949f"/></g>
+<g transform="translate(778 173.4)" opacity="1"><use href="#rim" fill="#134c5b"/><use href="#tile" fill="#158492"/></g>
+<g transform="translate(840 179.1)" opacity="1"><use href="#rim" fill="#124556"/><use href="#tile" fill="#bcf883"/></g>
+<g transform="translate(902 183.8)" opacity="1"><use href="#rim" fill="#103d51"/><use href="#tile" fill="#176379"/></g>
+<g transform="translate(964 187.3)" opacity="1"><use href="#rim" fill="#0f364c"/><use href="#tile" fill="#18536d"/></g>
+<g transform="translate(1026 189.4)" opacity="1"><use href="#rim" fill="#0d2f47"/><use href="#tile" fill="#194360"/></g>
+<g transform="translate(1088 189.9)" opacity="1"><use href="#rim" fill="#0d2f47"/><use href="#tile" fill="#194360"/></g>
+<g transform="translate(1150 189.0)" opacity="1"><use href="#rim" fill="#0d2f47"/><use href="#tile" fill="#194360"/></g>
+<g transform="translate(1212 186.6)" opacity="0.79"><use href="#rim" fill="#0f364c"/><use href="#tile" fill="#18536d"/></g>
+<g transform="translate(685 182.2)" opacity="1"><use href="#rim" fill="#155360"/><use href="#tile" fill="#14949f"/></g>
+<g transform="translate(747 188.2)" opacity="1"><use href="#rim" fill="#134c5b"/><use href="#tile" fill="#158492"/></g>
+<g transform="translate(809 193.5)" opacity="1"><use href="#rim" fill="#124556"/><use href="#tile" fill="#bcf883"/></g>
+<g transform="translate(871 197.6)" opacity="1"><use href="#rim" fill="#103d51"/><use href="#tile" fill="#176379"/></g>
+<g transform="translate(933 200.3)" opacity="1"><use href="#rim" fill="#0f364c"/><use href="#tile" fill="#18536d"/></g>
+<g transform="translate(995 201.6)" opacity="1"><use href="#rim" fill="#0f364c"/><use href="#tile" fill="#18536d"/></g>
+<g transform="translate(1057 201.3)" opacity="1"><use href="#rim" fill="#0f364c"/><use href="#tile" fill="#18536d"/></g>
+<g transform="translate(1119 199.6)" opacity="1"><use href="#rim" fill="#103d51"/><use href="#tile" fill="#176379"/></g>
+<g transform="translate(1181 196.6)" opacity="1"><use href="#rim" fill="#103d51"/><use href="#tile" fill="#176379"/></g>
+<g transform="translate(716 202.5)" opacity="1"><use href="#rim" fill="#134c5b"/><use href="#tile" fill="#158492"/></g>
+<g transform="translate(778 207.1)" opacity="1"><use href="#rim" fill="#124556"/><use href="#tile" fill="#bcf883"/></g>
+<g transform="translate(840 210.4)" opacity="1"><use href="#rim" fill="#124556"/><use href="#tile" fill="#167386"/></g>
+<g transform="translate(902 212.3)" opacity="1"><use href="#rim" fill="#103d51"/><use href="#tile" fill="#176379"/></g>
+<g transform="translate(964 212.7)" opacity="1"><use href="#rim" fill="#103d51"/><use href="#tile" fill="#176379"/></g>
+<g transform="translate(1026 211.6)" opacity="1"><use href="#rim" fill="#103d51"/><use href="#tile" fill="#176379"/></g>
+<g transform="translate(1088 209.1)" opacity="1"><use href="#rim" fill="#124556"/><use href="#tile" fill="#167386"/></g>
+<g transform="translate(1150 205.5)" opacity="1"><use href="#rim" fill="#134c5b"/><use href="#tile" fill="#158492"/></g>
+<g transform="translate(1212 201.0)" opacity="1"><use href="#rim" fill="#155360"/><use href="#tile" fill="#14949f"/></g>
+<g transform="translate(747 220.5)" opacity="1"><use href="#rim" fill="#134c5b"/><use href="#tile" fill="#158492"/></g>
+<g transform="translate(809 222.9)" opacity="1"><use href="#rim" fill="#124556"/><use href="#tile" fill="#167386"/></g>
+<g transform="translate(871 223.8)" opacity="1"><use href="#rim" fill="#124556"/><use href="#tile" fill="#167386"/></g>
+<g transform="translate(933 223.2)" opacity="1"><use href="#rim" fill="#124556"/><use href="#tile" fill="#167386"/></g>
+<g transform="translate(995 221.2)" opacity="1"><use href="#rim" fill="#134c5b"/><use href="#tile" fill="#158492"/></g>
+<g transform="translate(1057 218.0)" opacity="1"><use href="#rim" fill="#134c5b"/><use href="#tile" fill="#158492"/></g>
+<g transform="translate(1119 213.8)" opacity="1"><use href="#rim" fill="#155360"/><use href="#tile" fill="#14949f"/></g>
+<g transform="translate(1181 209.0)" opacity="1"><use href="#rim" fill="#165a65"/><use href="#tile" fill="#13a4ac"/></g>
+<g transform="translate(778 235.2)" opacity="1"><use href="#rim" fill="#134c5b"/><use href="#tile" fill="#158492"/></g>
+<g transform="translate(840 235.1)" opacity="1"><use href="#rim" fill="#134c5b"/><use href="#tile" fill="#158492"/></g>
+<g transform="translate(902 233.6)" opacity="1"><use href="#rim" fill="#134c5b"/><use href="#tile" fill="#158492"/></g>
+<g transform="translate(964 230.7)" opacity="1"><use href="#rim" fill="#155360"/><use href="#tile" fill="#14949f"/></g>
+<g transform="translate(1026 226.8)" opacity="1"><use href="#rim" fill="#165a65"/><use href="#tile" fill="#13a4ac"/></g>
+<g transform="translate(1088 222.1)" opacity="1"><use href="#rim" fill="#186269"/><use href="#tile" fill="#1fb2b6"/></g>
+<g transform="translate(1150 216.9)" opacity="1"><use href="#rim" fill="#19696e"/><use href="#tile" fill="#38bfbd"/></g>
+<g transform="translate(809 246.8)" opacity="1"><use href="#rim" fill="#155360"/><use href="#tile" fill="#14949f"/></g>
+<g transform="translate(871 244.2)" opacity="1"><use href="#rim" fill="#165a65"/><use href="#tile" fill="#13a4ac"/></g>
+<g transform="translate(933 240.5)" opacity="1"><use href="#rim" fill="#165a65"/><use href="#tile" fill="#13a4ac"/></g>
+<g transform="translate(995 235.9)" opacity="1"><use href="#rim" fill="#186269"/><use href="#tile" fill="#1fb2b6"/></g>
+<g transform="translate(1057 230.8)" opacity="1"><use href="#rim" fill="#19696e"/><use href="#tile" fill="#38bfbd"/></g>
+<g transform="translate(1119 225.5)" opacity="1"><use href="#rim" fill="#1b7073"/><use href="#tile" fill="#51ccc4"/></g>
+<g transform="translate(902 251.1)" opacity="1"><use href="#rim" fill="#186269"/><use href="#tile" fill="#1fb2b6"/></g>
+<g transform="translate(964 245.9)" opacity="1"><use href="#rim" fill="#1b7073"/><use href="#tile" fill="#51ccc4"/></g>
+<g transform="translate(1026 240.4)" opacity="1"><use href="#rim" fill="#1c7778"/><use href="#tile" fill="#6ad9cb"/></g>
+<g transform="translate(1088 235.0)" opacity="1"><use href="#rim" fill="#1e7f7d"/><use href="#tile" fill="#83e5d3"/></g>
+<g transform="translate(995 251.4)" opacity="1"><use href="#rim" fill="#1e7f7d"/><use href="#tile" fill="#83e5d3"/></g>
+<g transform="translate(1057 246.0)" opacity="1"><use href="#rim" fill="#1f8682"/><use href="#tile" fill="#9cf2da"/></g>
+<path d="M64 60v128" stroke="#65f3ce" stroke-width="6" stroke-linecap="round"/>
+<path fill="#f3fcff" d="M131.38 103.61 120.97 115.93V139H106.18V60.82H120.97V99.35H121.53L132.62 84.68L151.99 60.82H169.02L141.8 93.42L171.26 139H153.67ZM201.86 140.34Q195.36 140.34 190.26 138.16Q185.17 135.98 181.64 132Q178.11 128.02 176.21 122.37Q174.3 116.71 174.3 109.66Q174.3 102.71 176.15 97.11Q178 91.51 181.47 87.54Q184.94 83.56 189.98 81.38Q195.02 79.19 201.41 79.19Q208.24 79.19 213.28 81.54Q218.32 83.9 221.57 87.93Q224.82 91.96 226.44 97.28Q228.06 102.6 228.06 108.65V113.35H189.2V114.81Q189.2 121.19 192.78 125.06Q196.37 128.92 203.42 128.92Q208.8 128.92 212.22 126.68Q215.63 124.44 218.32 120.97L226.05 129.59Q222.46 134.63 216.25 137.49Q210.03 140.34 201.86 140.34ZM201.63 89.94Q195.92 89.94 192.56 93.75Q189.2 97.56 189.2 103.61V104.5H213.17V103.5Q213.17 97.45 210.2 93.7Q207.23 89.94 201.63 89.94ZM237.72 139V80.54H252.06V92.63H252.62Q253.18 90.28 254.35 88.1Q255.53 85.91 257.43 84.23Q259.34 82.55 261.97 81.54Q264.6 80.54 268.07 80.54H271.21V94.09H266.73Q259.45 94.09 255.75 96.22Q252.06 98.34 252.06 103.16V139ZM278.74 139V80.54H293.07V90.28H293.63Q295.42 85.58 299.29 82.38Q303.15 79.19 309.98 79.19Q319.06 79.19 323.87 85.13Q328.69 91.06 328.69 102.04V139H314.35V103.5Q314.35 97.22 312.11 94.09Q309.87 90.95 304.72 90.95Q302.48 90.95 300.41 91.57Q298.34 92.18 296.71 93.36Q295.09 94.54 294.08 96.27Q293.07 98.01 293.07 100.36V139ZM348.76 72.02Q344.28 72.02 342.32 70.01Q340.36 67.99 340.36 64.86V62.62Q340.36 59.48 342.32 57.46Q344.28 55.45 348.76 55.45Q353.13 55.45 355.14 57.46Q357.16 59.48 357.16 62.62V64.86Q357.16 67.99 355.14 70.01Q353.13 72.02 348.76 72.02ZM341.59 80.54H355.93V139H341.59ZM363.34 139 383.28 109.32 363.79 80.54H380.14L392.24 99.91H392.69L404.67 80.54H419.9L400.08 109.54L420.02 139H403.66L391.34 118.84H390.9L378.58 139Z"/>
+<path fill="#bbd8e5" d="M105.07 190V166.97H107.84V187.56H117.64V190ZM122.91 168.98Q122.05 168.98 121.67 168.57Q121.29 168.15 121.29 167.49V167.06Q121.29 166.41 121.67 165.99Q122.05 165.58 122.91 165.58Q123.77 165.58 124.15 165.99Q124.53 166.41 124.53 167.06V167.49Q124.53 168.15 124.15 168.57Q123.77 168.98 122.91 168.98ZM121.59 172.97H124.23V190H121.59ZM130.09 190V172.97H132.73V175.74H132.86Q133.49 174.29 134.63 173.43Q135.76 172.58 137.68 172.58Q140.32 172.58 141.85 174.28Q143.39 175.97 143.39 179.08V190H140.75V179.54Q140.75 174.95 136.89 174.95Q136.09 174.95 135.35 175.15Q134.61 175.35 134.01 175.74Q133.42 176.14 133.07 176.75Q132.73 177.36 132.73 178.19V190ZM155.48 190.4Q153.73 190.4 152.33 189.77Q150.93 189.14 149.92 187.97Q148.92 186.8 148.37 185.17Q147.83 183.53 147.83 181.49Q147.83 179.47 148.37 177.82Q148.92 176.17 149.92 175Q150.93 173.83 152.33 173.2Q153.73 172.58 155.48 172.58Q157.2 172.58 158.55 173.2Q159.91 173.83 160.86 174.94Q161.82 176.04 162.33 177.56Q162.84 179.08 162.84 180.89V182.15H150.6V182.94Q150.6 184.03 150.95 184.97Q151.29 185.91 151.94 186.6Q152.58 187.29 153.52 187.69Q154.46 188.09 155.65 188.09Q157.27 188.09 158.47 187.33Q159.67 186.57 160.33 185.15L162.22 186.5Q161.39 188.25 159.64 189.32Q157.89 190.4 155.48 190.4ZM155.48 174.79Q154.39 174.79 153.5 175.17Q152.61 175.55 151.97 176.24Q151.33 176.93 150.96 177.87Q150.6 178.81 150.6 179.94V180.17H160V179.8Q160 177.53 158.77 176.16Q157.53 174.79 155.48 174.79ZM179.82 190Q178.34 190 177.7 189.21Q177.05 188.42 176.89 187.23H176.72Q176.16 188.81 174.87 189.6Q173.59 190.4 171.8 190.4Q169.1 190.4 167.6 189.01Q166.1 187.62 166.1 185.25Q166.1 182.84 167.86 181.55Q169.63 180.26 173.36 180.26H176.72V178.58Q176.72 176.77 175.73 175.81Q174.74 174.85 172.7 174.85Q171.14 174.85 170.11 175.55Q169.07 176.24 168.37 177.39L166.79 175.91Q167.48 174.52 169 173.55Q170.52 172.58 172.83 172.58Q175.93 172.58 177.65 174.09Q179.36 175.61 179.36 178.32V187.69H181.31V190ZM172.23 188.15Q173.22 188.15 174.05 187.92Q174.87 187.69 175.47 187.26Q176.06 186.83 176.39 186.27Q176.72 185.71 176.72 185.05V182.25H173.22Q170.95 182.25 169.91 182.91Q168.87 183.56 168.87 184.82V185.51Q168.87 186.77 169.78 187.46Q170.68 188.15 172.23 188.15ZM185.32 190V172.97H187.96V176.11H188.13Q188.59 174.89 189.78 173.93Q190.96 172.97 193.04 172.97H194.07V175.61H192.51Q190.37 175.61 189.17 176.42Q187.96 177.23 187.96 178.45V190ZM218.09 190Q216.61 190 215.97 189.21Q215.32 188.42 215.16 187.23H214.99Q214.43 188.81 213.14 189.6Q211.86 190.4 210.08 190.4Q207.37 190.4 205.87 189.01Q204.37 187.62 204.37 185.25Q204.37 182.84 206.13 181.55Q207.9 180.26 211.63 180.26H214.99V178.58Q214.99 176.77 214 175.81Q213.01 174.85 210.97 174.85Q209.42 174.85 208.38 175.55Q207.34 176.24 206.64 177.39L205.06 175.91Q205.75 174.52 207.27 173.55Q208.79 172.58 211.1 172.58Q214.2 172.58 215.92 174.09Q217.63 175.61 217.63 178.32V187.69H219.58V190ZM210.5 188.15Q211.49 188.15 212.32 187.92Q213.14 187.69 213.74 187.26Q214.33 186.83 214.66 186.27Q214.99 185.71 214.99 185.05V182.25H211.49Q209.22 182.25 208.18 182.91Q207.14 183.56 207.14 184.82V185.51Q207.14 186.77 208.05 187.46Q208.95 188.15 210.5 188.15ZM226.4 190Q225.01 190 224.3 189.22Q223.59 188.45 223.59 187.26V165.58H226.23V187.69H228.74V190ZM247.17 191.88Q247.17 194.52 245.11 195.76Q243.05 197 238.92 197Q234.93 197 233.18 195.91Q231.43 194.82 231.43 192.81Q231.43 191.42 232.16 190.64Q232.88 189.87 234.14 189.5V189.14Q232.62 188.42 232.62 186.77Q232.62 185.48 233.44 184.8Q234.27 184.13 235.56 183.8V183.66Q234.04 182.94 233.2 181.58Q232.36 180.23 232.36 178.45Q232.36 177.16 232.82 176.07Q233.28 174.99 234.12 174.21Q234.96 173.43 236.13 173Q237.31 172.58 238.76 172.58Q240.57 172.58 241.99 173.24V172.94Q241.99 171.95 242.45 171.31Q242.92 170.66 243.97 170.66H246.51V172.97H243.28V174.06Q244.2 174.85 244.71 175.96Q245.23 177.06 245.23 178.45Q245.23 179.74 244.76 180.83Q244.3 181.91 243.46 182.69Q242.62 183.47 241.43 183.9Q240.24 184.32 238.79 184.32Q237.97 184.32 237.14 184.16Q236.28 184.39 235.59 184.84Q234.9 185.28 234.9 186.07Q234.9 186.83 235.62 187.1Q236.35 187.36 237.5 187.36H241.13Q244.3 187.36 245.74 188.56Q247.17 189.77 247.17 191.88ZM244.7 192.08Q244.7 191.06 243.92 190.45Q243.15 189.84 241.17 189.84H235.49Q233.91 190.56 233.91 192.15Q233.91 193.27 234.75 194.06Q235.59 194.85 237.6 194.85H240.04Q242.26 194.85 243.48 194.16Q244.7 193.47 244.7 192.08ZM238.79 182.21Q240.47 182.21 241.46 181.4Q242.45 180.59 242.45 178.91V177.99Q242.45 176.31 241.46 175.5Q240.47 174.69 238.79 174.69Q237.11 174.69 236.12 175.5Q235.13 176.31 235.13 177.99V178.91Q235.13 180.59 236.12 181.4Q237.11 182.21 238.79 182.21ZM256.89 190.4Q255.14 190.4 253.74 189.77Q252.34 189.14 251.33 187.97Q250.33 186.8 249.78 185.17Q249.24 183.53 249.24 181.49Q249.24 179.47 249.78 177.82Q250.33 176.17 251.33 175Q252.34 173.83 253.74 173.2Q255.14 172.58 256.89 172.58Q258.61 172.58 259.96 173.2Q261.32 173.83 262.27 174.94Q263.23 176.04 263.74 177.56Q264.25 179.08 264.25 180.89V182.15H252.01V182.94Q252.01 184.03 252.36 184.97Q252.7 185.91 253.35 186.6Q253.99 187.29 254.93 187.69Q255.87 188.09 257.06 188.09Q258.68 188.09 259.88 187.33Q261.08 186.57 261.75 185.15L263.63 186.5Q262.8 188.25 261.05 189.32Q259.3 190.4 256.89 190.4ZM256.89 174.79Q255.8 174.79 254.91 175.17Q254.02 175.55 253.38 176.24Q252.74 176.93 252.37 177.87Q252.01 178.81 252.01 179.94V180.17H261.41V179.8Q261.41 177.53 260.18 176.16Q258.94 174.79 256.89 174.79ZM268.86 165.58H271.5V175.74H271.63Q272.29 174.13 273.56 173.35Q274.83 172.58 276.61 172.58Q278.2 172.58 279.49 173.2Q280.77 173.83 281.68 174.98Q282.59 176.14 283.07 177.79Q283.54 179.44 283.54 181.49Q283.54 183.53 283.07 185.18Q282.59 186.83 281.68 187.99Q280.77 189.14 279.49 189.77Q278.2 190.4 276.61 190.4Q273.15 190.4 271.63 187.23H271.5V190H268.86ZM275.89 188.02Q278.13 188.02 279.42 186.62Q280.71 185.22 280.71 182.94V180.03Q280.71 177.76 279.42 176.35Q278.13 174.95 275.89 174.95Q275 174.95 274.19 175.2Q273.38 175.45 272.79 175.88Q272.19 176.31 271.85 176.92Q271.5 177.53 271.5 178.22V184.56Q271.5 185.38 271.85 186.02Q272.19 186.67 272.79 187.11Q273.38 187.56 274.19 187.79Q275 188.02 275.89 188.02ZM288.25 190V172.97H290.89V176.11H291.05Q291.52 174.89 292.7 173.93Q293.89 172.97 295.97 172.97H296.99V175.61H295.44Q293.3 175.61 292.09 176.42Q290.89 177.23 290.89 178.45V190ZM312.98 190Q311.5 190 310.86 189.21Q310.21 188.42 310.05 187.23H309.88Q309.32 188.81 308.03 189.6Q306.75 190.4 304.97 190.4Q302.26 190.4 300.76 189.01Q299.26 187.62 299.26 185.25Q299.26 182.84 301.02 181.55Q302.79 180.26 306.52 180.26H309.88V178.58Q309.88 176.77 308.89 175.81Q307.9 174.85 305.86 174.85Q304.31 174.85 303.27 175.55Q302.23 176.24 301.53 177.39L299.95 175.91Q300.64 174.52 302.16 173.55Q303.68 172.58 305.99 172.58Q309.09 172.58 310.81 174.09Q312.52 175.61 312.52 178.32V187.69H314.47V190ZM305.39 188.15Q306.38 188.15 307.21 187.92Q308.03 187.69 308.63 187.26Q309.22 186.83 309.55 186.27Q309.88 185.71 309.88 185.05V182.25H306.38Q304.11 182.25 303.07 182.91Q302.03 183.56 302.03 184.82V185.51Q302.03 186.77 302.94 187.46Q303.84 188.15 305.39 188.15ZM327.44 175.28H324.67V172.97H327.44V169.54Q327.44 167.76 328.37 166.67Q329.29 165.58 331.17 165.58H333.75V167.89H330.08V172.97H333.75V175.28H330.08V190H327.44ZM343.9 190.4Q342.18 190.4 340.76 189.77Q339.34 189.14 338.34 187.97Q337.33 186.8 336.77 185.17Q336.21 183.53 336.21 181.49Q336.21 179.47 336.77 177.82Q337.33 176.17 338.34 175Q339.34 173.83 340.76 173.2Q342.18 172.58 343.9 172.58Q345.61 172.58 347.02 173.2Q348.42 173.83 349.44 175Q350.46 176.17 351.02 177.82Q351.59 179.47 351.59 181.49Q351.59 183.53 351.02 185.17Q350.46 186.8 349.44 187.97Q348.42 189.14 347.02 189.77Q345.61 190.4 343.9 190.4ZM343.9 188.05Q346.04 188.05 347.39 186.73Q348.75 185.41 348.75 182.71V180.26Q348.75 177.56 347.39 176.24Q346.04 174.92 343.9 174.92Q341.75 174.92 340.4 176.24Q339.05 177.56 339.05 180.26V182.71Q339.05 185.41 340.4 186.73Q341.75 188.05 343.9 188.05ZM356.19 190V172.97H358.83V176.11H359Q359.46 174.89 360.65 173.93Q361.83 172.97 363.91 172.97H364.94V175.61H363.39Q361.24 175.61 360.04 176.42Q358.83 177.23 358.83 178.45V190ZM379.63 190H376.86V166.97H386.03Q389.06 166.97 390.76 168.65Q392.46 170.33 392.46 173.5Q392.46 176.04 391.29 177.67Q390.12 179.31 387.84 179.84L393.12 190H389.99L385.01 180.1H379.63ZM386.03 177.72Q387.68 177.72 388.59 176.87Q389.49 176.01 389.49 174.42V172.71Q389.49 171.12 388.59 170.27Q387.68 169.41 386.03 169.41H379.63V177.72ZM408.45 187.23H408.32Q408.06 187.82 407.68 188.4Q407.3 188.98 406.74 189.42Q406.18 189.87 405.39 190.13Q404.59 190.4 403.54 190.4Q400.9 190.4 399.35 188.7Q397.8 187 397.8 183.9V172.97H400.44V183.43Q400.44 188.02 404.33 188.02Q405.12 188.02 405.86 187.82Q406.61 187.62 407.18 187.23Q407.76 186.83 408.11 186.22Q408.45 185.61 408.45 184.75V172.97H411.1V190H408.45ZM422.07 190.4Q419.69 190.4 418.09 189.49Q416.49 188.58 415.34 187.06L417.22 185.54Q418.21 186.8 419.43 187.48Q420.65 188.15 422.27 188.15Q423.95 188.15 424.89 187.43Q425.83 186.7 425.83 185.38Q425.83 184.39 425.19 183.68Q424.54 182.97 422.86 182.71L421.51 182.51Q420.32 182.34 419.33 182Q418.34 181.65 417.6 181.07Q416.86 180.5 416.44 179.64Q416.03 178.78 416.03 177.59Q416.03 176.34 416.49 175.4Q416.95 174.46 417.76 173.83Q418.57 173.2 419.69 172.89Q420.82 172.58 422.1 172.58Q424.18 172.58 425.58 173.3Q426.99 174.03 428.04 175.31L426.29 176.9Q425.73 176.11 424.64 175.46Q423.55 174.82 421.9 174.82Q420.25 174.82 419.41 175.53Q418.57 176.24 418.57 177.46Q418.57 178.71 419.41 179.28Q420.25 179.84 421.84 180.1L423.16 180.3Q426 180.73 427.18 181.93Q428.37 183.14 428.37 185.08Q428.37 187.56 426.69 188.98Q425.01 190.4 422.07 190.4ZM437.04 190Q435.65 190 434.94 189.22Q434.23 188.45 434.23 187.19V175.28H431.43V172.97H433.01Q433.87 172.97 434.18 172.63Q434.5 172.28 434.5 171.42V168.25H436.87V172.97H440.6V175.28H436.87V187.69H440.34V190Z"/>
+</g>
+</svg>

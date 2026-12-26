@@ -21,6 +21,7 @@ pub(super) fn rotation<T: LinalgFloat>(a: T, b: T, c: T) -> (T, T, T) {
 }
 
 /// Rotate two contiguous rows of the physical buffer (logical columns).
+#[inline(always)]
 pub(super) fn rotate<T: LinalgFloat>(
     data: &mut [T],
     stride: usize,

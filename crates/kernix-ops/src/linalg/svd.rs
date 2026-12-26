@@ -108,6 +108,31 @@ fn orthogonalize<T: LinalgFloat>(
     h: usize,
     r: usize,
 ) -> Result<(), LinalgError> {
+    #[cfg(all(feature = "std", target_arch = "x86_64", not(miri)))]
+    if h >= 16 && std::arch::is_x86_feature_detected!("avx") {
+        #[target_feature(enable = "avx")]
+        unsafe fn vector<T: LinalgFloat>(
+            columns: &mut [T],
+            right: &mut [T],
+            h: usize,
+            r: usize,
+        ) -> Result<(), LinalgError> {
+            sweeps(columns, right, h, r)
+        }
+        // SAFETY: CPU and OS support checked above. Four independent sums
+        // keep the same reduction tree as the portable path.
+        return unsafe { vector(columns, right, h, r) };
+    }
+    sweeps(columns, right, h, r)
+}
+
+#[inline(always)]
+fn sweeps<T: LinalgFloat>(
+    columns: &mut [T],
+    right: &mut [T],
+    h: usize,
+    r: usize,
+) -> Result<(), LinalgError> {
     let threshold = T::EPSILON * T::from_count(4) * T::from_count(h).sqrt();
     for _ in 0..jacobi::MAX_SWEEPS {
         let mut changed = false;
@@ -115,12 +140,17 @@ fn orthogonalize<T: LinalgFloat>(
             for q in p + 1..r {
                 let x = &columns[p * h..(p + 1) * h];
                 let y = &columns[q * h..(q + 1) * h];
-                let Some((xx, yy, xy)) = moments(x, y, threshold)? else {
-                    continue;
-                };
-                let (_, c, s) = jacobi::rotation(xx, yy, xy);
-                jacobi::rotate(columns, h, p, q, c, s);
-                jacobi::rotate(right, r, p, q, c, s);
+                match moments(x, y, threshold)? {
+                    Update::Skip => continue,
+                    Update::Project { coefficient, left } => {
+                        project_tiny(columns, h, p, q, coefficient, left);
+                    }
+                    Update::Rotate(xx, yy, xy) => {
+                        let (_, c, s) = jacobi::rotation(xx, yy, xy);
+                        jacobi::rotate(columns, h, p, q, c, s);
+                        jacobi::rotate(right, r, p, q, c, s);
+                    }
+                }
                 changed = true;
             }
         }
@@ -134,14 +164,17 @@ fn orthogonalize<T: LinalgFloat>(
     ))
 }
 
+enum Update<T> {
+    Skip,
+    Rotate(T, T, T),
+    Project { coefficient: T, left: bool },
+}
+
 // Accumulate the three local inner products in one pass. No full Gram
 // matrix is formed. Recompute at independent scales if squaring a column
 // could overflow or lose precision in the subnormal range.
-fn moments<T: LinalgFloat>(
-    x: &[T],
-    y: &[T],
-    threshold: T,
-) -> Result<Option<(T, T, T)>, LinalgError> {
+#[inline(always)]
+fn moments<T: LinalgFloat>(x: &[T], y: &[T], threshold: T) -> Result<Update<T>, LinalgError> {
     let mut xx = [T::zero(); 4];
     let mut yy = [T::zero(); 4];
     let mut xy = [T::zero(); 4];
@@ -168,14 +201,14 @@ fn moments<T: LinalgFloat>(
         && bb * T::EPSILON > T::zero()
     {
         if ab.abs() <= threshold * aa.sqrt() * bb.sqrt() {
-            return Ok(None);
+            return Ok(Update::Skip);
         }
-        return Ok(Some((aa, bb, ab)));
+        return Ok(Update::Rotate(aa, bb, ab));
     }
     let (sx, nx) = jacobi::norm_parts(x);
     let (sy, ny) = jacobi::norm_parts(y);
     if sx == T::zero() || sy == T::zero() {
-        return Ok(None);
+        return Ok(Update::Skip);
     }
     let mut inner = T::zero();
     for (&a, &b) in x.iter().zip(y) {
@@ -185,15 +218,55 @@ fn moments<T: LinalgFloat>(
         return Err(LinalgError::NonFinite);
     }
     if inner.abs() <= threshold * nx * ny {
-        return Ok(None);
+        return Ok(Update::Skip);
     }
     let scale = if sx > sy { sx } else { sy };
     let (a, b) = (sx / scale, sy / scale);
     let cross = inner * a * b;
-    if cross == T::zero() {
-        return Err(LinalgError::Invalid("Jacobi rotation underflow"));
+    if cross.abs() * T::EPSILON == T::zero() {
+        // The rotation is too small to represent reliably. Its effect on
+        // the large column and on the right basis vanishes at this precision.
+        // Project the small column at its own scale, without an absolute
+        // singular-value cutoff (independent tiny columns must survive).
+        let left = sx < sy;
+        let norm = if left { ny } else { nx };
+        return Ok(Update::Project {
+            left,
+            coefficient: inner / (norm * norm),
+        });
     }
-    Ok(Some(((a * nx) * (a * nx), (b * ny) * (b * ny), cross)))
+    Ok(Update::Rotate(
+        (a * nx) * (a * nx),
+        (b * ny) * (b * ny),
+        cross,
+    ))
+}
+
+fn project_tiny<T: LinalgFloat>(
+    columns: &mut [T],
+    h: usize,
+    p: usize,
+    q: usize,
+    projection: T,
+    left: bool,
+) {
+    let (a, b) = columns.split_at_mut(q * h);
+    let (x, y) = (&mut a[p * h..(p + 1) * h], &mut b[..h]);
+    let (small, large) = if left { (x, y) } else { (y, x) };
+    let sx = super::max_abs(small);
+    let sy = super::max_abs(large);
+    let mut changed = false;
+    for (a, &b) in small.iter_mut().zip(large.iter()) {
+        let next = (*a / sx - projection * (b / sy)) * sx;
+        changed |= next != *a;
+        *a = next;
+    }
+    // A residual can stall on the smallest representable subnormal.
+    // Only deflate when a nonzero projection made no representable change.
+    // The usual null-space completion then constructs an orthogonal column.
+    if !changed && sx * T::EPSILON == T::zero() {
+        small.fill(T::zero());
+    }
 }
 
 /// Two passes of modified Gram-Schmidt on coordinate vectors fill null columns.

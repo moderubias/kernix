@@ -1,29 +1,37 @@
 # kernix-core
 
-Validated shapes, affine layouts, opaque backend storage and checked tensor views.
-Part of [Kernix](https://github.com/moderubias/kernix); add `kernix` for
-the facade and numerical operations. Core supports `no_std` with `alloc`; no GPU,
-BLAS or platform-specific runtime is required. CPU element types must be nonzero-sized.
+[API reference](https://docs.rs/kernix-core/0.14.1/kernix_core/) · [Layouts and views](https://github.com/moderubias/kernix/blob/main/docs/COOKBOOK.md#layouts-and-views) · [Kernix](https://crates.io/crates/kernix)
+
+Validated shapes, signed strides, storage and borrowed tensor views for Rust 1.86+. Use this crate directly when your program manages data layout or provides a backend. For numerical operations, start with [kernix](https://crates.io/crates/kernix).
+
+```toml
+[dependencies]
+kernix-core = "0.14.1"
+```
+
+## Transpose without copying
 
 ```rust
-use kernix_core::{Order, shape::{Kahen, Kotei}, tensor::Tensor};
+use kernix_core::{Order, shape::Kotei, tensor::Tensor};
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-let shape = Kotei::<2>::new([2,3])?;
-let a = Tensor::from_vec(vec![1,2,3,4,5,6], shape, Order::C)?;
-assert_eq!(a.transpose()?.get(&[2,1])?, &6);
-assert_eq!(Kahen::from(shape).numel(),6);
-Ok(())
+    let shape = Kotei::<2>::new([2, 3])?;
+    let a = Tensor::from_vec(vec![1, 2, 3, 4, 5, 6], shape, Order::C)?;
+    let view = a.transpose()?;
+    assert_eq!(*view.get(&[2, 1])?, 6);
+    Ok(())
 }
 ```
 
-Kahen has dynamic rank, Kotei<N> fixed rank. A scalar has rank zero and one element;
-any zero dimension yields zero elements. Nonzero dimension products cannot overflow.
-Shape does not know about strides, reshape, dtype or devices. Layout handles signed
-element strides, origin, broadcasting and no-copy view reshapes. StorageBuffer does
-not require host pointers; HostBuffer is an explicit additional capability.
+| Type | Responsibility |
+|---|---|
+| `Kahen` and `Kotei<N>` | Dynamic or fixed rank, validated dimensions and element counts |
+| `Layout` | Origin, strides, reversal, broadcasting and view reshapes |
+| `StorageBuffer` and `HostBuffer` | Opaque storage and the separate capability to borrow host elements |
+| `Tensor` and `TensorView` | Owned data and logical indexing of borrowed views |
 
-See https://docs.rs/kernix-core for API contracts, errors and executable examples.
-The optional `serde` feature serializes shapes as validated dimension sequences.
-Developed with OpenAI Codex (GPT-6 agent), under human direction.
+A scalar has one element and rank zero. A zero dimension gives an empty tensor. CPU storage rejects zero-sized element types.
 
-Kiyoshima Open profile: MIT OR Apache-2.0. See LICENSE, LICENSES and KIYOSHIMA.json.
+Disable default features for `no_std` + `alloc`. The optional `serde` feature supports validated shape serialization.
+
+Licensed under MIT or Apache-2.0 at your option.

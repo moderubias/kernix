@@ -1,43 +1,49 @@
-# Kernix
+![Kernix — Linear algebra for Rust](https://raw.githubusercontent.com/moderubias/kernix/main/docs/assets/kernix.svg)
 
-Rust tensors, dense and sparse linear algebra, reverse-mode autodiff and neural
-network layers for the CPU. This crate re-exports the types in
-[kernix-core](https://docs.rs/kernix-core) and operations in
-[kernix-ops](https://docs.rs/kernix-ops).
+[API reference](https://docs.rs/kernix/0.14.1/kernix/) · [Guide](https://github.com/moderubias/kernix/blob/main/docs/USER_GUIDE.md) · [Examples](https://github.com/moderubias/kernix/blob/main/docs/COOKBOOK.md) · [Benchmarks](https://github.com/moderubias/kernix/tree/main/benchmarks)
+
+**Kernix** provides dense and sparse linear algebra, N-dimensional tensors and reverse-mode autodiff for Rust 1.86 and later. The default CPU build needs no system BLAS.
+
+## Get started
 
 ```toml
 [dependencies]
-kernix = "0.14.0"
+kernix = "0.14.1"
 ```
 
-## Solve a linear system
+Solve a symmetric positive-definite system. Reuse the factor when only the right-hand side changes.
 
 ```rust
 use kernix::prelude::*;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let a = matrix![4.0f64, 1.0; 1.0, 3.0]?;
-    let b = tensor![1.0, 2.0]?;
-    let x = solve(&a, &b)?;
-    assert!(residual_norm(&a, &x, &b)? < 1e-14);
+    let a = matrix![4.0_f64, 1.0; 1.0, 3.0]?;
+    let b = tensor![6.0, 7.0]?;
+    let factor = Cholesky::factor(&a)?;
+    let x = factor.solve(&b)?;
+    assert!(residual_norm(&a, &x, &b)? < 1e-12);
     Ok(())
 }
 ```
 
-Version 0.14 adds Svd, SymmetricEigen and CsrMatrix::solve_cg.
-Enable the optional vulkan feature for kernix::vulkan::Vulkan and
-resident f32 matrix multiplication. See the [solver guide](https://github.com/moderubias/kernix/blob/main/docs/API-0.14.md).
+## Where to start
 
-Rust 1.86 or later is required. The default build runs without BLAS.
-For `no_std` with an allocator, disable the default features.
+| Task | API |
+|---|---|
+| Dense solves and least squares | [Lu, Cholesky, Qr and PivotedQr](https://docs.rs/kernix/0.14.1/kernix/linalg/) |
+| Thin SVD and real symmetric eigensystems | [Spectral guide](https://github.com/moderubias/kernix/blob/main/docs/API-0.14.md) |
+| Sparse systems and reusable output | [CsrMatrix](https://docs.rs/kernix/0.14.1/kernix/struct.CsrMatrix.html) |
+| Model training and differentiation | [Tape](https://docs.rs/kernix/0.14.1/kernix/autograd/struct.Tape.html) · [Gradient coverage](https://github.com/moderubias/kernix/blob/main/docs/AUTOGRAD-COVERAGE.md) |
+| Keep matrices on the GPU | [Vulkan setup](https://crates.io/crates/kernix-vulkan) |
+
+## Features
+
+The defaults are `std` and `config`. Disable them for `no_std` with an allocator.
 
 ```toml
-kernix = { version = "0.14.0", default-features = false }
+kernix = { version = "0.14.1", default-features = false }
 ```
 
-- [API reference](https://docs.rs/kernix) and [compatibility policy](https://github.com/moderubias/kernix/blob/main/docs/API-STABILITY.md)
-- [Examples and setup](https://github.com/moderubias/kernix/blob/main/docs/COOKBOOK.md)
-- [Pretrained MNIST with SafeTensors](https://github.com/moderubias/kernix/blob/main/docs/PRETRAINED.md)
-- [Training, differentiation and checkpoints](https://github.com/moderubias/kernix/blob/main/docs/USER_GUIDE.md)
+Enable `parallel` to configure a CPU thread pool or `vulkan` for explicit GPU execution. Enabling Vulkan leaves ordinary CPU calls unchanged.
 
-Licensed under MIT OR Apache-2.0 at your option.
+Licensed under MIT or Apache-2.0 at your option.
