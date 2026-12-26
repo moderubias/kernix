@@ -1,0 +1,4 @@
+workload	median_paired_ratio	ci95_low	ci95_high
+matmul_256_f64	1.00363	0.95051	1.15476
+softmax_256x64_f64	1.12688	0.99767	1.25786
+training_backward_2x4x8x4_f64	0.91209	0.73781	1.00842

@@ -1,0 +1,68 @@
+0 END cargo fmt --all -- --check
+0 END cargo test --workspace --locked
+0 END cargo test --workspace --all-features --locked
+0 END cargo run -p kernix --example train_patterns --locked
+0 END cargo test -p kernix --example pretrained_mnist --locked
+0 END cargo run -p kernix --example temporal_state --locked
+0 END cargo run -p kernix --example sparse --locked
+0 END python tools/check_doc_examples.py
+0 END python tools/check_ergonomics.py
+0 END python tools/check_operation_support.py
+0 END python tools/check_modularity.py
+0 END cargo test --locked --no-default-features -p kernix-ops --lib --test solve_many --test contraction_paths --test spectral --test cg
+0 END cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+0 END cargo check -p kernix --no-default-features --locked
+0 END cargo doc --workspace --all-features --no-deps --locked
+0 END cargo +1.86.0 check --workspace --locked
+0 END python tools/check_ergonomics.py --toolchain 1.86.0
+0 END cargo check -p kernix --no-default-features --target wasm32-unknown-unknown --locked
+0 END cargo check -p kernix --no-default-features --target i686-unknown-linux-gnu --locked
+0 END cargo check -p kernix --no-default-features --target aarch64-unknown-linux-gnu --locked
+0 END python tools/check_ergonomics.py --target wasm32-unknown-unknown
+0 END python tools/check_ergonomics.py --target i686-unknown-linux-gnu
+0 END python tools/check_ergonomics.py --target aarch64-unknown-linux-gnu
+0 END cargo fmt --manifest-path benchmarks/harness/Cargo.toml -- --check
+0 END cargo test --manifest-path benchmarks/harness/Cargo.toml --locked
+0 END cargo test --manifest-path benchmarks/harness/Cargo.toml --locked --features allocation-counting -- --test-threads=1
+0 END cargo clippy --manifest-path benchmarks/harness/Cargo.toml --all-targets --locked -- -D warnings
+0 END cargo clippy --manifest-path benchmarks/harness/Cargo.toml --all-targets --all-features --locked -- -D warnings
+0 END cargo run --manifest-path benchmarks/harness/Cargo.toml --locked -- matmul_sum_backward_32x16x8_f64 candle first
+0 END cargo run --manifest-path benchmarks/harness/Cargo.toml --locked -- qr_96x32_f64 faer first
+
+api-all-features.log
+    Checking kernix v0.13.0 -> v0.14.0 (assume patch change)
+     Checked [   0.062s] 229 checks: 229 pass, 31 skip
+     Summary no semver update required
+    Checking kernix-core v0.13.0 -> v0.14.0 (assume patch change)
+     Checked [   0.067s] 229 checks: 229 pass, 31 skip
+     Summary no semver update required
+    Checking kernix-ops v0.13.0 -> v0.14.0 (assume patch change)
+     Checked [   0.077s] 229 checks: 229 pass, 31 skip
+     Summary no semver update required
+
+api-only-explicit-features.log
+    Checking kernix v0.13.0 -> v0.14.0 (assume patch change)
+     Checked [   0.053s] 229 checks: 229 pass, 31 skip
+     Summary no semver update required
+    Checking kernix-core v0.13.0 -> v0.14.0 (assume patch change)
+     Checked [   0.094s] 229 checks: 229 pass, 31 skip
+     Summary no semver update required
+    Checking kernix-ops v0.13.0 -> v0.14.0 (assume patch change)
+     Checked [   0.106s] 229 checks: 229 pass, 31 skip
+     Summary no semver update required
+
+Intel ADL GT2 hardware
+
+running 1 test
+test tests::tiled_product_and_errors ... Vulkan device: Intel(R) Graphics (ADL GT2)
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.34s
+
+Mesa software adapter
+Vulkan device: llvmpipe (LLVM 19.1.7, 256 bits)
+test tests::explicit_software_adapter_for_ci ... ok
+test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.31s
+Activation checks using unpacked packages
+0.14.0 spectral and sparse APIs passed
+0.14.0 spectral and sparse APIs passed
