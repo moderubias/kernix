@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="628" viewBox="0 0 1160 628" role="img" aria-labelledby="t d">
+<title id="t">Kernix CPU peer timings in microseconds</title>
+<desc id="d">Four workloads on one machine. Bars start at zero. Shorter is faster.</desc>
+<rect width="1160" height="628" rx="16" fill="#f3f7f8"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#112d3a">
+<text x="32" y="41" font-size="22" fill="#193441" font-weight="700" text-anchor="start">Kernix 0.14.0   /   CPU</text>
+<text x="1128" y="41" font-size="21" fill="#193441" font-weight="400" text-anchor="end">Median time (µs)     ·     Shorter is faster</text>
+<rect x="22" y="63" width="548" height="252" rx="12" fill="#fff" stroke="#dbe5e8"/>
+<text x="42" y="99" font-size="23" fill="#193441" font-weight="700" text-anchor="start">Matrix multiplication</text>
+<text x="550" y="99" font-size="19" fill="#516677" font-weight="400" text-anchor="end">128 × 128  /  f64</text>
+<text x="42" y="144" font-size="19" fill="#334e60" font-weight="400" text-anchor="start">faer</text>
+<rect x="159" y="130" width="296.000" height="14" rx="3" fill="#eff3f5"/>
+<rect x="159" y="130" width="118.006" height="14" rx="3" fill="#829baa"/>
+<text x="550" y="144" font-size="19" fill="#334e60" font-weight="400" text-anchor="end">87.88</text>
+<text x="42" y="175" font-size="19" fill="#007668" font-weight="700" text-anchor="start">Kernix</text>
+<rect x="159" y="161" width="296.000" height="14" rx="3" fill="#eff3f5"/>
+<rect x="159" y="161" width="124.111" height="14" rx="3" fill="#009c86"/>
+<text x="550" y="175" font-size="19" fill="#007668" font-weight="700" text-anchor="end">92.43</text>
+<text x="42" y="205" font-size="19" fill="#334e60" font-weight="400" text-anchor="start">Candle</text>
+<rect x="159" y="191" width="296.000" height="14" rx="3" fill="#eff3f5"/>
+<rect x="159" y="191" width="124.472" height="14" rx="3" fill="#829baa"/>
+<text x="550" y="205" font-size="19" fill="#334e60" font-weight="400" text-anchor="end">92.7</text>
+<text x="42" y="235" font-size="19" fill="#334e60" font-weight="400" text-anchor="start">NumPy</text>
+<rect x="159" y="221" width="296.000" height="14" rx="3" fill="#eff3f5"/>
+<rect x="159" y="221" width="137.827" height="14" rx="3" fill="#829baa"/>
+<text x="550" y="235" font-size="19" fill="#334e60" font-weight="400" text-anchor="end">102.65</text>
+<text x="42" y="265" font-size="19" fill="#334e60" font-weight="400" text-anchor="start">ndarray</text>
+<rect x="159" y="251" width="296.000" height="14" rx="3" fill="#eff3f5"/>
+<rect x="159" y="251" width="284.193" height="14" rx="3" fill="#829baa"/>
+<text x="550" y="265" font-size="19" fill="#334e60" font-weight="400" text-anchor="end">211.65</text>
+<text x="42" y="296" font-size="19" fill="#334e60" font-weight="400" text-anchor="start">nalgebra</text>
+<rect x="159" y="282" width="296.000" height="14" rx="3" fill="#eff3f5"/>
+<rect x="159" y="282" width="296.000" height="14" rx="3" fill="#829baa"/>
+<text x="550" y="296" font-size="19" fill="#334e60" font-weight="400" text-anchor="end">220.44</text>
+<rect x="590" y="63" width="548" height="252" rx="12" fill="#fff" stroke="#dbe5e8"/>
+<text x="610" y="99" font-size="23" fill="#193441" font-weight="700" text-anchor="start">Thin SVD</text>
+<text x="1118" y="99" font-size="19" fill="#516677" font-weight="400" text-anchor="end">24 × 24  /  f64</text>
+<text x="610" y="147" font-size="19" fill="#334e60" font-weight="400" text-anchor="start">nalgebra</text>
+<rect x="727" y="133" width="296.000" height="14" rx="3" fill="#eff3f5"/>
+<rect x="727" y="133" width="107.287" height="14" rx="3" fill="#829baa"/>
+<text x="1118" y="147" font-size="19" fill="#334e60" font-weight="400" text-anchor="end">51.94</text>
+<text x="610" y="184" font-size="19" fill="#334e60" font-weight="400" text-anchor="start">faer</text>
+<rect x="727" y="170" width="296.000" height="14" rx="3" fill="#eff3f5"/>
+<rect x="727" y="170" width="172.928" height="14" rx="3" fill="#829baa"/>
+<text x="1118" y="184" font-size="19" fill="#334e60" font-weight="400" text-anchor="end">83.72</text>
+<text x="610" y="220" font-size="19" fill="#334e60" font-weight="400" text-anchor="start">SciPy</text>
+<rect x="727" y="206" width="296.000" height="14" rx="3" fill="#eff3f5"/>
+<rect x="727" y="206" width="227.091" height="14" rx="3" fill="#829baa"/>
+<text x="1118" y="220" font-size="19" fill="#334e60" font-weight="400" text-anchor="end">109.94</text>
+<text x="610" y="256" font-size="19" fill="#334e60" font-weight="400" text-anchor="start">NumPy</text>
+<rect x="727" y="242" width="296.000" height="14" rx="3" fill="#eff3f5"/>
+<rect x="727" y="242" width="230.129" height="14" rx="3" fill="#829baa"/>
+<text x="1118" y="256" font-size="19" fill="#334e60" font-weight="400" text-anchor="end">111.41</text>
+<text x="610" y="293" font-size="19" fill="#007668" font-weight="700" text-anchor="start">Kernix</text>
+<rect x="727" y="279" width="296.000" height="14" rx="3" fill="#eff3f5"/>
+<rect x="727" y="279" width="296.000" height="14" rx="3" fill="#009c86"/>
+<text x="1118" y="293" font-size="19" fill="#007668" font-weight="700" text-anchor="end">143.3</text>
+<rect x="22" y="333" width="548" height="252" rx="12" fill="#fff" stroke="#dbe5e8"/>
+<text x="42" y="369" font-size="23" fill="#193441" font-weight="700" text-anchor="start">Thin QR</text>
+<text x="550" y="369" font-size="19" fill="#516677" font-weight="400" text-anchor="end">256 × 64  /  f64</text>
+<text x="42" y="425" font-size="19" fill="#334e60" font-weight="400" text-anchor="start">NumPy</text>
+<rect x="159" y="411" width="296.000" height="14" rx="3" fill="#eff3f5"/>
+<rect x="159" y="411" width="263.259" height="14" rx="3" fill="#829baa"/>
+<text x="550" y="425" font-size="19" fill="#334e60" font-weight="400" text-anchor="end">485.74</text>
+<text x="42" y="469" font-size="19" fill="#334e60" font-weight="400" text-anchor="start">faer</text>
+<rect x="159" y="455" width="296.000" height="14" rx="3" fill="#eff3f5"/>
+<rect x="159" y="455" width="266.190" height="14" rx="3" fill="#829baa"/>
+<text x="550" y="469" font-size="19" fill="#334e60" font-weight="400" text-anchor="end">491.14</text>
+<text x="42" y="511" font-size="19" fill="#007668" font-weight="700" text-anchor="start">Kernix</text>
+<rect x="159" y="497" width="296.000" height="14" rx="3" fill="#eff3f5"/>
+<rect x="159" y="497" width="278.761" height="14" rx="3" fill="#009c86"/>
+<text x="550" y="511" font-size="19" fill="#007668" font-weight="700" text-anchor="end">514.34</text>
+<text x="42" y="555" font-size="19" fill="#334e60" font-weight="400" text-anchor="start">nalgebra</text>
+<rect x="159" y="541" width="296.000" height="14" rx="3" fill="#eff3f5"/>
+<rect x="159" y="541" width="296.000" height="14" rx="3" fill="#829baa"/>
+<text x="550" y="555" font-size="19" fill="#334e60" font-weight="400" text-anchor="end">546.15</text>
+<rect x="590" y="333" width="548" height="252" rx="12" fill="#fff" stroke="#dbe5e8"/>
+<text x="610" y="369" font-size="23" fill="#193441" font-weight="700" text-anchor="start">Batched matmul</text>
+<text x="1118" y="369" font-size="19" fill="#516677" font-weight="400" text-anchor="end">4 × 16 × 32 · 1 × 32 × 16  /  f32</text>
+<text x="610" y="447" font-size="19" fill="#007668" font-weight="700" text-anchor="start">Kernix</text>
+<rect x="727" y="433" width="296.000" height="14" rx="3" fill="#eff3f5"/>
+<rect x="727" y="433" width="91.999" height="14" rx="3" fill="#009c86"/>
+<text x="1118" y="447" font-size="19" fill="#007668" font-weight="700" text-anchor="end">1.021</text>
+<text x="610" y="490" font-size="19" fill="#334e60" font-weight="400" text-anchor="start">Candle</text>
+<rect x="727" y="476" width="296.000" height="14" rx="3" fill="#eff3f5"/>
+<rect x="727" y="476" width="168.860" height="14" rx="3" fill="#829baa"/>
+<text x="1118" y="490" font-size="19" fill="#334e60" font-weight="400" text-anchor="end">1.874</text>
+<text x="610" y="533" font-size="19" fill="#334e60" font-weight="400" text-anchor="start">NumPy</text>
+<rect x="727" y="519" width="296.000" height="14" rx="3" fill="#eff3f5"/>
+<rect x="727" y="519" width="296.000" height="14" rx="3" fill="#829baa"/>
+<text x="1118" y="533" font-size="19" fill="#334e60" font-weight="400" text-anchor="end">3.285</text>
+<text x="32" y="607" font-size="19" fill="#445d6a" font-weight="400" text-anchor="start">AMD EPYC 9534</text>
+<text x="1128" y="607" font-size="19" fill="#445d6a" font-weight="400" text-anchor="end">One worker    ·    Separate scale per chart    ·    Rounded values</text>
+</g></svg>

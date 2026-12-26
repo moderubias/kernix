@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Kernix {{VERSION}} • CPU benchmarks</title>
+<style>{{STYLE}}</style>
+</head>
+<body>
+<a href="#workloads" class="skip">Skip to workloads</a>
+<header><div class="wrap top">
+  <div class="brand"><svg viewBox="0 0 42 38" aria-hidden="true"><path fill="#59ecd1" d="M2 9 20 0l18 9-18 9zM2 23l8 4 10 5 18-9v6l-18 9-18-9z"/><path fill="#9ab8cb" d="m2 14 18 9 18-9v5l-18 9-18-9z"/></svg>Kernix <span>v{{VERSION}}</span></div>
+  <nav aria-label="Report"><a href="#method">Method</a><a href="{{SOURCE}}">Source ↗</a><button type="button" id="csv">↓ Export CSV</button></nav>
+</div></header>
+<main class="wrap">
+  <section class="intro">
+    <div><h1>CPU benchmarks</h1><p id="host"></p></div>
+    <dl id="counts"></dl>
+  </section>
+  <div class="toolbar" id="workloads">
+    <div class="tabs" aria-label="View" role="group">
+      <button id="explore" aria-pressed="true">Compare</button><button id="all" aria-pressed="false">All results</button><button id="versions" aria-pressed="false" hidden>Version changes</button>
+    </div>
+    <div class="metrics" role="group" aria-label="Measure">
+      <button data-metric="p50" aria-pressed="true">Median</button>
+      <button data-metric="p95" aria-pressed="false">p95</button>
+      <button data-metric="peak" aria-pressed="false">Peak bytes</button>
+      <button data-metric="allocs" aria-pressed="false">Allocations</button>
+    </div>
+  </div>
+  <section class="panel" aria-label="Benchmark measurements">
+    <aside aria-label="Select workload">
+      <div class="filters">
+        <label class="query"><span class="sr">Search</span>
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m12 12 6 6"/></svg>
+          <input type="search" id="search" placeholder="Search workloads" autocomplete="off">
+        </label>
+        <div class="selects"><select id="group" aria-label="Workload family"><option value="">All operations</option></select>
+        <select id="dtype" aria-label="Data type"><option value="">All types</option><option>f32</option><option>f64</option></select></div>
+        <div class="line"><small id="found" role="status"></small><button type="button" id="reset">Reset</button></div>
+      </div>
+      <select id="pick" aria-label="Selected workload"></select>
+      <div id="list"></div>
+    </aside>
+    <div id="detail" aria-live="polite"></div>
+    <div id="table" hidden></div>
+    <div id="empty" hidden><h2>No matching workloads</h2><p>Change the filters or clear your search.</p><button id="clear" type="button">Clear filters</button></div>
+  </section>
+  <details id="method" open><summary>How to read these results</summary>
+    <div class="notes">
+      <section><h3>Timing</h3><p>Shorter is faster. Median and p95 are per-call measurements after warmup. The main suite records 256 calls. The solver supplement and NumPy reused outputs pool five sets of 51 calls. Ratios divide by the Kernix value on the same row.</p></section>
+      <section><h3>Memory</h3><p>Peak bytes and allocation counts use a separate Rust allocator probe. They exclude input buffers, retained workspace, native allocations and GPU memory. A dash means unavailable. Zero means no measured allocation.</p></section>
+      <section><h3>Scope</h3><p>One CPU worker requested, except for two-worker output reuse. NumPy uses dense arrays in sparse comparisons. Solver algorithms and finite checks differ. Kernix dense and refactor rows are internal references.</p></section>
+    </div>
+    <p id="packages"></p><p id="caveat"></p>
+  </details>
+  <footer><span>Kernix • CPU measurements</span><a href="https://github.com/moderubias/kernix/tree/main/benchmarks">Reproduce the study ↗</a></footer>
+  <noscript>Enable JavaScript to filter the embedded data or use the accompanying CSV.</noscript>
+</main>
+<script type="text/plain" id="csvData">{{CSV}}</script>
+<script type="application/json" id="dataset">{{DATA}}</script>
+<script>{{SCRIPT}}</script>
+</body></html>

@@ -29,3 +29,5 @@ __pycache__/
 # Render reports in web/. Only legacy links live under results.
 /benchmarks/results/*
 !/benchmarks/results/README.md
+!benchmarks/peers/**/*.md
+!benchmarks/REPRODUCE.md
