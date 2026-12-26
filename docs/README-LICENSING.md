@@ -1,12 +1,22 @@
-## Licensing
+# Kiyoshima Open License profile
 
-This project uses the **Kiyoshima Open** profile.
+Kernix and all four published crates use the **Kiyoshima Open** profile of
+[Kiyoshima Licensing](https://github.com/moderubias/kiyoshima-licensing#profiles).
 
-Controlling legal license expression: **`MIT OR Apache-2.0`**.
+You may choose either the [MIT License](../LICENSES/MIT.txt) or the
+[Apache License, Version 2.0](../LICENSES/Apache-2.0.txt). Cargo records
+this choice as `MIT OR Apache-2.0`.
 
-Kiyoshima Open is not a separate software license and does not modify the
-standard license terms. `KIYOSHIMA.json` provides machine-readable licensing
-metadata for tooling, CI, IDEs, agents, and policy engines; the legal license
-text remains controlling.
+The [licensing notice](../LICENSE) and both license texts govern the software.
+The [Kiyoshima License Passport](../KIYOSHIMA.json) records the Open profile,
+the copyright holder and the hashes of those files for tooling. It adds no
+license conditions.
 
-See `LICENSE`, `LICENSES/`, and `KIYOSHIMA.json`.
+| Package | Notice | Machine-readable passport |
+|---|---|---|
+| kernix | [LICENSE](../crates/kernix/LICENSE) | [KIYOSHIMA.json](../crates/kernix/KIYOSHIMA.json) |
+| kernix-core | [LICENSE](../crates/kernix-core/LICENSE) | [KIYOSHIMA.json](../crates/kernix-core/KIYOSHIMA.json) |
+| kernix-ops | [LICENSE](../crates/kernix-ops/LICENSE) | [KIYOSHIMA.json](../crates/kernix-ops/KIYOSHIMA.json) |
+| kernix-vulkan | [LICENSE](../crates/kernix-vulkan/LICENSE) | [KIYOSHIMA.json](../crates/kernix-vulkan/KIYOSHIMA.json) |
+
+Copyright © 2026 Akayo Kiyoshima.

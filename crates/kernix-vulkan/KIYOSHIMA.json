@@ -4,7 +4,7 @@
   "schema_version": "1.3",
   "declaration_scope": "covered-software",
   "project": {
-    "name": "kernix",
+    "name": "kernix-vulkan",
     "kind": "library",
     "repository": "https://github.com/moderubias/kernix",
     "copyright_holder": "Akayo Kiyoshima",
@@ -18,7 +18,7 @@
     "status": "standard",
     "authoritative_file": "LICENSE",
     "legal_priority": "license-declaration-plus-component-texts-control",
-    "sha256": "45fd9f5d40c8ec7e3a17c5b51a541ab1b31b37debbeade5624069d1de3edf030",
+    "sha256": "72ac718f389414f01e28a3f973c7bf015362690a54b32f02a906691289cbc2ca",
     "supporting_files": [
       {
         "path": "LICENSES/MIT.txt",
@@ -60,7 +60,7 @@
   },
   "provenance": {
     "digest_algorithm": "sha256",
-    "legal_text_digest": "45fd9f5d40c8ec7e3a17c5b51a541ab1b31b37debbeade5624069d1de3edf030"
+    "legal_text_digest": "72ac718f389414f01e28a3f973c7bf015362690a54b32f02a906691289cbc2ca"
   },
   "automation": {
     "conflict_policy": "deny-on-conflict",

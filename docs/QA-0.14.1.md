@@ -27,7 +27,7 @@ The separate [interior-axis experiment](../benchmarks/peers/0.14.1/axis/README.m
 | No-default targeted regressions | 22 tests passed |
 | External documentation examples | 25 passed, including compile-only GPU setup |
 | Harness suites | 14 ordinary and 9 allocation-counting tests passed |
-| Python tooling and benchmarks | 9 and 45 tests passed |
+| Python tooling and benchmarks | 10 and 45 tests passed, including all five license passports |
 | Formatting, Clippy and rustdoc | Passed, including the two new benchmark examples |
 | Rust 1.86 | Workspace and downstream checks passed |
 | CPU no-default compile checks | Wasm, i686 Linux and AArch64 Linux passed |

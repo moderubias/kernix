@@ -2,6 +2,9 @@
 
 ## 0.14.1
 
+- Identify the Kiyoshima Open License profile alongside `MIT OR Apache-2.0`
+  on GitHub and crates.io. Correct the Vulkan package name in its notice and
+  passport. The license terms are unchanged.
 - Recover rank-deficient Jacobi SVD when a residual stalls in the subnormal
   range. Preserve independent tiny columns. Use AVX on suitable x86-64 hosts.
 - Retry conjugate-gradient steps at a safe scale if the original curvature

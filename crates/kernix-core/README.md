@@ -34,4 +34,9 @@ A scalar has one element and rank zero. A zero dimension gives an empty tensor. 
 
 Disable default features for `no_std` + `alloc`. The optional `serde` feature supports validated shape serialization.
 
-Licensed under MIT or Apache-2.0 at your option.
+## License
+
+**[Kiyoshima Open License](https://github.com/moderubias/kernix/blob/main/docs/README-LICENSING.md)** profile · `MIT OR Apache-2.0`
+
+Choose [MIT](https://github.com/moderubias/kernix/blob/main/crates/kernix-core/LICENSES/MIT.txt) or [Apache-2.0](https://github.com/moderubias/kernix/blob/main/crates/kernix-core/LICENSES/Apache-2.0.txt).
+The [Kiyoshima License Passport](https://github.com/moderubias/kernix/blob/main/crates/kernix-core/KIYOSHIMA.json) records this choice without additional terms.

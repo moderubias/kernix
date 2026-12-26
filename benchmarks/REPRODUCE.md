@@ -24,7 +24,7 @@ Open the HTML or PDF in `web/release`. Regenerating from a full run with source.
 | 0.14.0 | [5bc8eef](https://github.com/moderubias/kernix/tree/5bc8eef980fec374166c0a38fea0cff5d270f77b) | Original harness plus the supplemental driver used for both versions |
 | 0.14.1 | [e1f2575](https://github.com/moderubias/kernix/tree/e1f2575e9021de6048a68dfe7bc0bb6703e65268) | Original harness and [supplement](solver_peers.py) |
 
-The measurement runs occurred before their respective report commits. The Kernix library files in each source match the release. Source snapshots, Cargo locks, executable hashes and worker CPU affinity are retained. The VM was shared. Cache state, compilation of other tasks, scheduling and clock speeds were uncontrolled.
+The measurement runs occurred before their respective report commits. The Rust library code in each source matches its release. The 0.14.1 release also contains updated README and licensing metadata. Source snapshots, Cargo locks, executable hashes and worker CPU affinity are retained. The VM was shared. Cache state, compilation of other tasks, scheduling and clock speeds were uncontrolled.
 
 The following commands use the current driver for both libraries via a clean checkout and Cargo's registry baseline. To repeat the exact source provenance instead, use the two commits above in separate clean worktrees, run the workspace harness once in each, and copy the frozen binaries and run directories into the same web/ tree before comparing. Both worktrees must use the same host and compiler.
 

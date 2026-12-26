@@ -70,4 +70,9 @@ f32 matrices alone require 12 MiB. Driver allocations, uniforms, host copies
 and staging are extra. Direct mapping does not guarantee zero-copy execution.
 The tests cover Intel hardware and a software Vulkan adapter selected only by the test harness. Production never falls back to software.
 
-Licensed under MIT or Apache-2.0 at your option.
+## License
+
+**[Kiyoshima Open License](https://github.com/moderubias/kernix/blob/main/docs/README-LICENSING.md)** profile · `MIT OR Apache-2.0`
+
+Choose [MIT](https://github.com/moderubias/kernix/blob/main/crates/kernix-vulkan/LICENSES/MIT.txt) or [Apache-2.0](https://github.com/moderubias/kernix/blob/main/crates/kernix-vulkan/LICENSES/Apache-2.0.txt).
+The [Kiyoshima License Passport](https://github.com/moderubias/kernix/blob/main/crates/kernix-vulkan/KIYOSHIMA.json) records this choice without additional terms.

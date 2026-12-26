@@ -7,7 +7,8 @@
   <a href="https://docs.rs/kernix"><img alt="API documentation" src="https://docs.rs/kernix/badge.svg"></a>
   <a href="https://github.com/moderubias/kernix/actions/workflows/ci.yml"><img alt="Rust CI" src="https://github.com/moderubias/kernix/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <a href="docs/API-STABILITY.md"><img alt="Minimum Rust version 1.86" src="https://img.shields.io/badge/rustc-1.86%2B-345269"></a>
-  <a href="LICENSE"><img alt="MIT or Apache 2.0" src="https://img.shields.io/badge/license-MIT%20or%20Apache--2.0-345269"></a>
+  <a href="docs/README-LICENSING.md"><img alt="Kiyoshima Open License profile" src="https://img.shields.io/badge/Kiyoshima-Open%20License-087f76"></a>
+  <a href="LICENSE"><img alt="MIT or Apache 2.0" src="https://img.shields.io/badge/SPDX-MIT%20or%20Apache--2.0-345269"></a>
 </p>
 
 <p align="center">
@@ -88,6 +89,14 @@ cargo run -p kernix --example sparse --locked
 
 [Changelog](CHANGELOG.md) · [API policy](docs/API-STABILITY.md) · [Benchmark archive](benchmarks/results/README.md)
 
-Licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE) at your option. [License details](KIYOSHIMA.json).
+## License
+
+Kernix uses the **[Kiyoshima Open License](docs/README-LICENSING.md)** profile.
+Choose the [MIT License](LICENSES/MIT.txt) or the [Apache License 2.0](LICENSES/Apache-2.0.txt).
+
+The [license passport](KIYOSHIMA.json) records `MIT OR Apache-2.0` for tools and adds no extra conditions.
+See the [licensing notice](LICENSE).
+
+Copyright © 2026 Akayo Kiyoshima.
 
 Developed with OpenAI Codex under human direction and review.

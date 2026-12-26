@@ -36,4 +36,9 @@ fn main() -> Result<(), kernix_ops::SparseError> {
 
 Rust 1.86+. Disable default features for `no_std` + `alloc`. The default CPU path needs no BLAS or GPU runtime. See the [numerical contracts](https://github.com/moderubias/kernix/blob/main/docs/NUMERICS.md) for validation, precision and layout details.
 
-Licensed under MIT or Apache-2.0 at your option.
+## License
+
+**[Kiyoshima Open License](https://github.com/moderubias/kernix/blob/main/docs/README-LICENSING.md)** profile · `MIT OR Apache-2.0`
+
+Choose [MIT](https://github.com/moderubias/kernix/blob/main/crates/kernix-ops/LICENSES/MIT.txt) or [Apache-2.0](https://github.com/moderubias/kernix/blob/main/crates/kernix-ops/LICENSES/Apache-2.0.txt).
+The [Kiyoshima License Passport](https://github.com/moderubias/kernix/blob/main/crates/kernix-ops/KIYOSHIMA.json) records this choice without additional terms.

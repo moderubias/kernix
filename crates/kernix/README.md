@@ -46,4 +46,9 @@ kernix = { version = "0.14.1", default-features = false }
 
 Enable `parallel` to configure a CPU thread pool or `vulkan` for explicit GPU execution. Enabling Vulkan leaves ordinary CPU calls unchanged.
 
-Licensed under MIT or Apache-2.0 at your option.
+## License
+
+**[Kiyoshima Open License](https://github.com/moderubias/kernix/blob/main/docs/README-LICENSING.md)** profile · `MIT OR Apache-2.0`
+
+Choose [MIT](https://github.com/moderubias/kernix/blob/main/crates/kernix/LICENSES/MIT.txt) or [Apache-2.0](https://github.com/moderubias/kernix/blob/main/crates/kernix/LICENSES/Apache-2.0.txt).
+The [Kiyoshima License Passport](https://github.com/moderubias/kernix/blob/main/crates/kernix/KIYOSHIMA.json) records this choice without additional terms.

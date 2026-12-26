@@ -25,3 +25,8 @@ benchmarks/peers/** linguist-generated
 benchmarks/fixtures/history.json.gz binary
 benchmarks/peers/**/*.csv -text
 benchmarks/peers/**/*.svg -text
+# Passport checksums refer to the distributed LF bytes on every platform.
+LICENSE text eol=lf
+LICENSES/*.txt text eol=lf
+crates/*/LICENSE text eol=lf
+crates/*/LICENSES/*.txt text eol=lf
